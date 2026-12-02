@@ -28,7 +28,7 @@
 {"id":"mvy54y0kv8qek","k":"t","name":"SI","n":189,"c":1793556341300,"u":1794026640194},
 {"id":"mvy5510crmh7f","k":"t","name":"CI","n":277,"c":1793556345180,"u":1793794580589},
 {"id":"mvy5570j0upa6","k":"t","name":"Ratio Proportion","n":274,"c":1793556352963,"u":1794239230634},
-{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":239,"c":1793556360428,"u":1796224941097},
+{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":240,"c":1793556360428,"u":1796226652905},
 {"id":"mvy55lo9jlj9t","k":"t","name":"Mensuration","n":0,"c":1793556371961,"u":1793556383302},
 {"id":"mvy560cffw05l","k":"t","name":"Geometry","n":0,"c":1793556390975,"u":1793556390976},
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
@@ -639,6 +639,7 @@
 {"id":"mx69yas9pitf0","k":"b","t":"mvy55crw4rjuf","text":"The average weight of a certain number of students in a class is 55.5 kg. If 4 students with an average weight 60 kg join the class, then the average weight of all students in the class increases by 360 gm. The number of students in the class, initially, is:\n\n(a) 41 (b) 31 (c) 36 (d) 46","o":[],"a":-1,"x":"","c":1796224941089,"u":1796224941081},
 {"id":"mx69yas9vvhfu","k":"b","t":"mvy55crw4rjuf","text":"The average of twelve numbers is 25. If 6 is added to each number, what will be the new average?\n\n(a) 31 (b) 20 (c) 25 (d) 19","o":[],"a":-1,"x":"","c":1796224941090,"u":1796224941081},
 {"id":"mx69yas9wrzzn","k":"b","t":"mvy55crw4rjuf","text":"The weights (in kg) of 9 members of a school cricket team are 50, 63, x, 62, 64, 48, 51, 55, 48. If the mean weight is 56 kg, then the value of x is ______.\n\n(a) 48 (b) 63 (c) 64 (d) 57","o":[],"a":-1,"x":"","c":1796224941088,"u":1796224941081},
-{"id":"mx69yas9yk8qa","k":"b","t":"mvy55crw4rjuf","text":"The average score of a batsman in twenty matches is 15 and in twenty-five other matches is 24. Find the average score in all the forty-five matches.\n\n(a) 21 (b) 20 (c) 19.5 (d) 22","o":[],"a":-1,"x":"","c":1796224941083,"u":1796224941081}
+{"id":"mx69yas9yk8qa","k":"b","t":"mvy55crw4rjuf","text":"The average score of a batsman in twenty matches is 15 and in twenty-five other matches is 24. Find the average score in all the forty-five matches.\n\n(a) 21 (b) 20 (c) 19.5 (d) 22","o":[],"a":-1,"x":"","c":1796224941083,"u":1796224941081},
+{"id":"mx6ayzm2349ph","k":"b","t":"mvy55crw4rjuf","text":"The average of 50 numbers is 23. If each number is multiplied by 13, then the new average is:\n(a) 299 (b) 88 (c) 219 (d) 650","o":[],"a":-1,"x":"","c":1796226652874,"u":1796226652876}
 ]
 }
