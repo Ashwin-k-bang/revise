@@ -28,7 +28,7 @@
 {"id":"mvy54y0kv8qek","k":"t","name":"SI","n":189,"c":1793556341300,"u":1794026640194},
 {"id":"mvy5510crmh7f","k":"t","name":"CI","n":277,"c":1793556345180,"u":1793794580589},
 {"id":"mvy5570j0upa6","k":"t","name":"Ratio Proportion","n":274,"c":1793556352963,"u":1794239230634},
-{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":2,"c":1793556360428,"u":1796194838247},
+{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":3,"c":1793556360428,"u":1796195068010},
 {"id":"mvy55lo9jlj9t","k":"t","name":"Mensuration","n":0,"c":1793556371961,"u":1793556383302},
 {"id":"mvy560cffw05l","k":"t","name":"Geometry","n":0,"c":1793556390975,"u":1793556390976},
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
@@ -401,6 +401,7 @@
 {"id":"mww88uf075wh4","k":"r","t":"mvy55crw4rjuf","ts":1795617412092,"u":1795617412094},
 {"id":"mww9r386cgi3q","k":"r","t":"mvy55crw4rjuf","ts":1795619942934,"u":1795619942934},
 {"id":"mx5s0sg0bk31c","k":"b","t":"mvy55crw4rjuf","text":"The average monthly expenditure of a family is ₹2,200 during the first three months, ₹2,550 during the next four months and ₹3,120 during the last five months of the year. If the total savings during the year was ₹1,260, what is the average monthly income?\n(1) ₹1,260 (2) ₹1,280 (3) ₹2,805 (4) ₹2,850","o":[],"a":-1,"x":"","c":1796194824192,"u":1796195042208},
-{"id":"mx5s13a729j2a","k":"b","t":"mvy55crw4rjuf","text":"The average weight of P and his three friends is 55 kg. If P's weight is 4 kg more than the average weight of his three friends, what is P's weight (in kg)?\n(1) 54\n(2) 58\n(3) 62\n(4) 60","o":[],"a":-1,"x":"","c":1796194838239,"u":1796194838239}
+{"id":"mx5s13a729j2a","k":"b","t":"mvy55crw4rjuf","text":"The average weight of P and his three friends is 55 kg. If P's weight is 4 kg more than the average weight of his three friends, what is P's weight (in kg)?\n(1) 54\n(2) 58\n(3) 62\n(4) 60","o":[],"a":-1,"x":"","c":1796194838239,"u":1796194838239},
+{"id":"mx5s60kjtjsme","k":"b","t":"mvy55crw4rjuf","text":"In a test, the average score of 50 students is 66. Out of the total students, 40% are girls and the rest are boys. The average score of the boys is 20% less than that of the girls. What is the average score of the girls?\n(1) 70\n(2) 80\n(3) 75\n(4) 65","o":[],"a":-1,"x":"","c":1796195068003,"u":1796195068003}
 ]
 }
