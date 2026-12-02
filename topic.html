@@ -62,7 +62,10 @@ select{font:inherit;color:inherit;width:100%;background:var(--card);border:1px s
 details>summary{cursor:pointer;font-weight:600;color:var(--acc)}
 .lnk{flex:1;display:block;text-align:center;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-weight:600;background:var(--card)}
 .lnk.pri2{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-#qs{width:min(240px,38vw);flex:0 1 240px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+#qw{position:relative;display:inline-block;width:min(240px,38vw);flex:0 1 240px}
+#qx{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;padding:0;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:18px;line-height:1}
+#qx[hidden]{display:none}
+#qs{width:100%;padding:8px 32px 8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
 button.tog{font-size:13px;padding:8px 10px;white-space:nowrap}
 button.tog[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
 mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
@@ -73,7 +76,7 @@ mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 <header>
   <a class="back" id="back" href="./">&larr; Back</a>
   <span class="sp"></span>
-  <input id="qs" type="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off">
+  <span id="qw"><input id="qs" type="text" enterkeyhint="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off"><button id="qx" type="button" aria-label="Clear search" hidden>&times;</button></span>
   <button id="qf" class="tog" type="button" aria-pressed="true" title="On: show only questions containing the text. Off: show all and highlight matches.">Only matches: On</button>
   <a id="syncb" href="#sync">Sync</a>
 </header>
@@ -191,7 +194,10 @@ function listR(){
     return `<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
 }
-$('#qs').addEventListener('input',e=>{S=e.target.value.trim();listR()});
+const clearS=()=>{S='';$('#qs').value='';$('#qx').hidden=true;onlyM=true;$('#qf').setAttribute('aria-pressed','true');$('#qf').textContent='Only matches: On';listR();$('#qs').focus()};
+$('#qs').addEventListener('input',e=>{S=e.target.value.trim();$('#qx').hidden=!e.target.value;listR()});
+$('#qs').addEventListener('keydown',e=>{if(e.key==='Escape')clearS()});
+$('#qx').onclick=clearS;
 $('#qf').onclick=()=>{onlyM=!onlyM;$('#qf').setAttribute('aria-pressed',onlyM);$('#qf').textContent='Only matches: '+(onlyM?'On':'Off');listR()};
 
 const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
