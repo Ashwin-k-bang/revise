@@ -36,7 +36,9 @@ let B=[],cur=null,img='',noImg=false;
 function build(){
   const n=cur?B.findIndex(x=>x.id===cur.id)+1:B.length+1;
   $('#ttl').textContent=cur?'Edit question #'+n+' of '+B.length:'New question (will be #'+n+')';
+  const i=cur?B.findIndex(x=>x.id===cur.id):-1;
   $('#main').innerHTML=`
+  ${cur?`<div class="btns" style="margin:0 0 4px"><button id="pv" ${i<=0?'disabled':''}>&larr; Previous (#${i})</button><button id="nx" ${i>=B.length-1?'disabled':''}>Next (#${i+2}) &rarr;</button></div>`:''}
   <label for="bQ">Question (include the options in the text if it has any)</label><textarea id="bQ" style="min-height:180px"></textarea>
   <label for="bI">Picture (optional)</label><input id="bI" type="file" accept="image/*">
   <div id="pvw"></div>
@@ -48,6 +50,7 @@ function build(){
   $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
       c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
+  if(cur){$('#pv').onclick=()=>step(i-1);$('#nx').onclick=()=>step(i+1)}
   $('#bSave').onclick=()=>save(false);
   if(!cur)$('#bMore').onclick=()=>save(true);
   if(cur)$('#bDel').onclick=async()=>{if(!confirm('Delete this question and its attempts?'))return;
@@ -56,13 +59,22 @@ function build(){
 }
 function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
   $('#pvw').innerHTML=s?`<img class="pv" src="${s}" alt="Question picture"><button type="button" id="rmI" style="margin-top:8px;padding:6px 12px">Remove picture</button>`:''}
-async function save(more){
+async function persist(){
   const text=$('#bQ').value.trim(),hasImg=img||(!noImg&&cur&&cur.img);
-  if(!text&&!hasImg){$('#bErr').textContent='Type the question or add a picture.';return}
+  if(!text&&!hasImg){$('#bErr').textContent='Type the question or add a picture.';return false}
   const rec=cur?{...cur}:{id:RV.uid(),k:'b',t:tid,c:Date.now()};
   Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
   if(img)rec.img=img;else if(noImg)rec.img='';
-  await RV.put(rec);await syncCount(tid);
+  await RV.put(rec);await syncCount(tid);return true;
+}
+const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg);
+async function step(j){
+  if(j<0||j>=B.length)return;
+  if(dirty()&&!await persist())return;   // unsaved changes are saved first
+  location.replace('edit.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[j].id));
+}
+async function save(more){
+  if(!await persist())return;
   if(more){const d=await RV.all();B=d.bank.filter(b=>b.t===tid);cur=null;img='';noImg=false;build();$('#bQ').focus()}
   else goBack();
 }
