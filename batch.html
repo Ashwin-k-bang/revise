@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Batch upload · Revise</title>
+<style>:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) 40px env(safe-area-inset-left)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center}
+.back{text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+h1{font-size:18px;margin:0}
+main{padding:16px;display:flex;flex-direction:column;gap:6px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+textarea{resize:vertical;min-height:120px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btns button{flex:1}
+.err{color:var(--rec);font-size:13px;min-height:18px}.note{font-size:13px;color:var(--mute)}
+.danger{color:var(--rec)}
+img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-top:8px}
+</style></head><body>
+<header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
+<main id="main"><p class="note">Loading...</p></main>
+<script src="revise.js?v=9"></script>
+<script>
+const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
+const topicUrl='topic.html?t='+encodeURIComponent(tid);
+const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl};
+$('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
+
+function parseBatch(s){
+  const lines=s.replace(/\r/g,'').split('\n'),out=[];let cur=null,exp=null;
+  for(const ln of lines){
+    const m=ln.match(/^\s*(\d+)\s*[.)]\s*(.*)$/);
+    if(m&&(exp===null||+m[1]===exp)){cur={n:+m[1],l:[m[2]]};out.push(cur);exp=+m[1]+1}
+    else if(cur)cur.l.push(ln);
+  }
+  return out.map(q=>{
+    let raw=q.l.join('\n').trim(),ans='';
+    const two=raw.match(/:_{2,}:([\s\S]*?):_{2,}:/);
+    if(two)ans=two[1].trim();
+    else{const one=raw.match(/:_{2,}:[ \t]*(.*)$/m);if(one)ans=one[1].trim()}
+    const text=raw.replace(/[ \t]*:_{2,}:[ \t]*/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n +/g,'\n').replace(/ {2,}/g,' ').trim();
+    return{text,ans};
+  }).filter(q=>q.text);
+}
+$('#ttl').textContent='Batch upload';
+$('#main').innerHTML=`
+  <p class="note" style="margin:0">Paste a numbered list (1. 2. 3. ...) with the options under each question. Put the correct option between two <b>:____:</b> markers, for example <code>:____: (b) 12 :____:</code>. The markers are removed and that option is saved as the answer.</p>
+  <textarea id="bT" style="min-height:320px" placeholder="1. What is 2+2?&#10;(a) 3&#10;:____: (b) 4 :____:&#10;(c) 5&#10;2. Next question..."></textarea>
+  <div class="note" id="bP" role="status"></div>
+  <div class="btns"><button class="pri" id="bGo">Import questions</button></div>`;
+$('#bT').oninput=()=>{const l=parseBatch($('#bT').value);$('#bP').textContent=l.length?l.length+' question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer.':''};
+$('#bGo').onclick=async()=>{
+  const l=parseBatch($('#bT').value);if(!l.length){$('#bP').textContent='No numbered questions found. Start each one with 1. 2. 3. ...';return}
+  const n=Date.now();
+  await RV.putMany(l.map((q,i)=>({id:RV.uid(),k:'b',t:tid,c:n+i,text:q.text.slice(0,4000),o:[],a:-1,ans:q.ans.slice(0,2000),x:''})));
+  await syncCount(tid);goBack();
+};
+RV.open().then(()=>RV.start(15000));
+</script></body></html>

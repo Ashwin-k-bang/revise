@@ -51,7 +51,7 @@ dialog h3{margin:0 0 6px}
 <main id="main"><p class="cnt">Loading...</p></main>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="rec" class="pri">Record</button></div></dialog>
-<script src="revise.js?v=8"></script>
+<script src="revise.js?v=9"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
 let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1';

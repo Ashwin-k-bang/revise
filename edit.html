@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Question · Revise</title>
+<style>:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) 40px env(safe-area-inset-left)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center}
+.back{text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+h1{font-size:18px;margin:0}
+main{padding:16px;display:flex;flex-direction:column;gap:6px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+textarea{resize:vertical;min-height:120px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btns button{flex:1}
+.err{color:var(--rec);font-size:13px;min-height:18px}.note{font-size:13px;color:var(--mute)}
+.danger{color:var(--rec)}
+img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-top:8px}
+</style></head><body>
+<header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
+<main id="main"><p class="note">Loading...</p></main>
+<script src="revise.js?v=9"></script>
+<script>
+const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
+const topicUrl='topic.html?t='+encodeURIComponent(tid);
+const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl};
+$('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
+
+let B=[],cur=null,img='',noImg=false;
+function build(){
+  const n=cur?B.findIndex(x=>x.id===cur.id)+1:B.length+1;
+  $('#ttl').textContent=cur?'Edit question #'+n+' of '+B.length:'New question (will be #'+n+')';
+  $('#main').innerHTML=`
+  <label for="bQ">Question (include the options in the text if it has any)</label><textarea id="bQ" style="min-height:180px"></textarea>
+  <label for="bI">Picture (optional)</label><input id="bI" type="file" accept="image/*">
+  <div id="pvw"></div>
+  <label for="bAns">Answer</label><textarea id="bAns" style="min-height:60px"></textarea>
+  <label for="bX">Solution (optional, shown with the answer after you record an attempt)</label><textarea id="bX"></textarea>
+  <div class="err" id="bErr" role="alert"></div>
+  <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
+  if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
+  $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
+  $('#bSave').onclick=()=>save(false);
+  if(!cur)$('#bMore').onclick=()=>save(true);
+  if(cur)$('#bDel').onclick=async()=>{if(!confirm('Delete this question and its attempts?'))return;
+    const d=await RV.all();await RV.del([cur.id,...d.attempts.filter(a=>a.q===cur.id).map(a=>a.id)]);await syncCount(tid);goBack()};
+  $('#pvw').onclick=e=>{if(e.target.id==='rmI'){img='';noImg=true;showPv()}};
+}
+function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
+  $('#pvw').innerHTML=s?`<img class="pv" src="${s}" alt="Question picture"><button type="button" id="rmI" style="margin-top:8px;padding:6px 12px">Remove picture</button>`:''}
+async function save(more){
+  const text=$('#bQ').value.trim(),hasImg=img||(!noImg&&cur&&cur.img);
+  if(!text&&!hasImg){$('#bErr').textContent='Type the question or add a picture.';return}
+  const rec=cur?{...cur}:{id:RV.uid(),k:'b',t:tid,c:Date.now()};
+  Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
+  if(img)rec.img=img;else if(noImg)rec.img='';
+  await RV.put(rec);await syncCount(tid);
+  if(more){const d=await RV.all();B=d.bank.filter(b=>b.t===tid);cur=null;img='';noImg=false;build();$('#bQ').focus()}
+  else goBack();
+}
+RV.open().then(async()=>{
+  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);
+  if(qid){cur=B.find(b=>b.id===qid)||null;if(!cur){$('#main').innerHTML='<p>Question not found. It may have been deleted.</p>';return}}
+  build();RV.start(15000);
+});
+</script></body></html>

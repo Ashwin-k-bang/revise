@@ -186,6 +186,8 @@ function colourOf(S){
   return'rgb(34,229,94)';
 }
 document.documentElement.dataset.theme=localStorage.getItem('rv-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+/* keep a topic's total question count equal to its question list */
+async function syncCount(tid){const d=await RV.all();const n=d.bank.filter(b=>b.t===tid).length;const tp=d.topics.find(x=>x.id===tid);if(n>0&&tp&&tp.n!==n)await RV.put({...tp,n})}
 function bindSyncButton(){
   const css=document.createElement('style');
   css.textContent='#sdlg{border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);padding:18px;width:min(92vw,420px)}#sdlg::backdrop{background:rgba(0,0,0,.45)}#sdlg h3{margin:0}#sdlg label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}#sdlg input{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}#sdlg ol{font-size:13px;color:var(--mute);padding-left:20px;margin:10px 0}#sdlg .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}#sdlg .btns button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}#sdlg .btns .pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600;width:auto;margin:0}#sMsg{font-size:13px;min-height:18px;margin-top:8px}';
