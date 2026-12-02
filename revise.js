@@ -69,7 +69,7 @@ const RV=(()=>{
   };
   const nEnt=e=>e.del?{id:e.id,del:true,u:e.u||0}
     :e.k==='q'?{id:e.id,k:'q',t:e.t,text:e.text||'',c:e.c||0,u:e.u||0}
-    :e.k==='b'?{id:e.id,k:'b',t:e.t,text:e.text||'',o:e.o||[],a:e.a==null?-1:e.a,x:e.x||'',...(e.img?{img:e.img}:{}),...(e.ink?{ink:e.ink}:{}),c:e.c||0,u:e.u||0}
+    :e.k==='b'?{id:e.id,k:'b',t:e.t,text:e.text||'',o:e.o||[],a:e.a==null?-1:e.a,x:e.x||'',...(e.ans?{ans:e.ans}:{}),...(e.img?{img:e.img}:{}),...(e.ink?{ink:e.ink}:{}),c:e.c||0,u:e.u||0}
     :e.k==='a'?{id:e.id,k:'a',t:e.t,q:e.q,ms:e.ms||0,sel:e.sel==null?-1:e.sel,ok:e.ok?1:0,ts:e.ts,...(e.cl?{cl:1}:{}),u:e.u||0}
     :e.k==='s'?{id:e.id,k:'s',name:e.name||'',c:e.c||0,u:e.u||0}
     :e.k==='t'?{id:e.id,k:'t',name:e.name||'',n:e.n||0,...(e.s?{s:e.s}:{}),c:e.c||0,u:e.u||0}

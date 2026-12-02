@@ -95,7 +95,7 @@ $('#rec').onclick=async()=>{
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
   shown=true;$('#sb').disabled=true;
   const a=$('#ans');a.hidden=false;
-  a.textContent='Attempt recorded.'+(b.x?'\n\n'+b.x:'');
+  a.textContent='Attempt recorded.'+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
   await autoRevise();
 };
 /* every 20 recorded attempts = one revision instance for the topic */

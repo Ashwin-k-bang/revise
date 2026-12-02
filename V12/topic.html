@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Topic · Revise</title>
+<style>
+:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) 40px env(safe-area-inset-left)}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header .back{text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+.sp{flex:1}
+#syncb{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+#syncb.ok{color:var(--acc)}#syncb.err{color:var(--rec)}
+main{max-width:none;margin:0;padding:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.hero{color:#fff;border:0;text-align:center;background:var(--c,#64748B);padding:22px 16px;transition:background .3s}
+.hero h1{margin:0;font-size:26px;letter-spacing:-.02em;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.hero.lite{color:#0B1F1C}.hero.lite h1,.hero.lite p{text-shadow:none}
+.hero p{margin:4px 0 0;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+h3{margin:0 0 10px;font-size:16px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+input{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600;width:100%;padding:12px;margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:13px;color:var(--mute)}
+.err{color:var(--rec);font-size:13px;min-height:18px;margin-top:6px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.log{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-left:5px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card));border-radius:8px;margin-bottom:6px}
+.log small{color:var(--mute);display:block}
+.log button{padding:2px 9px;color:var(--mute)}
+.row{display:flex;gap:8px;align-items:center}.row>input{flex:1}.row>button{flex:none}
+.danger{color:var(--rec);width:100%}
+textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;resize:vertical;min-height:70px}
+textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.qs{margin:14px 0 0;padding-left:26px}
+.qs li{padding:8px 0;border-bottom:1px solid var(--line)}
+.qs li:last-child{border-bottom:0}
+.qs .qt{white-space:pre-wrap;overflow-wrap:anywhere}
+.qs .qb{display:flex;gap:8px;margin-top:6px}
+.qs .qb button{padding:3px 10px;font-size:13px;color:var(--mute)}
+
+.qb2{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qi{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.qi:active{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.qi .no{font-weight:800;color:var(--acc);min-width:26px}
+.qi .tx{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.qi small{display:block;color:var(--mute)}
+.qi .ok{color:var(--acc)}.qi .bad{color:var(--rec)}
+.qi .mb{padding:3px 9px;font-size:13px;color:var(--mute)}
+select{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+details>summary{cursor:pointer;font-weight:600;color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./">&larr; Revise</a>
+  <span class="sp"></span>
+  <a id="syncb" href="#sync">Sync</a>
+</header>
+<main id="main"><p class="note" id="load">Loading...</p></main>
+
+<script src="revise.js?v=6"></script>
+<script>
+const tid=new URLSearchParams(location.search).get('t')||'';
+let T=null,L=[],Q=[],B=[],A=[],synced=false,built=false,editB=null,img='';
+
+function build(){
+  $('#main').innerHTML=`
+  <section class="card hero" id="hero"><h1 id="hN"></h1><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
+
+  <section class="card">
+    <h3>Questions <span class="note" id="bc"></span></h3>
+    <p class="note" style="margin:0">Tap a question to solve it. Press and hold to solve with the writing pad open. Every 20 attempts you record counts as one revision.</p>
+    <details id="bd" style="margin-top:10px"><summary id="bsum">Add a question</summary>
+      <label for="bQ">Question</label><textarea id="bQ"></textarea>
+      <label for="bI">Picture (optional)</label><input id="bI" type="file" accept="image/*">
+      <label for="bX">Answer / solution (shown after you record an attempt)</label><textarea id="bX"></textarea>
+      <div class="err" id="bErr" role="alert"></div>
+      <button class="pri" id="bSave" style="margin-top:6px">Save question</button>
+    </details>
+    <div class="qb2" id="bList"></div>
+  </section>
+  <section class="card">
+    <label for="tIn" style="margin-top:0;font-weight:600;color:var(--ink)">Total questions in this topic</label>
+    <input id="tIn" type="number" inputmode="numeric" min="0" step="1" style="font-size:20px;font-weight:700">
+    <div class="err" id="err" role="alert"></div>
+    <p class="note" style="margin:0">Set automatically from your question list once you add questions. Completion % = sum of current set values &divide; this total (each tap = a set of 20, worth 20 today, losing 1 per day).</p>
+  </section>
+  <section class="card">
+    <h3>Topic settings</h3>
+    <label for="nIn" style="margin-top:0">Topic name</label><input id="nIn" maxlength="80">
+  </section>
+  <section class="card">
+    <h3>Unsolved questions <span class="note" id="qc"></span></h3>
+    <textarea id="qIn" placeholder="Type a question you could not solve..." aria-label="Unsolved question text"></textarea>
+    <button class="pri" id="qAdd" style="margin-top:10px">Add to list</button>
+    <ol class="qs" id="qList"></ol>
+  </section>
+  <section class="card"><h3>History <span class="note" id="hc"></span></h3><div id="hist"></div></section>
+  <button class="danger" id="delT">Delete this topic</button>`;
+  built=true;
+  const addQ=()=>{const v=$('#qIn').value.trim();if(!v){$('#qIn').focus();return}
+    $('#qIn').value='';RV.put({id:RV.uid(),k:'q',t:tid,text:v.slice(0,2000),c:Date.now()}).then(load)};
+  $('#qAdd').onclick=addQ;
+  $('#qIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();addQ()}});
+  $('#qList').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-q]');if(!b)return;
+    const q=Q.find(x=>x.id===b.dataset.q);if(!q)return;
+    if(b.dataset.a==='ed'){const v=prompt('Edit question',q.text);if(v&&v.trim())RV.put({...q,text:v.trim().slice(0,2000)}).then(load)}
+    else if(confirm('Remove this question from the list (solved or no longer needed)?'))RV.del(q.id).then(load);
+  });
+
+  /* ----- question bank ----- */
+  const resetB=()=>{editB=null;img='';['bQ','bX'].forEach(i=>$('#'+i).value='');$('#bI').value='';$('#bErr').textContent='';$('#bsum').textContent='Add a question'};
+  const syncN=async()=>{const d=await RV.all();const n=d.bank.filter(b=>b.t===tid).length;const tp=d.topics.find(x=>x.id===tid);if(n>0&&tp&&tp.n!==n)await RV.put({...tp,n})};
+  $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7)};im.src=r.result};r.readAsDataURL(f)};
+  $('#bSave').onclick=async()=>{
+    const text=$('#bQ').value.trim();if(!text&&!img){$('#bErr').textContent='Type the question or add a picture.';return}
+    const rec=editB?{...editB}:{id:RV.uid(),k:'b',t:tid,c:Date.now()};
+    Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,x:$('#bX').value.trim().slice(0,4000)});
+    if(img)rec.img=img;
+    await RV.put(rec);resetB();await syncN();$('#bd').open=false;load();
+  };
+  let lp=null,fired=false;
+  const go=(id,pad)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'');
+  const bl=$('#bList');
+  bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(!r||e.target.closest('button'))return;fired=false;
+    lp=setTimeout(()=>{fired=true;navigator.vibrate&&navigator.vibrate(30);go(r.dataset.id,1)},550)});
+  ['pointerup','pointerleave','pointercancel','pointermove'].forEach(v=>bl.addEventListener(v,()=>clearTimeout(lp)));
+  bl.addEventListener('contextmenu',e=>{if(e.target.closest('.qi'))e.preventDefault()});
+  bl.addEventListener('click',async e=>{
+    const m=e.target.closest('button[data-m]');
+    if(m){const b=B.find(x=>x.id===m.dataset.id);if(!b)return;
+      if(m.dataset.m==='ed'){editB=b;$('#bQ').value=b.text;$('#bX').value=b.x||'';img='';$('#bd').open=true;$('#bsum').textContent='Editing question (picture kept unless you pick a new one)';$('#bQ').focus()}
+      else if(confirm('Delete this question and its attempts?')){await RV.del([b.id,...A.filter(a=>a.q===b.id).map(a=>a.id)]);await syncN();load()}
+      return}
+    const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}go(r.dataset.id,0);
+  });
+  $('#delT').onclick=async()=>{
+    if(!confirm('Delete "'+T.name+'" and its whole history?'))return;
+    await RV.del([tid,...L.filter(l=>l.t===tid).map(l=>l.id),...Q.filter(q=>q.t===tid).map(q=>q.id),...B.map(b=>b.id),...A.map(a=>a.id)]);location.href="./";
+  };
+  $('#hist').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');
+    if(b)RV.del(b.dataset.d).then(load)});
+  /* settings save when you leave the field */
+  $('#nIn').onchange=()=>{const n=$('#nIn').value.trim();if(!n){$('#nIn').value=T.name;return}RV.put({...T,name:n}).then(load)};
+  let tt=null;
+  const saveTotal=()=>{
+    const n=parseInt($('#tIn').value,10);
+    if(!(n>=0)){$('#err').textContent='Enter 0 or a positive number of questions.';return}
+    $('#err').textContent='';
+    if(n!==(T.n||0))RV.put({...T,n}).then(load);
+  };
+  $('#tIn').oninput=()=>{clearTimeout(tt);tt=setTimeout(saveTotal,500)};
+  $('#tIn').onchange=()=>{clearTimeout(tt);saveTotal()};
+}
+
+function render(){
+  if(!T){
+    $('#main').innerHTML=synced?`<section class="card"><h3>Topic not found</h3><p class="note">It may have been deleted on another device.</p><a href="./">Back to all topics</a></section>`:`<p class="note" id="load">Loading...</p>`;
+    built=false;return;
+  }
+  if(!built)build();
+  const last=lastOf(L,T.id),s=scoreOf(T,L);
+  document.title=T.name+' · Revise';
+  $('#hero').style.setProperty('--c',colourOf(s.S));$('#hero').classList.toggle('lite',s.S>75);
+  $('#hB').textContent='Score '+s.S+' · Recency '+Math.round(s.R)+' · Completion '+s.pct+'% · '+(T.n||0)+' questions';
+  $('#hN').textContent=T.name;
+  $('#hS').textContent=last?'Last revised: '+s.label+' ('+new Date(last).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+')':'Not revised yet';
+  const act=document.activeElement;
+  if(act!==$('#tIn'))$('#tIn').value=T.n||0;
+  if(act!==$('#nIn'))$('#nIn').value=T.name;
+  const qs=Q.filter(q=>q.t===T.id);
+  $('#qc').textContent='· '+qs.length+' unsolved';
+  $('#qList').innerHTML=qs.map(q=>`<li><div class="qt">${esc(q.text)}</div><div class="qb"><button type="button" data-a="ed" data-q="${esc(q.id)}">Edit</button><button type="button" data-a="rm" data-q="${esc(q.id)}">Solved &#10003;</button></div></li>`).join('');
+
+  $('#bc').textContent='· '+B.length;
+  $('#tIn').disabled=B.length>0;
+  $('#bList').innerHTML=B.map((b,i)=>{const at=A.filter(a=>a.q===b.id),l=at[0];
+    const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
+    return `<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${esc(b.text||'(picture question)')}${st}</div><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')||'<p class="note">No questions yet. Add the first one above.</p>';
+  const mine=L.filter(l=>l.t===T.id);
+  $('#hc').textContent='· '+mine.length+' revision'+(mine.length===1?'':'s');
+  $('#hist').innerHTML=mine.length?mine.map(l=>{const d=new Date(l.ts);
+    return `<div class="log"><div>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}<small>${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' days ago'}</small></div><button data-d="${esc(l.id)}" aria-label="Remove this revision">×</button></div>`}).join(''):'<p class="note">No revisions logged yet.</p>';
+}
+const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
+
+RV.on(load);bindSyncButton();
+RV.onStatus(s=>{if((s==='ok'||s==='ro'||s==='err')&&!synced){synced=true;if(!T)render()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+RV.open().then(async()=>{await load();RV.start(5000)});
+</script>
+</body>
+</html>
