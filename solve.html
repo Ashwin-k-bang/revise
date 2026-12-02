@@ -47,17 +47,17 @@ dialog h3{margin:0 0 6px}
 </style>
 </head>
 <body>
-<header><button id="back" aria-label="Back to topic">&larr; Topic</button><span class="sp"></span><span class="cnt" id="cnt"></span></header>
+<header><button id="back" aria-label="Back to topic">&larr; Back</button><span class="sp"></span><span class="cnt" id="cnt"></span></header>
 <main id="main"><p class="cnt">Loading...</p></main>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="rec" class="pri">Record</button></div></dialog>
-<script src="revise.js?v=6"></script>
+<script src="revise.js?v=7"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
 let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false;
 const fmt=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
 const elapsed=()=>acc+(t0?Date.now()-t0:0);
-$('#back').onclick=()=>location.href='topic.html?t='+encodeURIComponent(tid);
+$('#back').onclick=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href='topic.html?t='+encodeURIComponent(tid)};
 
 function view(){
   const b=cur,L='ABCD';
