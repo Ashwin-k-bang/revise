@@ -28,7 +28,7 @@
 {"id":"mvy54y0kv8qek","k":"t","name":"SI","n":189,"c":1793556341300,"u":1794026640194},
 {"id":"mvy5510crmh7f","k":"t","name":"CI","n":277,"c":1793556345180,"u":1793794580589},
 {"id":"mvy5570j0upa6","k":"t","name":"Ratio Proportion","n":274,"c":1793556352963,"u":1794239230634},
-{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":249,"c":1793556360428,"u":1796227510490},
+{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":254,"c":1793556360428,"u":1796227862769},
 {"id":"mvy55lo9jlj9t","k":"t","name":"Mensuration","n":0,"c":1793556371961,"u":1793556383302},
 {"id":"mvy560cffw05l","k":"t","name":"Geometry","n":0,"c":1793556390975,"u":1793556390976},
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
@@ -649,6 +649,11 @@
 {"id":"mx6b7whkxwmxv","k":"b","t":"mvy55crw4rjuf","text":"The average of the first 14 whole numbers is:\n\n(a) 6.5  (b) 7.5  (c) 7  (d) 5.5","o":[],"a":-1,"x":"","c":1796227068731,"u":1796227068731},
 {"id":"mx6bhdcm0wj5c","k":"b","t":"mvy55crw4rjuf","text":"What is the average of the first 10 prime numbers? (a) 15.8 (b) 14 (c) 16 (d) 12.9","o":[],"a":-1,"x":"","c":1796227510488,"u":1796227510486},
 {"id":"mx6bhdcmobl9y","k":"b","t":"mvy55crw4rjuf","text":"The average of first 91 even numbers is: (a) 92 (b) 90 (c) 91 (d) 93","o":[],"a":-1,"x":"","c":1796227510486,"u":1796227510486},
-{"id":"mx6bhdcmt22e6","k":"b","t":"mvy55crw4rjuf","text":"The average of first 120 odd natural numbers is: (a) 120 (b) 119.5 (c) 120.5 (d) 121","o":[],"a":-1,"x":"","c":1796227510487,"u":1796227510486}
+{"id":"mx6bhdcmt22e6","k":"b","t":"mvy55crw4rjuf","text":"The average of first 120 odd natural numbers is: (a) 120 (b) 119.5 (c) 120.5 (d) 121","o":[],"a":-1,"x":"","c":1796227510487,"u":1796227510486},
+{"id":"mx6box5y529ob","k":"b","t":"mvy55crw4rjuf","text":"If the average of 6 consecutive odd numbers is 30, the difference between the largest and the smallest numbers is: (a) 15 (b) 16 (c) 10 (d) 18","o":[],"a":-1,"x":"","c":1796227862759,"u":1796227862758},
+{"id":"mx6box5yg4xmf","k":"b","t":"mvy55crw4rjuf","text":"The average age of 10 students and their class teacher is 17 years. If the age of the class teacher is excluded, the average age of the 10 students is reduced by 2 years. What is the age of the class teacher? (a) 38 years (b) 36 years (c) 37 years (d) 35 years","o":[],"a":-1,"x":"","c":1796227862762,"u":1796227862758},
+{"id":"mx6box5ynorvd","k":"b","t":"mvy55crw4rjuf","text":"Average age of a team having 12 players is 24 years. If the age of the coach is also included, then the average age increases by 2 years. What is the age of the coach? (a) 53 years (b) 57 years (c) 50 years (d) 52 years","o":[],"a":-1,"x":"","c":1796227862761,"u":1796227862758},
+{"id":"mx6box5yrb7x5","k":"b","t":"mvy55crw4rjuf","text":"Average weight of 20 persons is 60 kg. A new person joins the group and average weight of 21 persons becomes 59 kg. What will be the weight of new person? (a) 41 kg (b) 29 kg (c) 39 kg (d) 40 kg","o":[],"a":-1,"x":"","c":1796227862760,"u":1796227862758},
+{"id":"mx6box5yrciem","k":"b","t":"mvy55crw4rjuf","text":"The average of a set of 18 consecutive integers is 22.5. What is the largest integer in the set? (a) 13 (b) 17 (c) 31 (d) 14","o":[],"a":-1,"x":"","c":1796227862758,"u":1796227862758}
 ]
 }
