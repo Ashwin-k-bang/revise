@@ -18,3 +18,7 @@ This app has its own sync settings and does not use the Daylog repo or token.
 - Tap a question to solve it. Press and hold it to open it with the writing pad. Start/stop the stopwatch, then record or discard the attempt.
 - Every 20 recorded attempts in a topic count as one revision for the heatmap.
 - Pictures and pad drawings are compressed and saved in `data/revise.json`, so keep an eye on the file size if you add many.
+
+## Reorder and Notes
+- Topic page: drag the ⠿ handle on a question to move it. New and batch-imported questions go to the end. (Solutions-first sorting was removed so your order is respected.)
+- Each topic has a **Notes** card at the top. Tap **New handwritten note** and write with Apple Pencil: the pen draws, one finger scrolls (turn on **Finger** to draw with a finger). Notes are saved as compact vector strokes in `data/revise.json` and sync like everything else.

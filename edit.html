@@ -25,7 +25,7 @@ img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-t
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
-<script src="revise.js?v=9"></script>
+<script src="revise.js?v=10"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
 const topicUrl='topic.html?t='+encodeURIComponent(tid);
@@ -62,7 +62,7 @@ function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
 async function persist(){
   const text=$('#bQ').value.trim(),hasImg=img||(!noImg&&cur&&cur.img);
   if(!text&&!hasImg){$('#bErr').textContent='Type the question or add a picture.';return false}
-  const rec=cur?{...cur}:{id:RV.uid(),k:'b',t:tid,c:Date.now()};
+  const rec=cur?{...cur}:{id:RV.uid(),k:'b',t:tid,c:Math.max(Date.now(),Math.max(0,...B.map(b=>b.c||0))+1)};
   Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
   if(img)rec.img=img;else if(noImg)rec.img='';
   await RV.put(rec);await syncCount(tid);return true;

@@ -25,7 +25,7 @@ img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-t
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
-<script src="revise.js?v=9"></script>
+<script src="revise.js?v=10"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
 const topicUrl='topic.html?t='+encodeURIComponent(tid);
@@ -57,7 +57,7 @@ $('#main').innerHTML=`
 $('#bT').oninput=()=>{const l=parseBatch($('#bT').value);$('#bP').textContent=l.length?l.length+' question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer.':''};
 $('#bGo').onclick=async()=>{
   const l=parseBatch($('#bT').value);if(!l.length){$('#bP').textContent='No numbered questions found. Start each one with 1. 2. 3. ...';return}
-  const n=Date.now();
+  const d=await RV.all(),n=Math.max(Date.now(),Math.max(0,...d.bank.filter(b=>b.t===tid).map(b=>b.c||0))+1);
   await RV.putMany(l.map((q,i)=>({id:RV.uid(),k:'b',t:tid,c:n+i,text:q.text.slice(0,4000),o:[],a:-1,ans:q.ans.slice(0,2000),x:''})));
   await syncCount(tid);goBack();
 };
