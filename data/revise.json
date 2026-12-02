@@ -28,7 +28,7 @@
 {"id":"mvy54y0kv8qek","k":"t","name":"SI","n":189,"c":1793556341300,"u":1794026640194},
 {"id":"mvy5510crmh7f","k":"t","name":"CI","n":277,"c":1793556345180,"u":1793794580589},
 {"id":"mvy5570j0upa6","k":"t","name":"Ratio Proportion","n":274,"c":1793556352963,"u":1794239230634},
-{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":8,"c":1793556360428,"u":1796195150032},
+{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":9,"c":1793556360428,"u":1796195244076},
 {"id":"mvy55lo9jlj9t","k":"t","name":"Mensuration","n":0,"c":1793556371961,"u":1793556383302},
 {"id":"mvy560cffw05l","k":"t","name":"Geometry","n":0,"c":1793556390975,"u":1793556390976},
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
@@ -407,6 +407,7 @@
 {"id":"mx5s6veyx9sll","k":"b","t":"mvy55crw4rjuf","text":"In a class, there are 39 students and their average weight is 51 kg. If we include the weight of the teacher, then the average weight becomes 51.2 kg. What is the weight of the teacher?\n(1) 53 kg\n(2) 59 kg\n(3) 57 kg\n(4) 51 kg","o":[],"a":-1,"x":"","c":1796195107978,"u":1796195107978},
 {"id":"mx5s75ld35doh","k":"b","t":"mvy55crw4rjuf","text":"The Group Leader of a group of 6 students reported that their average weight is 46 kg. When the members of the group were asked about their individual weights, 5 of them answered: 50 kg, 52 kg, 40 kg, 44 kg and 48 kg. The 6th member said, \"I can't recall my weight.\" What is his weight?\n(1) 43 kg\n(2) 44 kg\n(3) 45 kg\n(4) 42 kg","o":[],"a":-1,"x":"","c":1796195121169,"u":1796195121169},
 {"id":"mx5s7g6yqur67","k":"b","t":"mvy55crw4rjuf","text":"The average weight of 15 athletes and three trainers is 60 kg. When four more athletes of average weight 63 kg are included in the group, what is the average weight (in kg, rounded off to the nearest integer) of the group?\n(1) 61\n(2) 62\n(3) 59\n(4) 60","o":[],"a":-1,"x":"","c":1796195134906,"u":1796195134906},
-{"id":"mx5s7ruxbyl11","k":"b","t":"mvy55crw4rjuf","text":"The average marks scored by a student in 4 subjects is 75. But when the marks of English are added to it, the overall average became 70. How much did he score in English?\n(1) 50\n(2) 60\n(3) 55\n(4) 65","o":[],"a":-1,"x":"","c":1796195150025,"u":1796195150025}
+{"id":"mx5s7ruxbyl11","k":"b","t":"mvy55crw4rjuf","text":"The average marks scored by a student in 4 subjects is 75. But when the marks of English are added to it, the overall average became 70. How much did he score in English?\n(1) 50\n(2) 60\n(3) 55\n(4) 65","o":[],"a":-1,"x":"","c":1796195150025,"u":1796195150025},
+{"id":"mx5s9sfdzbem1","k":"b","t":"mvy55crw4rjuf","text":"If the average marks of three batches of 30, 50 and 70 students are 55, 70 and 70 respectively, then the average marks of all the students is:\n(1) 67\n(2) 66.50\n(3) 69\n(4) 68.75","o":[],"a":-1,"x":"","c":1796195244073,"u":1796195244073}
 ]
 }
