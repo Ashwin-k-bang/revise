@@ -69,6 +69,8 @@ details>summary{cursor:pointer;font-weight:600;color:var(--acc)}
 button.tog{font-size:13px;padding:8px 10px;white-space:nowrap}
 button.tog[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
 mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
+.qi.sol{background:color-mix(in srgb,#8B5CF6 14%,var(--card));border-color:color-mix(in srgb,#8B5CF6 45%,var(--line))}
+.qi.sol:active{background:color-mix(in srgb,#8B5CF6 26%,var(--card))}
 .qi small.m{color:var(--acc)}
 </style>
 </head>
@@ -186,12 +188,14 @@ function listR(){
   const q=S.toLowerCase();
   const hit=b=>!q||has(b.text,q)||has(b.ans,q)||has(b.x,q);
   const shown=B.map((b,i)=>({b,i})).filter(o=>!(q&&onlyM)||hit(o.b));
+  /* questions with a solution go first (keeping their original order), then the rest */
+  shown.sort((a,b)=>(!!b.b.x-!!a.b.x)||(a.i-b.i));
   const n=q?B.filter(hit).length:0;
   $('#bc').textContent='· '+(q?n+' of '+B.length+' match':B.length);
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return `<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
+    return `<div class="qi${b.x?' sol':''}" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
 }
 const clearS=()=>{S='';$('#qs').value='';$('#qx').hidden=true;onlyM=true;$('#qf').setAttribute('aria-pressed','true');$('#qf').textContent='Only matches: On';listR();$('#qs').focus()};
