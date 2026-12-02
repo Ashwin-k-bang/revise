@@ -70,12 +70,12 @@ button.tog{font-size:13px;padding:8px 10px;white-space:nowrap}
 button.tog[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
 mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 .qi.sol{background:color-mix(in srgb,#8B5CF6 14%,var(--card));border-color:color-mix(in srgb,#8B5CF6 45%,var(--line))}
+.ro .qi{cursor:default}.ro .qi .tx{max-height:3em;overflow:hidden}
+.dh{touch-action:none;cursor:grab;font-size:20px;line-height:1;padding:6px 12px!important;color:var(--mute);align-self:center}
+.qi.drag{position:fixed;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:.96;border-color:var(--acc);margin:0}
+.qph{border:2px dashed var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 8%,transparent)}
 .qi.sol:active{background:color-mix(in srgb,#8B5CF6 26%,var(--card))}
 .qi small.m{color:var(--acc)}
-.gh{touch-action:none;cursor:grab;font-size:22px;line-height:1;color:var(--mute);padding:10px 8px 10px 0;margin:-8px 0;align-self:center;-webkit-user-select:none;user-select:none}
-.ins{height:0;margin-top:-8px;position:relative}.ins::before{content:"";position:absolute;left:0;right:0;top:-2px;height:4px;border-radius:2px;background:var(--acc)}
-.lift{opacity:.3}.ghost{z-index:50;opacity:.95;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.nt{display:flex;gap:8px;align-items:center;margin-top:8px}.nt .lnk{text-align:left}
 </style>
 </head>
 <body>
@@ -88,26 +88,20 @@ mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 </header>
 <main id="main"><p class="note" id="load">Loading...</p></main>
 
-<script src="revise.js?v=10"></script>
+<script src="revise.js?v=9"></script>
 <script>
 
 const goBack=(fb)=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=fb};
 const tid=new URLSearchParams(location.search).get('t')||'';
-let T=null,L=[],Q=[],B=[],A=[],N=[],synced=false,built=false,editB=null,img='';
+let T=null,L=[],Q=[],B=[],A=[],synced=false,built=false,editB=null,img='';
 
 function build(){
   $('#main').innerHTML=`
   <section class="card hero" id="hero"><h1 id="hN"></h1><button id="prac" type="button" style="width:auto;margin:12px 0 4px;padding:10px 24px;background:rgba(255,255,255,.92);color:#0B1F1C;border:0;font-weight:700;border-radius:999px;text-shadow:none">Practice</button><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
 
   <section class="card">
-    <h3>Notes <span class="note">· handwritten</span></h3>
-    <a class="lnk pri2" href="notes.html?t=${encodeURIComponent(tid)}">✎ New handwritten note</a>
-    <div id="nList"></div>
-  </section>
-
-  <section class="card">
-    <h3>Questions <span class="note" id="bc"></span></h3>
-    <p class="note" style="margin:0">Tap a question to open its edit page. Press Practice beside a question to solve it, or use the Practice button at the top to go through your unattempted questions in order. Every 20 attempts you record counts as one revision. Drag the ⠿ handle to put questions in your own order (clear the search first).</p>
+    <h3 style="display:flex;align-items:center;gap:8px">Questions <span class="note" id="bc"></span><span style="flex:1"></span><button id="roB" class="tog" type="button" aria-pressed="false" title="Drag questions to change their order">Reorder</button></h3>
+    <p class="note" style="margin:0">Tap a question to open its edit page. Press Practice beside a question to solve it, or use the Practice button at the top to go through your unattempted questions in order. Every 20 attempts you record counts as one revision.</p>
     <div class="row" style="margin-top:12px"><a class="lnk pri2" href="edit.html?t=${encodeURIComponent(tid)}">+ Add a question</a><a class="lnk" href="batch.html?t=${encodeURIComponent(tid)}">Batch upload</a></div>
     <div class="qb2" id="bList"></div>
   </section>
@@ -132,23 +126,71 @@ function build(){
   const go=(id,pad,prac)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'')+(prac?'&prac=1':'');
   $('#prac').onclick=()=>{const q=B.find(b=>!A.some(a=>a.q===b.id));if(q)go(q.id,0,1)};
   const bl=$('#bList');
-  bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(!r||e.target.closest('button,.gh'))return;fired=false;
+  bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(RO||!r||e.target.closest('button'))return;fired=false;
     lp=setTimeout(()=>{fired=true;navigator.vibrate&&navigator.vibrate(30);go(r.dataset.id,1)},550)});
   ['pointerup','pointerleave','pointercancel','pointermove'].forEach(v=>bl.addEventListener(v,()=>clearTimeout(lp)));
   bl.addEventListener('contextmenu',e=>{if(e.target.closest('.qi'))e.preventDefault()});
   bl.addEventListener('click',async e=>{
-    if(e.target.closest('.gh'))return;
     const m=e.target.closest('button[data-m]');
+    if(m&&m.dataset.m==='dg')return;
     if(m){const b=B.find(x=>x.id===m.dataset.id);if(!b)return;
       if(m.dataset.m==='ed')edit(b.id);
       else if(m.dataset.m==='pr')go(b.id,0);
       else if(confirm('Delete this question and its attempts?')){await RV.del([b.id,...A.filter(a=>a.q===b.id).map(a=>a.id)]);await syncN();load()}
       return}
-    const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}edit(r.dataset.id);
+    const r=e.target.closest('.qi');if(!r||RO)return;if(fired){fired=false;return}edit(r.dataset.id);
+  });
+  /* ----- reorder (drag and drop) ----- */
+  $('#roB').onclick=()=>{RO=!RO;clearTimeout(lp);$('#roB').setAttribute('aria-pressed',RO);$('#roB').textContent=RO?'Done':'Reorder';listR()};
+  const commit=async ids=>{
+    const m=new Map(B.map(b=>[b.id,b])),nb=ids.map(id=>m.get(id)).filter(Boolean);
+    if(nb.length!==B.length||nb.every((b,i)=>b===B[i]))return;
+    const cs=B.map(b=>b.c||0).sort((a,b)=>a-b);
+    for(let i=1;i<cs.length;i++)if(cs[i]<=cs[i-1])cs[i]=cs[i-1]+1;
+    const ch=[];nb.forEach((b,i)=>{if((b.c||0)!==cs[i])ch.push({...b,c:cs[i]})});
+    B=nb.map((b,i)=>({...b,c:cs[i]}));
+    if(ch.length)await RV.putMany(ch);
+  };
+  bl.addEventListener('keydown',async e=>{
+    const h=e.target.closest('.dh');if(!h||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+    e.preventDefault();const ids=B.map(b=>b.id),i=ids.indexOf(h.dataset.id),j=i+(e.key==='ArrowUp'?-1:1);
+    if(i<0||j<0||j>=ids.length)return;
+    [ids[i],ids[j]]=[ids[j],ids[i]];await commit(ids);listR();
+    const nh=bl.querySelector('.dh[data-id="'+CSS.escape(h.dataset.id)+'"]');nh&&nh.focus();
+  });
+  bl.addEventListener('pointerdown',e=>{
+    const h=e.target.closest('.dh');if(!h||!RO||dragging)return;
+    e.preventDefault();
+    const row=h.closest('.qi'),rc=row.getBoundingClientRect(),offY=e.clientY-rc.top;
+    const ph=document.createElement('div');ph.className='qph';ph.style.height=rc.height+'px';
+    row.after(ph);row.classList.add('drag');
+    row.style.width=rc.width+'px';row.style.left=rc.left+'px';row.style.top=rc.top+'px';
+    dragging=true;h.setPointerCapture(e.pointerId);
+    let y=e.clientY,raf=0;
+    const place=()=>{
+      row.style.top=(y-offY)+'px';
+      const others=[...bl.querySelectorAll('.qi:not(.drag)')];
+      const nxt=others.find(o=>{const r=o.getBoundingClientRect();return y<r.top+r.height/2});
+      if(nxt){if(ph.nextSibling!==nxt)bl.insertBefore(ph,nxt)}else if(bl.lastElementChild!==ph)bl.appendChild(ph);
+    };
+    const scroll=()=>{
+      const hh=document.querySelector('header').offsetHeight;
+      if(y<hh+60)scrollBy(0,-14);else if(y>innerHeight-60)scrollBy(0,14);
+      place();raf=requestAnimationFrame(scroll);
+    };
+    raf=requestAnimationFrame(scroll);
+    const mv=ev=>{y=ev.clientY;place()};
+    const end=async()=>{
+      cancelAnimationFrame(raf);h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',end);h.removeEventListener('pointercancel',end);
+      ph.replaceWith(row);row.classList.remove('drag');row.style.cssText='';
+      const ids=[...bl.querySelectorAll('.qi')].map(r=>r.dataset.id);
+      await commit(ids);dragging=false;listR();
+    };
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
   });
   $('#delT').onclick=async()=>{
     if(!confirm('Delete "'+T.name+'" and its whole history?'))return;
-    await RV.del([tid,...L.filter(l=>l.t===tid).map(l=>l.id),...Q.filter(q=>q.t===tid).map(q=>q.id),...B.map(b=>b.id),...N.map(n=>n.id),...A.map(a=>a.id)]);location.href="./";
+    await RV.del([tid,...L.filter(l=>l.t===tid).map(l=>l.id),...Q.filter(q=>q.t===tid).map(q=>q.id),...B.map(b=>b.id),...A.map(a=>a.id)]);location.href="./";
   };
   $('#hist').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');
     if(b)RV.del(b.dataset.d).then(load)});
@@ -183,28 +225,36 @@ function render(){
 
   const left=B.filter(b=>!A.some(a=>a.q===b.id)).length;$('#prac').textContent=left?'Practice ('+left+' unattempted)':'All questions attempted';$('#prac').disabled=!left;$('#prac').style.opacity=left?1:.7;
   $('#tIn').disabled=B.length>0;
-  notesR();listR();
+  listR();
   const mine=L.filter(l=>l.t===T.id);
   $('#hc').textContent='· '+mine.length+' revision'+(mine.length===1?'':'s');
   $('#hist').innerHTML=mine.length?mine.map(l=>{const d=new Date(l.ts);
     return `<div class="log"><div>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}<small>${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' days ago'}</small></div><button data-d="${esc(l.id)}" aria-label="Remove this revision">×</button></div>`}).join(''):'<p class="note">No revisions logged yet.</p>';
 }
 /* ----- search ----- */
-let S='',onlyM=true;
+let S='',onlyM=true,RO=false,dragging=false;
 const hl=s=>{s=String(s||'');if(!S)return esc(s);const re=new RegExp(S.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');let o='',l=0;
   for(const m of s.matchAll(re)){o+=esc(s.slice(l,m.index))+'<mark>'+esc(m[0])+'</mark>';l=m.index+m[0].length}return o+esc(s.slice(l))};
 const has=(s,q)=>String(s||'').toLowerCase().includes(q);
 function listR(){
-  if(!$('#bList')||dg)return;
+  if(!$('#bList')||dragging)return;
+  $('#roB').hidden=B.length<2&&!RO;$('#bList').classList.toggle('ro',RO);
+  if(RO){
+    $('#bc').textContent='· '+B.length+' · drag the ⠿ handle to reorder';
+    $('#bList').innerHTML=B.map((b,i)=>`<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${esc(b.text||'(picture question)')}</div><button class="mb dh" type="button" data-m="dg" data-id="${esc(b.id)}" aria-label="Drag to reorder question ${i+1} (or use arrow up and down keys)">⠿</button></div>`).join('');
+    return;
+  }
   const q=S.toLowerCase();
   const hit=b=>!q||has(b.text,q)||has(b.ans,q)||has(b.x,q);
   const shown=B.map((b,i)=>({b,i})).filter(o=>!(q&&onlyM)||hit(o.b));
+  /* questions with a solution go first (keeping their original order), then the rest */
+  shown.sort((a,b)=>(!!b.b.x-!!a.b.x)||(a.i-b.i));
   const n=q?B.filter(hit).length:0;
   $('#bc').textContent='· '+(q?n+' of '+B.length+' match':B.length);
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return `<div class="qi${b.x?' sol':''}" data-id="${esc(b.id)}">${S?'':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
+    return `<div class="qi${b.x?' sol':''}" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
 }
 const clearS=()=>{S='';$('#qs').value='';$('#qx').hidden=true;onlyM=true;$('#qf').setAttribute('aria-pressed','true');$('#qf').textContent='Only matches: On';listR();$('#qs').focus()};
@@ -213,35 +263,8 @@ $('#qs').addEventListener('keydown',e=>{if(e.key==='Escape')clearS()});
 $('#qx').onclick=clearS;
 $('#qf').onclick=()=>{onlyM=!onlyM;$('#qf').setAttribute('aria-pressed',onlyM);$('#qf').textContent='Only matches: '+(onlyM?'On':'Off');listR()};
 
-/* ----- notes list ----- */
-function notesR(){const nl=$('#nList');if(!nl)return;
-  nl.innerHTML=N.length?N.map((n,i)=>`<div class="nt"><a class="lnk" href="notes.html?t=${encodeURIComponent(tid)}&n=${encodeURIComponent(n.id)}">✎ Note ${i+1}<small class="note" style="display:block;font-weight:400">${new Date(n.u||n.c).toLocaleDateString(undefined,{day:'numeric',month:'short'})} · ${n.s.length} strokes</small></a><button type="button" data-n="${esc(n.id)}" aria-label="Delete note">×</button></div>`).join(''):'<p class="note">No notes yet. Tap the button and write with your Apple Pencil.</p>';
-  if(!nl._b){nl._b=1;nl.addEventListener('click',async e=>{const b=e.target.closest('button[data-n]');if(b&&confirm('Delete this note?')){await RV.del(b.dataset.n);load()}})}}
-/* ----- drag to reorder (uses the question's c value; only the moved question is rewritten) ----- */
-let dg=null;
-async function place(id,idx){
-  const order=B.filter(b=>b.id!==id),m=B.find(b=>b.id===id);
-  if(!m||B.indexOf(m)===idx)return;
-  const p=order[idx-1],n=order[idx];let ch;
-  if(p&&n&&n.c-p.c<0.01){const base=Math.min(...B.map(b=>b.c||0));ch=[...order.slice(0,idx),m,...order.slice(idx)].map((b,i)=>({...b,c:base+i*1000}))}
-  else ch=[{...m,c:p&&n?(p.c+n.c)/2:n?n.c-1000:p.c+1000}];
-  await RV.putMany(ch);await load();
-}
-function dm(){if(!dg)return;dg.g.style.top=(dg.y-dg.off)+'px';let ref=null;
-  for(const x of $('#bList').querySelectorAll('.qi')){if(x===dg.row)continue;const b=x.getBoundingClientRect();if(dg.y<b.top+b.height/2){ref=x;break}}
-  $('#bList').insertBefore(dg.ln,ref);dg.ref=ref}
-document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.gh');if(!h||dg)return;
-  e.preventDefault();const row=h.closest('.qi'),r=row.getBoundingClientRect(),g=row.cloneNode(true),ln=document.createElement('div');
-  g.classList.add('ghost');g.style.cssText='position:fixed;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px';ln.className='ins';
-  document.body.appendChild(g);row.classList.add('lift');try{h.setPointerCapture(e.pointerId)}catch(_){}
-  dg={id:row.dataset.id,row,g,ln,off:e.clientY-r.top,y:e.clientY,ref:null,iv:setInterval(()=>{if(dg.y<110)scrollBy(0,-14);else if(dg.y>innerHeight-90)scrollBy(0,14);dm()},30)};dm()});
-document.addEventListener('pointermove',e=>{if(dg){dg.y=e.clientY;dm()}});
-['pointerup','pointercancel'].forEach(v=>document.addEventListener(v,async()=>{
-  if(!dg)return;const d=dg;dg=null;clearInterval(d.iv);d.g.remove();d.ln.remove();d.row.classList.remove('lift');
-  if(v==='pointerup'){const o=B.filter(b=>b.id!==d.id);await place(d.id,d.ref?o.findIndex(b=>b.id===d.ref.dataset.id):o.length)}else listR()}));
-
 const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
-async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);N=d.notes.filter(n=>n.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
+async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
 
 $('#back').addEventListener('click',e=>{e.preventDefault();goBack('./')});
 RV.on(load);bindSyncButton();
