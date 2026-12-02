@@ -49,6 +49,17 @@ textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .qs .qt{white-space:pre-wrap;overflow-wrap:anywhere}
 .qs .qb{display:flex;gap:8px;margin-top:6px}
 .qs .qb button{padding:3px 10px;font-size:13px;color:var(--mute)}
+
+.qb2{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.qi{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.qi:active{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.qi .no{font-weight:800;color:var(--acc);min-width:26px}
+.qi .tx{flex:1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.qi small{display:block;color:var(--mute)}
+.qi .ok{color:var(--acc)}.qi .bad{color:var(--rec)}
+.qi .mb{padding:3px 9px;font-size:13px;color:var(--mute)}
+select{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+details>summary{cursor:pointer;font-weight:600;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -59,20 +70,36 @@ textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 </header>
 <main id="main"><p class="note" id="load">Loading...</p></main>
 
-<script src="revise.js?v=5"></script>
+<script src="revise.js?v=6"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'';
-let T=null,L=[],Q=[],synced=false,built=false;
+let T=null,L=[],Q=[],B=[],A=[],synced=false,built=false,editB=null,img='';
 
 function build(){
   $('#main').innerHTML=`
   <section class="card hero" id="hero"><h1 id="hN"></h1><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
   <button class="pri" id="now" style="margin-top:0">&#10003; Done 20 questions (mark revised now)</button>
+
+  <section class="card">
+    <h3>Questions <span class="note" id="bc"></span></h3>
+    <p class="note" style="margin:0">Tap a question to solve it. Press and hold to solve with the writing pad open. Every 20 attempts you record counts as one revision.</p>
+    <details id="bd" style="margin-top:10px"><summary id="bsum">Add a question</summary>
+      <label for="bQ">Question</label><textarea id="bQ"></textarea>
+      <label for="bI">Picture (optional)</label><input id="bI" type="file" accept="image/*">
+      <label>Options (leave empty for no options)</label>
+      <input id="o0" placeholder="A" aria-label="Option A"><input id="o1" placeholder="B" style="margin-top:6px" aria-label="Option B"><input id="o2" placeholder="C" style="margin-top:6px" aria-label="Option C"><input id="o3" placeholder="D" style="margin-top:6px" aria-label="Option D">
+      <label for="bA">Correct answer</label><select id="bA"><option value="-1">None / not set</option><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      <label for="bX">Answer / explanation</label><textarea id="bX"></textarea>
+      <div class="err" id="bErr" role="alert"></div>
+      <button class="pri" id="bSave" style="margin-top:6px">Save question</button>
+    </details>
+    <div class="qb2" id="bList"></div>
+  </section>
   <section class="card">
     <label for="tIn" style="margin-top:0;font-weight:600;color:var(--ink)">Total questions in this topic</label>
     <input id="tIn" type="number" inputmode="numeric" min="0" step="1" style="font-size:20px;font-weight:700">
     <div class="err" id="err" role="alert"></div>
-    <p class="note" style="margin:0">Saves as you type. Completion % = sum of current set values &divide; this total (each tap = a set of 20, worth 20 today, losing 1 per day).</p>
+    <p class="note" style="margin:0">Set automatically from your question list once you add questions. Completion % = sum of current set values &divide; this total (each tap = a set of 20, worth 20 today, losing 1 per day).</p>
   </section>
   <section class="card">
     <h3>Topic settings</h3>
@@ -104,6 +131,37 @@ function build(){
     if(b.dataset.a==='ed'){const v=prompt('Edit question',q.text);if(v&&v.trim())RV.put({...q,text:v.trim().slice(0,2000)}).then(load)}
     else if(confirm('Remove this question from the list (solved or no longer needed)?'))RV.del(q.id).then(load);
   });
+
+  /* ----- question bank ----- */
+  const resetB=()=>{editB=null;img='';['bQ','o0','o1','o2','o3','bX'].forEach(i=>$('#'+i).value='');$('#bI').value='';$('#bA').value='-1';$('#bErr').textContent='';$('#bsum').textContent='Add a question'};
+  const syncN=async()=>{const d=await RV.all();const n=d.bank.filter(b=>b.t===tid).length;const tp=d.topics.find(x=>x.id===tid);if(n>0&&tp&&tp.n!==n)await RV.put({...tp,n})};
+  $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7)};im.src=r.result};r.readAsDataURL(f)};
+  $('#bSave').onclick=async()=>{
+    const text=$('#bQ').value.trim();if(!text&&!img){$('#bErr').textContent='Type the question or add a picture.';return}
+    const o=[0,1,2,3].map(i=>$('#o'+i).value.trim()),has=o.some(Boolean),a=+$('#bA').value;
+    if(a>=0&&!o[a]&&has){$('#bErr').textContent='The correct answer points to an empty option.';return}
+    const rec=editB?{...editB}:{id:RV.uid(),k:'b',t:tid,c:Date.now()};
+    Object.assign(rec,{text:text.slice(0,4000),o:has?o:[],a,x:$('#bX').value.trim().slice(0,4000)});
+    if(img)rec.img=img;
+    await RV.put(rec);resetB();await syncN();$('#bd').open=false;load();
+  };
+  let lp=null,fired=false;
+  const go=(id,pad)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'');
+  const bl=$('#bList');
+  bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(!r||e.target.closest('button'))return;fired=false;
+    lp=setTimeout(()=>{fired=true;navigator.vibrate&&navigator.vibrate(30);go(r.dataset.id,1)},550)});
+  ['pointerup','pointerleave','pointercancel','pointermove'].forEach(v=>bl.addEventListener(v,()=>clearTimeout(lp)));
+  bl.addEventListener('contextmenu',e=>{if(e.target.closest('.qi'))e.preventDefault()});
+  bl.addEventListener('click',async e=>{
+    const m=e.target.closest('button[data-m]');
+    if(m){const b=B.find(x=>x.id===m.dataset.id);if(!b)return;
+      if(m.dataset.m==='ed'){editB=b;$('#bQ').value=b.text;[0,1,2,3].forEach(i=>$('#o'+i).value=(b.o||[])[i]||'');$('#bA').value=b.a;$('#bX').value=b.x||'';img='';$('#bd').open=true;$('#bsum').textContent='Editing question (picture kept unless you pick a new one)';$('#bQ').focus()}
+      else if(confirm('Delete this question and its attempts?')){await RV.del([b.id,...A.filter(a=>a.q===b.id).map(a=>a.id)]);await syncN();load()}
+      return}
+    const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}go(r.dataset.id,0);
+  });
   $('#pAdd').onclick=()=>{
     const v=$('#pd').value;if(!v)return;
     const d=parseD(v);d.setHours(12,0,0,0);                       // noon of that day
@@ -112,7 +170,7 @@ function build(){
   };
   $('#delT').onclick=async()=>{
     if(!confirm('Delete "'+T.name+'" and its whole history?'))return;
-    await RV.del([tid,...L.filter(l=>l.t===tid).map(l=>l.id),...Q.filter(q=>q.t===tid).map(q=>q.id)]);location.href="./";
+    await RV.del([tid,...L.filter(l=>l.t===tid).map(l=>l.id),...Q.filter(q=>q.t===tid).map(q=>q.id),...B.map(b=>b.id),...A.map(a=>a.id)]);location.href="./";
   };
   $('#hist').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');
     if(b)RV.del(b.dataset.d).then(load)});
@@ -147,12 +205,19 @@ function render(){
   const qs=Q.filter(q=>q.t===T.id);
   $('#qc').textContent='· '+qs.length+' unsolved';
   $('#qList').innerHTML=qs.map(q=>`<li><div class="qt">${esc(q.text)}</div><div class="qb"><button type="button" data-a="ed" data-q="${esc(q.id)}">Edit</button><button type="button" data-a="rm" data-q="${esc(q.id)}">Solved &#10003;</button></div></li>`).join('');
+
+  $('#bc').textContent='· '+B.length;
+  $('#tIn').disabled=B.length>0;
+  $('#bList').innerHTML=B.map((b,i)=>{const at=A.filter(a=>a.q===b.id),l=at[0];
+    const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · <span class="${l.ok?'ok':'bad'}">${b.a>=0?(l.ok?'correct':'wrong'):'done'}</span></small>`:'<small>Not attempted</small>';
+    return `<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${esc(b.text||'(picture question)')}${st}</div><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')||'<p class="note">No questions yet. Add the first one above.</p>';
   const mine=L.filter(l=>l.t===T.id);
   $('#hc').textContent='· '+mine.length+' revision'+(mine.length===1?'':'s');
   $('#hist').innerHTML=mine.length?mine.map(l=>{const d=new Date(l.ts);
     return `<div class="log"><div>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}<small>${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' days ago'}</small></div><button data-d="${esc(l.id)}" aria-label="Remove this revision">×</button></div>`}).join(''):'<p class="note">No revisions logged yet.</p>';
 }
-async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;render()}
+const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
 
 RV.on(load);bindSyncButton();
 RV.onStatus(s=>{if((s==='ok'||s==='ro'||s==='err')&&!synced){synced=true;if(!T)render()}});
