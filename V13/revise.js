@@ -14,6 +14,23 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
   o.token=decodeURIComponent(m[1]).trim();localStorage.setItem('rv-sync',JSON.stringify(o));
   history.replaceState(null,'',location.pathname+location.search)})();
 
+
+/* ----- remember scroll position per page; restore it when coming back (works even though content loads late) ----- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+(()=>{
+  const key='sc:'+location.pathname+location.search;
+  const save=()=>{try{sessionStorage.setItem(key,String(scrollY))}catch(e){}};
+  addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+  const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  let y=0;try{y=+sessionStorage.getItem(key)||0}catch(e){}
+  if(!y||!nav||nav.type!=='back_forward')return;
+  let n=0;const iv=setInterval(()=>{
+    n++;if(document.documentElement.scrollHeight-innerHeight>=y-2||n>40){scrollTo(0,y);if(Math.abs(scrollY-y)<3||n>40)clearInterval(iv)}
+  },50);
+  addEventListener('wheel',()=>clearInterval(iv),{passive:true});addEventListener('touchstart',()=>clearInterval(iv),{passive:true});
+})();
+
 const RV=(()=>{
   let db,rev=0,etag=null,sha=null,remote=[],busy=false,again=false,kt=null,pt=null,st='off',msg='',last=0,pause=0;
   const dataL=[],statL=[],BCr=window.BroadcastChannel?new BroadcastChannel('daylog-revise'):null;

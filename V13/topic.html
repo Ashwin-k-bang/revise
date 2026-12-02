@@ -64,14 +64,16 @@ details>summary{cursor:pointer;font-weight:600;color:var(--acc)}
 </head>
 <body>
 <header>
-  <a class="back" href="./">&larr; Revise</a>
+  <a class="back" id="back" href="./">&larr; Back</a>
   <span class="sp"></span>
   <a id="syncb" href="#sync">Sync</a>
 </header>
 <main id="main"><p class="note" id="load">Loading...</p></main>
 
-<script src="revise.js?v=6"></script>
+<script src="revise.js?v=7"></script>
 <script>
+
+const goBack=(fb)=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=fb};
 const tid=new URLSearchParams(location.search).get('t')||'';
 let T=null,L=[],Q=[],B=[],A=[],synced=false,built=false,editB=null,img='';
 
@@ -113,7 +115,8 @@ function build(){
   built=true;
 
   /* ----- question bank ----- */
-  const resetB=()=>{editB=null;img='';['bQ','bAns','bX'].forEach(i=>$('#'+i).value='');$('#bI').value='';$('#bErr').textContent='';$('#bsum').textContent='Add a question'};
+  window.sumTxt=()=>{$('#bsum').textContent=editB?'Editing question #'+(B.findIndex(x=>x.id===editB.id)+1)+' of '+B.length+' (picture kept unless you pick a new one)':'Add a question (will be #'+(B.length+1)+')'};
+  const resetB=()=>{editB=null;img='';['bQ','bAns','bX'].forEach(i=>$('#'+i).value='');$('#bI').value='';$('#bErr').textContent='';sumTxt()};
   const syncN=async()=>{const d=await RV.all();const n=d.bank.filter(b=>b.t===tid).length;const tp=d.topics.find(x=>x.id===tid);if(n>0&&tp&&tp.n!==n)await RV.put({...tp,n})};
   $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
@@ -161,7 +164,7 @@ function build(){
   bl.addEventListener('click',async e=>{
     const m=e.target.closest('button[data-m]');
     if(m){const b=B.find(x=>x.id===m.dataset.id);if(!b)return;
-      if(m.dataset.m==='ed'){editB=b;$('#bQ').value=b.text;$('#bAns').value=b.ans||'';$('#bX').value=b.x||'';img='';$('#bd').open=true;$('#bsum').textContent='Editing question (picture kept unless you pick a new one)';$('#bQ').focus()}
+      if(m.dataset.m==='ed'){editB=b;$('#bQ').value=b.text;$('#bAns').value=b.ans||'';$('#bX').value=b.x||'';img='';$('#bd').open=true;sumTxt();$('#bQ').focus()}
       else if(confirm('Delete this question and its attempts?')){await RV.del([b.id,...A.filter(a=>a.q===b.id).map(a=>a.id)]);await syncN();load()}
       return}
     const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}go(r.dataset.id,0);
@@ -201,7 +204,7 @@ function render(){
   if(act!==$('#tIn'))$('#tIn').value=T.n||0;
   if(act!==$('#nIn'))$('#nIn').value=T.name;
 
-  $('#bc').textContent='· '+B.length;
+  $('#bc').textContent='· '+B.length;sumTxt();
   $('#tIn').disabled=B.length>0;
   $('#bList').innerHTML=B.map((b,i)=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
@@ -214,6 +217,7 @@ function render(){
 const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
 async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
 
+$('#back').addEventListener('click',e=>{e.preventDefault();goBack('./')});
 RV.on(load);bindSyncButton();
 RV.onStatus(s=>{if((s==='ok'||s==='ro'||s==='err')&&!synced){synced=true;if(!T)render()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});

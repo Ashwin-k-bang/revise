@@ -70,7 +70,7 @@ details>summary{cursor:pointer;font-weight:600;color:var(--acc)}
 </header>
 <main id="main"><p class="note" id="load">Loading...</p></main>
 
-<script src="revise.js?v=7"></script>
+<script src="revise.js?v=8"></script>
 <script>
 
 const goBack=(fb)=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=fb};
@@ -79,11 +79,11 @@ let T=null,L=[],Q=[],B=[],A=[],synced=false,built=false,editB=null,img='';
 
 function build(){
   $('#main').innerHTML=`
-  <section class="card hero" id="hero"><h1 id="hN"></h1><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
+  <section class="card hero" id="hero"><h1 id="hN"></h1><button id="prac" type="button" style="width:auto;margin:12px 0 4px;padding:10px 24px;background:rgba(255,255,255,.92);color:#0B1F1C;border:0;font-weight:700;border-radius:999px;text-shadow:none">Practice</button><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
 
   <section class="card">
     <h3>Questions <span class="note" id="bc"></span></h3>
-    <p class="note" style="margin:0">Tap a question to solve it. Press and hold to solve with the writing pad open. Every 20 attempts you record counts as one revision.</p>
+    <p class="note" style="margin:0">Tap a question to edit it. Press Practice beside a question to solve it, or use the Practice button at the top to go through your unattempted questions in order. Every 20 attempts you record counts as one revision.</p>
     <details id="bd" style="margin-top:10px"><summary id="bsum">Add a question</summary>
       <label for="bQ">Question</label><textarea id="bQ"></textarea>
       <label for="bI">Picture (optional)</label><input id="bI" type="file" accept="image/*">
@@ -155,7 +155,9 @@ function build(){
     $('#bT').value='';$('#bP').textContent='';$('#bb').open=false;await syncN();load();
   };
   let lp=null,fired=false;
-  const go=(id,pad)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'');
+  const go=(id,pad,prac)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'')+(prac?'&prac=1':'');
+  const startEdit=b=>{editB=b;$('#bQ').value=b.text;$('#bAns').value=b.ans||'';$('#bX').value=b.x||'';img='';$('#bd').open=true;sumTxt();$('#bd').scrollIntoView({behavior:'smooth',block:'start'});$('#bQ').focus({preventScroll:true})};
+  $('#prac').onclick=()=>{const q=B.find(b=>!A.some(a=>a.q===b.id));if(q)go(q.id,0,1)};
   const bl=$('#bList');
   bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(!r||e.target.closest('button'))return;fired=false;
     lp=setTimeout(()=>{fired=true;navigator.vibrate&&navigator.vibrate(30);go(r.dataset.id,1)},550)});
@@ -164,10 +166,11 @@ function build(){
   bl.addEventListener('click',async e=>{
     const m=e.target.closest('button[data-m]');
     if(m){const b=B.find(x=>x.id===m.dataset.id);if(!b)return;
-      if(m.dataset.m==='ed'){editB=b;$('#bQ').value=b.text;$('#bAns').value=b.ans||'';$('#bX').value=b.x||'';img='';$('#bd').open=true;sumTxt();$('#bQ').focus()}
+      if(m.dataset.m==='ed')startEdit(b);
+      else if(m.dataset.m==='pr')go(b.id,0);
       else if(confirm('Delete this question and its attempts?')){await RV.del([b.id,...A.filter(a=>a.q===b.id).map(a=>a.id)]);await syncN();load()}
       return}
-    const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}go(r.dataset.id,0);
+    const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}const b=B.find(x=>x.id===r.dataset.id);if(b)startEdit(b);
   });
   $('#delT').onclick=async()=>{
     if(!confirm('Delete "'+T.name+'" and its whole history?'))return;
@@ -205,10 +208,11 @@ function render(){
   if(act!==$('#nIn'))$('#nIn').value=T.name;
 
   $('#bc').textContent='· '+B.length;sumTxt();
+  const left=B.filter(b=>!A.some(a=>a.q===b.id)).length;$('#prac').textContent=left?'Practice ('+left+' unattempted)':'All questions attempted';$('#prac').disabled=!left;$('#prac').style.opacity=left?1:.7;
   $('#tIn').disabled=B.length>0;
   $('#bList').innerHTML=B.map((b,i)=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
-    return `<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${esc(b.text||'(picture question)')}${st}</div><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')||'<p class="note">No questions yet. Add the first one above.</p>';
+    return `<div class="qi" data-id="${esc(b.id)}"><span class="no">${i+1}</span><div class="tx">${esc(b.text||'(picture question)')}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')||'<p class="note">No questions yet. Add the first one above.</p>';
   const mine=L.filter(l=>l.t===T.id);
   $('#hc').textContent='· '+mine.length+' revision'+(mine.length===1?'':'s');
   $('#hist').innerHTML=mine.length?mine.map(l=>{const d=new Date(l.ts);

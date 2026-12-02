@@ -51,17 +51,19 @@ dialog h3{margin:0 0 6px}
 <main id="main"><p class="cnt">Loading...</p></main>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="rec" class="pri">Record</button></div></dialog>
-<script src="revise.js?v=7"></script>
+<script src="revise.js?v=8"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
-let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false;
+let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1';
 const fmt=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
+const nextI=()=>{for(let i=idx+1;i<B.length;i++)if(!prac||!att.has(B[i].id))return i;return -1};
+const prevI=()=>{for(let i=idx-1;i>=0;i--)if(!prac||!att.has(B[i].id))return i;return -1};
 const elapsed=()=>acc+(t0?Date.now()-t0:0);
 $('#back').onclick=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href='topic.html?t='+encodeURIComponent(tid)};
 
 function view(){
   const b=cur,L='ABCD';
-  $('#cnt').textContent='Question '+(idx+1)+' of '+B.length;
+  $('#cnt').textContent=(prac?'Practice · ':'')+'Question '+(idx+1)+' of '+B.length;
   $('#main').innerHTML=`
   <div class="sw"><div id="time">00:00</div><button id="sb" class="pri">▶ Start</button></div>
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
@@ -70,15 +72,15 @@ function view(){
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
   $('#qt').textContent=b.text||'';
   $('#sb').onclick=toggle;
-  $('#pv').onclick=()=>go(idx-1);$('#nx').onclick=()=>go(idx+1);
-  $('#pv').disabled=idx===0;$('#nx').disabled=idx===B.length-1;
+  $('#pv').onclick=()=>go(prevI());$('#nx').onclick=()=>go(nextI());
+  $('#pv').disabled=prevI()<0;$('#nx').disabled=nextI()<0;
   let lp=null;const qa=$('#qa');
   qa.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{navigator.vibrate&&navigator.vibrate(30);padOn=!padOn;showPad()},550)});
   ['pointerup','pointerleave','pointercancel','pointermove'].forEach(v=>qa.addEventListener(v,()=>clearTimeout(lp)));
   qa.addEventListener('contextmenu',e=>e.preventDefault());
   initPad();showPad();tick();
 }
-function go(i){if(i<0||i>=B.length)return;savePad();location.replace('solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[i].id)+(padOn?'&pad=1':''))}
+function go(i){if(i<0||i>=B.length)return;savePad();location.replace('solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[i].id)+(padOn?'&pad=1':'')+(prac?'&prac=1':''))}
 
 /* stopwatch */
 function tick(){$('#time').textContent=fmt(elapsed())}
@@ -97,6 +99,7 @@ $('#rec').onclick=async()=>{
   const a=$('#ans');a.hidden=false;
   a.textContent='Attempt recorded.'+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
   await autoRevise();
+  if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last unattempted question.';
 };
 /* every 20 recorded attempts = one revision instance for the topic */
 async function autoRevise(){
@@ -147,7 +150,7 @@ async function savePad(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')savePad()});
 
 RV.open().then(async()=>{
-  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
+  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid).map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
   view();RV.start(15000);
 });
