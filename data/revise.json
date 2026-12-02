@@ -590,6 +590,6 @@
 {"id":"mx64pss1trf5q","k":"b","t":"mvy55crw4rjuf","text":"What is the average of the first six prime numbers?\n\n(1) 6 (2) 6⅚ (3) 9⅓ (4) 7","o":[],"a":-1,"x":"","ans":"2","c":1796216146423,"u":1796216214888},
 {"id":"mx64pss1usahk","k":"b","t":"mvy55crw4rjuf","text":"The average of seven consecutive odd numbers is 27. If the last number is removed from the list, then the average of the remaining numbers is:\n\n(1) 26 (2) 25 (3) 24 (4) 22","o":[],"a":-1,"x":"","ans":"1","c":1796216146429,"u":1796216253912},
 {"id":"mx64pss1watjt","k":"b","t":"mvy55crw4rjuf","text":"The average of the first 43 natural numbers is:\n\n(1) 33 (2) 44 (3) 43 (4) 22","o":[],"a":-1,"x":"","ans":"4","c":1796216146418,"u":1796216185528},
-{"id":"mx64pss1wrzpb","k":"b","t":"mvy55crw4rjuf","text":"The average of all prime numbers between 32 and 69 is:\n\n(1) 52.5 (2) 60 (3) 51 (4) 56.5","o":[],"a":-1,"x":"","c":1796216146435,"u":1796216146417}
+{"id":"mx64pss1wrzpb","k":"b","t":"mvy55crw4rjuf","text":"The average of all prime numbers between 32 and 69 is:\n\n(1) 52.5 (2) 60 (3) 51 (4) 56.5","o":[],"a":-1,"x":"","ans":"3","c":1796216146435,"u":1796216340404}
 ]
 }
