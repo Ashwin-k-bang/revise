@@ -18,7 +18,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;gap:8px;align-items:center}
 .sp{flex:1}.cnt{color:var(--mute);font-size:14px}
-main{max-width:760px;margin:auto;padding:14px;display:flex;flex-direction:column;gap:14px}
+main{max-width:none;margin:0;padding:14px;display:flex;flex-direction:column;gap:14px}
 .sw{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
 #time{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;flex:1;letter-spacing:-.02em}
 #sb{min-width:120px;font-weight:700}
@@ -65,14 +65,10 @@ function view(){
   $('#main').innerHTML=`
   <div class="sw"><div id="time">00:00</div><button id="sb" class="pri">▶ Start</button></div>
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
-  <div class="opts" id="opts"></div>
   <div id="pad" hidden><div class="tools"><button id="pen" class="on">Pen</button><button id="era">Eraser</button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
   <div id="ans" hidden></div>
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
   $('#qt').textContent=b.text||'';
-  const o=$('#opts');
-  (b.o||[]).forEach((x,i)=>{if(!x)return;const e=document.createElement('button');e.className='op';e.dataset.i=i;e.innerHTML=`<b>${L[i]}</b><span></span>`;e.lastChild.textContent=x;o.appendChild(e)});
-  o.onclick=e=>{const p=e.target.closest('.op');if(!p||shown)return;sel=+p.dataset.i;o.querySelectorAll('.op').forEach(x=>x.classList.toggle('sel',x===p))};
   $('#sb').onclick=toggle;
   $('#pv').onclick=()=>go(idx-1);$('#nx').onclick=()=>go(idx+1);
   $('#pv').disabled=idx===0;$('#nx').disabled=idx===B.length-1;
@@ -90,7 +86,7 @@ function toggle(){
   if(!t0){if(shown)return;t0=Date.now();tm=setInterval(tick,250);$('#sb').textContent='■ Stop';$('#sb').classList.add('run');return}
   acc+=Date.now()-t0;t0=0;clearInterval(tm);tick();$('#sb').textContent='▶ Start';$('#sb').classList.remove('run');
   const b=cur,ok=b.a>=0&&sel===b.a;
-  $('#dmsg').textContent='Time '+fmt(acc)+(sel>=0?' · you chose '+'ABCD'[sel]:' · no option chosen');
+  $('#dmsg').textContent='Time '+fmt(acc);
   $('#dlg').showModal();
 }
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
@@ -98,9 +94,8 @@ $('#rec').onclick=async()=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
   shown=true;$('#sb').disabled=true;
-  document.querySelectorAll('.op').forEach(x=>{const i=+x.dataset.i;if(i===b.a)x.classList.add('good');else if(i===sel)x.classList.add('wrong');x.classList.remove('sel')});
   const a=$('#ans');a.hidden=false;
-  a.textContent=(b.a>=0?(ok?'Correct. ':'Wrong. Correct answer: '+'ABCD'[b.a]+'. '):'Attempt recorded. ')+(b.x?'\n\n'+b.x:'');
+  a.textContent='Attempt recorded.'+(b.x?'\n\n'+b.x:'');
   await autoRevise();
 };
 /* every 20 recorded attempts = one revision instance for the topic */
