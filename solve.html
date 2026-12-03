@@ -100,6 +100,7 @@ $('#rec').onclick=async()=>{
   a.textContent='Attempt recorded.'+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
   await autoRevise();
   if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last unattempted question.';
+  if(b.xi){const i=new Image();i.src=b.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#ans').appendChild(i)}
 };
 /* every 20 recorded attempts = one revision instance for the topic */
 async function autoRevise(){

@@ -14,7 +14,13 @@ h1{font-size:18px;margin:0}
 main{padding:16px;display:flex;flex-direction:column;gap:6px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
 input,textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
-textarea{resize:vertical;min-height:120px}
+textarea{resize:none;overflow:hidden;min-height:44px}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}.lr label{margin:0}
+.sm{padding:6px 12px;font-size:14px;white-space:nowrap;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer}
+.sm.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.tools{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+#xc{width:100%;height:300px;display:block;background:#fff;border:1px dashed var(--line);border-radius:10px;touch-action:pan-y}
+[hidden]{display:none!important}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
 button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
@@ -32,21 +38,27 @@ const topicUrl='topic.html?t='+encodeURIComponent(tid);
 const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl};
 $('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
 
-let B=[],cur=null,img='',noImg=false;
+let B=[],cur=null,img='',noImg=false,cv=null,cx=null,drawing=false,er=false,inkDirty=false,blank=true,cssH=300,lx=0,ly=0;
 function build(){
   const n=cur?B.findIndex(x=>x.id===cur.id)+1:B.length+1;
   $('#ttl').textContent=cur?'Edit question #'+n+' of '+B.length:'New question (will be #'+n+')';
   const i=cur?B.findIndex(x=>x.id===cur.id):-1;
   $('#main').innerHTML=`
   ${cur?`<div class="btns" style="margin:0 0 4px"><button id="pv" ${i<=0?'disabled':''}>&larr; Previous (#${i})</button><button id="nx" ${i>=B.length-1?'disabled':''}>Next (#${i+2}) &rarr;</button></div>`:''}
-  <label for="bQ">Question (include the options in the text if it has any)</label><textarea id="bQ" style="min-height:180px"></textarea>
-  <label for="bI">Picture (optional)</label><input id="bI" type="file" accept="image/*">
+  <div class="lr"><label for="bQ">Question (include the options in the text if it has any)</label><label class="sm" for="bI">&#128247; Picture</label><input id="bI" type="file" accept="image/*" hidden></div>
+  <textarea id="bQ" rows="2"></textarea>
   <div id="pvw"></div>
-  <label for="bAns">Answer</label><textarea id="bAns" style="min-height:60px"></textarea>
-  <label for="bX">Solution (optional, shown with the answer after you record an attempt)</label><textarea id="bX"></textarea>
+  <label for="bAns">Answer</label><textarea id="bAns" rows="1"></textarea>
+  <div class="lr"><label for="bX">Solution (optional, shown after you record an attempt)</label><button type="button" class="sm" id="xT">&#9998; Handwrite</button></div>
+  <textarea id="bX" rows="1"></textarea>
+  <div id="xpad" hidden><div class="tools"><button type="button" class="sm on" id="xp">Pen</button><button type="button" class="sm" id="xe">Eraser</button><button type="button" class="sm" id="xcl">Clear</button><button type="button" class="sm" id="xs">+ Space</button></div><canvas id="xc"></canvas><div class="note">Apple Pencil draws, a finger scrolls.</div></div>
   <div class="err" id="bErr" role="alert"></div>
   <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
+  cv=null;inkDirty=false;blank=true;er=false;cssH=300;
   if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
+  fitTa();
+  $('#xT').onclick=()=>{if($('#xpad').hidden)openPad();else{$('#xpad').hidden=true;$('#xT').classList.remove('on')}};
+  if(cur&&cur.xi)openPad();
   $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
       c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.55);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
@@ -57,6 +69,34 @@ function build(){
     const d=await RV.all();await RV.del([cur.id,...d.attempts.filter(a=>a.q===cur.id).map(a=>a.id)]);await syncCount(tid);goBack()};
   $('#pvw').onclick=e=>{if(e.target.id==='rmI'){img='';noImg=true;showPv()}};
 }
+function fitTa(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
+$('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}});
+addEventListener('resize',fitTa);
+function fitInk(src){
+  const r=cv.getBoundingClientRect();if(!r.width)return;
+  cv.style.height=cssH+'px';cv.width=Math.round(r.width*1.5);cv.height=Math.round(cssH*1.5);
+  cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+  if(src){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,cv.width,im.height*cv.width/im.width);im.src=src}
+}
+function openPad(){
+  $('#xpad').hidden=false;$('#xT').classList.add('on');
+  if(cv)return;
+  cv=$('#xc');cx=cv.getContext('2d');
+  const ex=cur&&cur.xi||'';blank=!ex;
+  if(ex){const im=new Image();im.onload=()=>{cssH=Math.max(300,Math.round(cv.getBoundingClientRect().width*im.height/im.width));fitInk(ex)};im.src=ex}else fitInk('');
+  const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  const seg=(x1,y1,x2,y2,e)=>{const k=cv.width/cv.getBoundingClientRect().width;
+    cx.lineCap=cx.lineJoin='round';cx.strokeStyle=er?'#fff':'#17302D';
+    cx.lineWidth=er?26*k:(e.pressure&&e.pointerType==='pen'?1+e.pressure*4:2.4)*k;
+    cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()};
+  cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;[lx,ly]=pt(e);seg(lx,ly,lx+.01,ly,e);blank=false;inkDirty=true});
+  cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();for(const ev of(e.getCoalescedEvents?e.getCoalescedEvents():[e])){const[x,y]=pt(ev);seg(lx,ly,x,y,ev);lx=x;ly=y}});
+  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,()=>{drawing=false}));
+  $('#xp').onclick=()=>{er=false;$('#xp').classList.add('on');$('#xe').classList.remove('on')};
+  $('#xe').onclick=()=>{er=true;$('#xe').classList.add('on');$('#xp').classList.remove('on')};
+  $('#xcl').onclick=()=>{if(confirm('Clear the handwritten solution?')){fitInk('');blank=true;inkDirty=true}};
+  $('#xs').onclick=()=>{const s=cv.toDataURL();cssH+=200;fitInk(s)};
+}
 function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
   $('#pvw').innerHTML=s?`<img class="pv" src="${s}" alt="Question picture"><button type="button" id="rmI" style="margin-top:8px;padding:6px 12px">Remove picture</button>`:''}
 async function persist(){
@@ -65,9 +105,10 @@ async function persist(){
   const rec=cur?{...cur}:{id:RV.uid(),k:'b',t:tid,c:Math.max(Date.now(),Math.max(0,...B.map(b=>b.c||0))+1)};
   Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
   if(img)rec.img=img;else if(noImg)rec.img='';
+  if(inkDirty&&cv)rec.xi=blank?'':cv.toDataURL('image/jpeg',.6);
   await RV.put(rec);await syncCount(tid);return true;
 }
-const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg);
+const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||inkDirty);
 async function step(j){
   if(j<0||j>=B.length)return;
   if(dirty()&&!await persist())return;   // unsaved changes are saved first
