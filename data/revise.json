@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":3,"c":1793621690204,"u":1796308822251},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":12,"c":1793621690204,"u":1796309147826},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -733,6 +733,15 @@
 {"id":"mx7jwzg3itjyl","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f6nd7p","ms":649,"sel":-1,"ok":0,"ts":1796302142067,"src":"solve","u":1796302142067},
 {"id":"mx7ntzbv8jtig","k":"b","t":"mvz81ljwnvk6i","text":"cp = 1123.1             sp = 2246.2\n\nP/L = ?","o":[],"a":-1,"x":"","c":1796308720411,"u":1796308732242},
 {"id":"mx7nuxey5mhrj","k":"b","t":"mvz81ljwnvk6i","text":"CP = 500,             SP = 700\nP/L = ?","o":[],"a":-1,"x":"","c":1796308764586,"u":1796308764586},
-{"id":"mx7nw5vrh2vxy","k":"b","t":"mvz81ljwnvk6i","text":"SP = 120           P = 20%              CP = ?","o":[],"a":-1,"x":"","c":1796308822215,"u":1796308822215}
+{"id":"mx7nw5vrh2vxy","k":"b","t":"mvz81ljwnvk6i","text":"SP = 120           P = 20%              CP = ?","o":[],"a":-1,"x":"","c":1796308822215,"u":1796308822215},
+{"id":"mx7o354248x7d","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for ₹ 355, there is a loss of 29%. To gain 21%, it should be sold for : (a) ₹ 629.20 (b) ₹ 580.80 (c) ₹ 605 (d) ₹ 635","o":[],"a":-1,"x":"","c":1796309147815,"u":1796309147810},
+{"id":"mx7o35424d3n2","k":"b","t":"mvz81ljwnvk6i","text":"By selling an article for Rs.2,200, a profit of 10% is earned. If the same article is sold for Rs.2,600, then what will be the gain percentage? (a) 20% (b) 15% (c) 37% (d) 30%","o":[],"a":-1,"x":"","c":1796309147818,"u":1796309147810},
+{"id":"mx7o35424svir","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper sold an article at 16 2/3 % loss. If the selling price is ₹ 500, then find the cost price.","o":[],"a":-1,"x":"","c":1796309147811,"u":1796309147810},
+{"id":"mx7o35426wee3","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for ₹ 480, there is a loss of 16 2/3 %. To gain 8 1/3 %, it should be sold for : (a) ₹ 620 (b) ₹ 624 (c) ₹ 605 (d) ₹ 750","o":[],"a":-1,"x":"","c":1796309147816,"u":1796309147810},
+{"id":"mx7o3542a2izz","k":"b","t":"mvz81ljwnvk6i","text":"By selling a book for ₹ 450, I lose 20%. For what amount should I sell it to gain 20% profit?","o":[],"a":-1,"x":"","c":1796309147814,"u":1796309147810},
+{"id":"mx7o3542c1n36","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for ₹ 990, there is a profit of 11 1/9 %. For a loss of 9 1/11 %, it should be sold for : (a) ₹ 1000 (b) ₹ 900 (c) ₹ 810 (d) ₹ 1600","o":[],"a":-1,"x":"","c":1796309147817,"u":1796309147810},
+{"id":"mx7o3542u3yli","k":"b","t":"mvz81ljwnvk6i","text":"The selling price of a mobile phone is Rs 59,620 and it was sold at 8.4% profit. The cost price (in Rs) of the mobile phone is: (a) 52000 (b) 55000 (c) 45000 (d) 50000","o":[],"a":-1,"x":"","c":1796309147812,"u":1796309147810},
+{"id":"mx7o3542v87s1","k":"b","t":"mvz81ljwnvk6i","text":"If a book is sold at 300% profit , then ratio of cost price to the selling price is : (a) 1 : 2 (b) 1 : 3 (c) 1 : 4 (d) 2 : 3","o":[],"a":-1,"x":"","c":1796309147813,"u":1796309147810},
+{"id":"mx7o3542x8hxt","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper sold and article at 40% loss. If the selling price is ₹ 6000. Find the cost price.","o":[],"a":-1,"x":"","c":1796309147810,"u":1796309147810}
 ]
 }
