@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":394,"c":1793621690204,"u":1796315285837},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":395,"c":1793621690204,"u":1796318005606},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -1124,6 +1124,7 @@
 {"id":"mx7rqp86rxrie","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper claims that he is selling sugar at Rs. 27/kg which cost him Rs. 30/kg, but he gives 750 grams instead of 1000 grams. What is his profit or loss percentage?\n(1) 10% loss (2) 7.5% profit (3) 2.5 %loss (4) 20% profit","o":[],"a":-1,"x":"","c":1796315285827,"u":1796315285814},
 {"id":"mx7rqp86uu14y","k":"b","t":"mvz81ljwnvk6i","text":"Ramesh claims that he is selling onions at Rs.36 per kg, which costs him Rs.40 per kg, but he gives 800 grams instead of 1 kg. Find Ramesh's percentage gain or loss.\n(1) Gain 13.5% (2) Loss 13.5% (3) Gain 12.5% (4) Gain 12.5%","o":[],"a":-1,"x":"","c":1796315285829,"u":1796315285814},
 {"id":"mx7rqp86wrmh9","k":"b","t":"mvz81ljwnvk6i","text":"Sukhvir purchased some perishable items for sale but 30% of these items could not be sold and went bad. However, Sukhvir managed to sell the rest of the items at a price that helped him to earn an overall profit of 18%. At what percentage above the cost price of each item purchased by Sukhvir did he sell each of the items that did not go bad?\n(1) 49% (2) 70% (3) 63% (4) 75%","o":[],"a":-1,"x":"","c":1796315285834,"u":1796315285814},
-{"id":"mx7rqp86x7wu5","k":"b","t":"mvz81ljwnvk6i","text":"B purchased 1.6 kg of rice from a retailer at Rs. 180 per kg from a wholesaler who uses a weight of 950 grams for the one kg weight. B sold all these apples at Rs. 180 per kg but used a weight of 750 grams for the one kg weight. Find the percentage profit earned by B in the transaction (correct to 2 places of decimal).\n(1) 25.75% (2) 26.67% (3) 22.55% (4) 33.33%","o":[],"a":-1,"x":"","c":1796315285835,"u":1796315285814}
+{"id":"mx7rqp86x7wu5","k":"b","t":"mvz81ljwnvk6i","text":"B purchased 1.6 kg of rice from a retailer at Rs. 180 per kg from a wholesaler who uses a weight of 950 grams for the one kg weight. B sold all these apples at Rs. 180 per kg but used a weight of 750 grams for the one kg weight. Find the percentage profit earned by B in the transaction (correct to 2 places of decimal).\n(1) 25.75% (2) 26.67% (3) 22.55% (4) 33.33%","o":[],"a":-1,"x":"","c":1796315285835,"u":1796315285814},
+{"id":"mx7tczsz43x3s","k":"b","t":"mvz81ljwnvk6i","text":"Divya bought a car for Rs 3,50,000 and sold it for Rs 4,35,000. Whatt is her percentage profit (correct up to one decimal place)? (1) 23.3% (2) 24.3% (3) 21.5% (4) 20.7%","o":[],"a":-1,"x":"","ans":"2","c":1796318005571,"u":1796318005572}
 ]
 }
