@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":21,"c":1793621690204,"u":1796309522589},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":26,"c":1793621690204,"u":1796309696133},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -751,6 +751,11 @@
 {"id":"mx7ob6a2v1dxq","k":"b","t":"mvz81ljwnvk6i","text":"The difference in selling prices of an article when sold at 15% profit and 17% loss is ₹ 96. If it is sold at 10% profit, then what is the selling price?","o":[],"a":-1,"x":"","c":1796309522573,"u":1796309522570},
 {"id":"mx7ob6a2vpva6","k":"b","t":"mvz81ljwnvk6i","text":"An article is sold for ₹ 2070 at a profit of 15%. If the article is sold for ₹ 1890, then what will be gain or loss percent?","o":[],"a":-1,"x":"","c":1796309522570,"u":1796309522570},
 {"id":"mx7ob6a2wlq95","k":"b","t":"mvz81ljwnvk6i","text":"An article is sold at a profit of 13 1/4 %. Had it been sold for Rs 76.70 more, the profit would have been 16 1/5 %. 50% of the cost price of the article (in Rs) is: (a) 1250 (b) 2500 (c) 1300 (d) 1500","o":[],"a":-1,"x":"","c":1796309522575,"u":1796309522570},
-{"id":"mx7ob6a2xrpt6","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for Rs 768, the profit percentage is x%. When the same article is sold for Rs 896, the profit percentage is (x + 20)%. What is the value of x?","o":[],"a":-1,"x":"","c":1796309522578,"u":1796309522570}
+{"id":"mx7ob6a2xrpt6","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for Rs 768, the profit percentage is x%. When the same article is sold for Rs 896, the profit percentage is (x + 20)%. What is the value of x?","o":[],"a":-1,"x":"","c":1796309522578,"u":1796309522570},
+{"id":"mx7oew6t2t6aj","k":"b","t":"mvz81ljwnvk6i","text":"By selling 33 metres cloth radhe gains the cost price of 11 metres. What is his gain percent ?","o":[],"a":-1,"x":"","c":1796309696118,"u":1796309696117},
+{"id":"mx7oew6t4slwi","k":"b","t":"mvz81ljwnvk6i","text":"By selling 14 articles a person loses the cost price of 2 articles. What is its loss percentage ? (up to one decimal place)","o":[],"a":-1,"x":"","c":1796309696119,"u":1796309696117},
+{"id":"mx7oew6t5agk1","k":"b","t":"mvz81ljwnvk6i","text":"After selling 25 articles, a shopkeeper earns profit equal to the cost price of 5 articles. If he bought articles of total ₹800 then he will have sold it for.","o":[],"a":-1,"x":"","c":1796309696121,"u":1796309696117},
+{"id":"mx7oew6t98e46","k":"b","t":"mvz81ljwnvk6i","text":"By selling two articles for ₹ 800, a person gains the cost price of 5 articles. The profit percent is :","o":[],"a":-1,"x":"","c":1796309696120,"u":1796309696117},
+{"id":"mx7oew6tg92yb","k":"b","t":"mvz81ljwnvk6i","text":"The cost price of 15 article is equal to selling price of 10 article. Then find the profit or loss percentage.","o":[],"a":-1,"x":"","c":1796309696117,"u":1796309696117}
 ]
 }
