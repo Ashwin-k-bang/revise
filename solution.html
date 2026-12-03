@@ -56,8 +56,9 @@ function paint(c,grid){
   c.lineCap=c.lineJoin='round';
   for(const s of S){const p=s.p;c.strokeStyle=s.c;c.lineWidth=s.w;c.beginPath();c.moveTo(p[0],p[1]);if(p.length<4)c.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}
 }
+var lw=0,lockY=0;
 function fit(){
-  sc=cv.getBoundingClientRect().width/1000||1;
+  lw=cv.getBoundingClientRect().width;sc=lw/1000||1;
   const dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(12e6/(1000*H*sc*sc)));
   cv.style.height=H*sc+'px';cv.width=Math.round(1000*sc*dpr);cv.height=Math.round(H*sc*dpr);
   cx.setTransform(cv.width/1000,0,0,cv.height/H,0,0);paint(cx,true);
@@ -71,7 +72,7 @@ const tp=new Map();
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
   if(e.pointerType==='touch')return;
-  cv.setPointerCapture(e.pointerId);
+  cv.setPointerCapture(e.pointerId);lockY=scrollY;
   draw=true;const p=pt(e);
   if(er){erase(p);return}
   cs={c:col,w:SIZES[si][1],p:[p[0],p[1]]};S.push(cs);dirty=true;
@@ -89,11 +90,12 @@ cv.addEventListener('pointermove',e=>{
   }
 });
 ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tp.delete(e.pointerId);if(e.pointerType==='touch')return;draw=false;cs=null}));
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tp.set(e.pointerId,[e.clientX,e.clientY])});
+const fresh=()=>{const n=performance.now();for(const v of tp.values())if(n-v[2]>400)return false;return true};   // all three fingers must be moving; a stale or resting touch never scrolls
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')tp.set(e.pointerId,[e.clientX,e.clientY,performance.now()])});
 /* three-finger scroll: follow the centre of the three fingers once per screen frame, with a little easing, so it moves smoothly */
 let gy=null,sy=0,tgt=0,raf=0;
 function scrollLoop(){
-  raf=0;const on=tp.size===3&&!draw;
+  raf=0;const on=tp.size===3&&!draw&&fresh();
   if(on){let c=0;for(const v of tp.values())c+=v[1];c/=3;
     if(gy===null){gy=c;tgt=sy=scrollY}
     else{const max=document.documentElement.scrollHeight-innerHeight;tgt=Math.max(0,Math.min(max,tgt+gy-c));gy=c}}
@@ -101,7 +103,7 @@ function scrollLoop(){
   if(Math.abs(tgt-sy)>.3){sy+=(tgt-sy)*.5;scrollTo(0,sy)}
   if(on||Math.abs(tgt-sy)>.3)raf=requestAnimationFrame(scrollLoop);
 }
-document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;if(!tp.has(e.pointerId))return;tp.set(e.pointerId,[e.clientX,e.clientY]);if(tp.size===3&&!draw&&!raf)raf=requestAnimationFrame(scrollLoop)});
+document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')return;if(!tp.has(e.pointerId))return;tp.set(e.pointerId,[e.clientX,e.clientY,performance.now()]);if(tp.size===3&&!draw&&!raf)raf=requestAnimationFrame(scrollLoop)});
 ['pointerup','pointercancel'].forEach(v=>document.addEventListener(v,e=>{if(e.pointerType==='touch')tp.delete(e.pointerId)}));
 const mode=x=>{er=x;$('#pen').classList.toggle('on',!x);$('#era').classList.toggle('on',x)};
 $('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
@@ -127,7 +129,9 @@ $('#sv').onclick=async()=>{
   const rec={...cur,xi,xs:xs,xh:xh};if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
   await RV.put(rec);dirty=false;location.replace(editUrl);
 };
-addEventListener('resize',()=>{if(cv.getBoundingClientRect().width)fit()});
+/* never reposition while writing: ignore resizes that don't change the width (iPad toolbar / address bar), and hold the scroll position while the pencil is down */
+addEventListener('resize',()=>{const w=cv.getBoundingClientRect().width;if(w&&Math.abs(w-lw)>1&&!draw)fit()});
+addEventListener('scroll',()=>{if(draw&&Math.abs(scrollY-lockY)>.5)scrollTo(0,lockY)},{passive:true});
 RV.open().then(async()=>{
   const d=await RV.all();cur=d.bank.find(b=>b.id===qid)||null;
   if(!cur){document.body.innerHTML='<p style="padding:16px">Question not found. It may have been deleted.</p>';return}
