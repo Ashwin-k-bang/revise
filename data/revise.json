@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":59,"c":1793621690204,"u":1796310440317},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":66,"c":1793621690204,"u":1796310559320},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -789,6 +789,13 @@
 {"id":"mx7ouuelry593","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper bought 40 pieces of an article at a rate of Rs 50 per item. He sold 35 pieces with 20% profit. The remaining 5 pieces were found to be damaged and he sold them with 10% loss. Find his overall profit percentage.","o":[],"a":-1,"x":"","c":1796310440301,"u":1796310440301},
 {"id":"mx7ouuely00vy","k":"b","t":"mvz81ljwnvk6i","text":"A house and a shop each was sold at 1 lakh. There was 20% loss on house and 20% profit on shop. The overall result will be?","o":[],"a":-1,"x":"","c":1796310440306,"u":1796310440301},
 {"id":"mx7ouuelym0xb","k":"b","t":"mvz81ljwnvk6i","text":"Radha bought a fridge and a washing machine together for ₹ 57300. She sold the fridge at a profit of 15% and washing machine at a loss of 24% and both are sold at the same price. The cost price of washing machine (in ₹) is :","o":[],"a":-1,"x":"","c":1796310440307,"u":1796310440301},
-{"id":"mx7ouuelzlx35","k":"b","t":"mvz81ljwnvk6i","text":"Radha bought a fridge and a washing machine together for ₹ 57300. She sold the fridge at a profit of 15% and washing machine at a loss of 24% and both are sold at the same price. The cost price of washing machine (in ₹) is :","o":[],"a":-1,"x":"","c":1796310440304,"u":1796310440301}
+{"id":"mx7ouuelzlx35","k":"b","t":"mvz81ljwnvk6i","text":"Radha bought a fridge and a washing machine together for ₹ 57300. She sold the fridge at a profit of 15% and washing machine at a loss of 24% and both are sold at the same price. The cost price of washing machine (in ₹) is :","o":[],"a":-1,"x":"","c":1796310440304,"u":1796310440301},
+{"id":"mx7oxe8220ltv","k":"b","t":"mvz81ljwnvk6i","text":"Vijay bought a fridge and a washing machine together for ₹ 38,200. He sold the fridge at a profit of 15% and washing machine at a loss of 24% and both are sold at the same price. The cost price of the washing machine is :","o":[],"a":-1,"x":"","c":1796310559298,"u":1796310559298},
+{"id":"mx7oxe82d0201","k":"b","t":"mvz81ljwnvk6i","text":"By selling 32 oranges in one rupee, a man loses 40%. How many for one rupee should he sell in order to gain 20% ?","o":[],"a":-1,"x":"","c":1796310559303,"u":1796310559298},
+{"id":"mx7oxe82gltdb","k":"b","t":"mvz81ljwnvk6i","text":"X sells two articles for ₹ 4000 each with no loss and no gain in the overall transaction. If one was sold at a gain of 25%, the other is sold at a loss of","o":[],"a":-1,"x":"","c":1796310559299,"u":1796310559298},
+{"id":"mx7oxe82i938t","k":"b","t":"mvz81ljwnvk6i","text":"By selling 90 ball pens for ₹ 160 a person loses 20%. The number of ball pens, which should be sold for ₹ 96 so as to have a profit of 20% is","o":[],"a":-1,"x":"","c":1796310559302,"u":1796310559298},
+{"id":"mx7oxe82jf5sp","k":"b","t":"mvz81ljwnvk6i","text":"Munni bought a mobile and a gun for ₹ 115. She sold gun at 20% gain and mobile at 30% gain. She found that cost price of gun is equal to selling price of mobile. Find her overall profit amount and profit percent?","o":[],"a":-1,"x":"","c":1796310559301,"u":1796310559298},
+{"id":"mx7oxe82n1yzc","k":"b","t":"mvz81ljwnvk6i","text":"A person bought 7 apples for ₹ 3. At what price he should sell 100 apples to get the profit of 33%.","o":[],"a":-1,"x":"","c":1796310559304,"u":1796310559298},
+{"id":"mx7oxe82op57s","k":"b","t":"mvz81ljwnvk6i","text":"Two articles were sold for ₹ 2400 each by a shopkeeper. The shopkeeper incurred no profit and no loss on the whole transaction. If one of the two articles sold at a profit of 20%, then what was the loss incurred on the other article?","o":[],"a":-1,"x":"","c":1796310559300,"u":1796310559298}
 ]
 }
