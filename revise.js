@@ -67,7 +67,7 @@ const RV=(()=>{
     const ids=new Set(topics.map(t=>t.id));
     const logs=raw.filter(e=>e.k==='r'&&ids.has(e.t)).sort((a,b)=>b.ts-a.ts);
     const questions=raw.filter(e=>e.k==='q'&&ids.has(e.t)).sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
-    const bank=raw.filter(e=>e.k==='b'&&ids.has(e.t)).sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
+    const bank=raw.filter(e=>e.k==='b'&&ids.has(e.t)).sort((a,b)=>{const sa=(a.x||a.xi)?1:0,sb=(b.x||b.xi)?1:0;if(sa!==sb)return sb-sa;/* solved questions first, oldest solution first; the rest in your own order */const ka=sa?(a.xt||a.c||0):(a.c||0),kb=sb?(b.xt||b.c||0):(b.c||0);return ka-kb||(a.id<b.id?-1:1)});
     const attempts=raw.filter(e=>e.k==='a'&&ids.has(e.t)).sort((a,b)=>b.ts-a.ts);
     const notes=raw.filter(e=>e.k==='n'&&ids.has(e.t)).sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
     return{topics,logs,sections,questions,bank,attempts,notes};

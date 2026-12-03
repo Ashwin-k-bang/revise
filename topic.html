@@ -204,7 +204,7 @@ function listR(){
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return `<div class="qi${b.x?' sol':''}" data-id="${esc(b.id)}">${S?'':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
+    return `<div class="qi${(b.x||b.xi)?' sol':''}" data-id="${esc(b.id)}">${S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
 }
 const clearS=()=>{S='';$('#qs').value='';$('#qx').hidden=true;onlyM=true;$('#qf').setAttribute('aria-pressed','true');$('#qf').textContent='Only matches: On';listR();$('#qs').focus()};
@@ -220,10 +220,10 @@ function notesR(){const nl=$('#nList');if(!nl)return;
 /* ----- drag to reorder (uses the question's c value; only the moved question is rewritten) ----- */
 let dg=null;
 async function place(id,idx){
-  const order=B.filter(b=>b.id!==id),m=B.find(b=>b.id===id);
-  if(!m||B.indexOf(m)===idx)return;
+  const U=B.filter(b=>!(b.x||b.xi)),order=U.filter(b=>b.id!==id),m=U.find(b=>b.id===id);   // only questions without a solution can be reordered
+  if(!m||U.indexOf(m)===idx)return;
   const p=order[idx-1],n=order[idx];let ch;
-  if(p&&n&&n.c-p.c<0.01){const base=Math.min(...B.map(b=>b.c||0));ch=[...order.slice(0,idx),m,...order.slice(idx)].map((b,i)=>({...b,c:base+i*1000}))}
+  if(p&&n&&n.c-p.c<0.01){const base=Math.min(...U.map(b=>b.c||0));ch=[...order.slice(0,idx),m,...order.slice(idx)].map((b,i)=>({...b,c:base+i*1000}))}
   else ch=[{...m,c:p&&n?(p.c+n.c)/2:n?n.c-1000:p.c+1000}];
   await RV.putMany(ch);await load();
 }
@@ -238,7 +238,7 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(dg){dg.y=e.clientY;dm()}});
 ['pointerup','pointercancel'].forEach(v=>document.addEventListener(v,async()=>{
   if(!dg)return;const d=dg;dg=null;clearInterval(d.iv);d.g.remove();d.ln.remove();d.row.classList.remove('lift');
-  if(v==='pointerup'){const o=B.filter(b=>b.id!==d.id);await place(d.id,d.ref?o.findIndex(b=>b.id===d.ref.dataset.id):o.length)}else listR()}));
+  if(v==='pointerup'){const o=B.filter(b=>b.id!==d.id&&!(b.x||b.xi));let k=d.ref?o.findIndex(b=>b.id===d.ref.dataset.id):o.length;if(k<0)k=0;await place(d.id,k)}else listR()}));
 
 const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
 async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);N=d.notes.filter(n=>n.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}

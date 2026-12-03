@@ -82,6 +82,7 @@ async function persist(){
   Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
   if(img)rec.img=img;else if(noImg)rec.img='';
   if(noXi){rec.xi='';rec.xs=[]}
+  if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;   // when the solution was first added decides its place in the list
   await RV.put(rec);await syncCount(tid);cur=rec;img='';noImg=false;noXi=false;return true;
 }
 const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi);

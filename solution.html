@@ -104,7 +104,8 @@ $('#sv').onclick=async()=>{
     const c=o.getContext('2d');c.translate(-x0,-y0);paint(c,false);
     xi=o.toDataURL('image/jpeg',.6);
   }
-  await RV.put({...cur,xi,xs:xs,xh:xh});dirty=false;location.replace(editUrl);
+  const rec={...cur,xi,xs:xs,xh:xh};if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
+  await RV.put(rec);dirty=false;location.replace(editUrl);
 };
 addEventListener('resize',()=>{if(cv.getBoundingClientRect().width)fit()});
 RV.open().then(async()=>{
