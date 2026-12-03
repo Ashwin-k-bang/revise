@@ -52,8 +52,10 @@ const RV=(()=>{
   const tx=(mode,f)=>new Promise((res,rej)=>{const t=db.transaction('items',mode);const o=f(t.objectStore('items'));t.oncomplete=()=>res(o&&o.result);t.onerror=()=>rej(t.error)});
   const allRaw=()=>tx('readonly',s=>s.getAll());
   const putRaw=l=>tx('readwrite',s=>{l.forEach(e=>s.put(e))});
+  /* same timestamp: a copy that has the handwritten solution beats one that lost it (older versions of this app dropped it when syncing) */
+  const richer=(e,o)=>(e.u||0)===(o.u||0)&&((e.xi&&!o.xi)||(e.xs&&e.xs.length&&!(o.xs&&o.xs.length)));
   const putNewer=l=>new Promise((res,rej)=>{let n=0;const t=db.transaction('items','readwrite'),s=t.objectStore('items');
-    l.forEach(e=>{const g=s.get(e.id);g.onsuccess=()=>{const o=g.result;if(!o||(e.u||0)>(o.u||0)){s.put(e);n++}}});
+    l.forEach(e=>{const g=s.get(e.id);g.onsuccess=()=>{const o=g.result;if(!o||(e.u||0)>(o.u||0)||richer(e,o)){s.put(e);n++}}});
     t.oncomplete=()=>res(n>0);t.onerror=()=>rej(t.error)});
   const put=e=>{const r=putRaw([{...e,u:Date.now()}]);kick();tabsR();return r};
   const putMany=l=>{const n=Date.now();const r=putRaw(l.map(e=>({...e,u:n})));kick();tabsR();return r};
@@ -87,7 +89,7 @@ const RV=(()=>{
   };
   const nEnt=e=>e.del?{id:e.id,del:true,u:e.u||0}
     :e.k==='q'?{id:e.id,k:'q',t:e.t,text:e.text||'',c:e.c||0,u:e.u||0}
-    :e.k==='b'?{id:e.id,k:'b',t:e.t,text:e.text||'',o:e.o||[],a:e.a==null?-1:e.a,x:e.x||'',...(e.ans?{ans:e.ans}:{}),...(e.img?{img:e.img}:{}),...(e.ink?{ink:e.ink}:{}),c:e.c||0,u:e.u||0}
+    :e.k==='b'?{id:e.id,k:'b',t:e.t,text:e.text||'',o:e.o||[],a:e.a==null?-1:e.a,x:e.x||'',...(e.ans?{ans:e.ans}:{}),...(e.img?{img:e.img}:{}),...(e.ink?{ink:e.ink}:{}),...(e.xi?{xi:e.xi}:{}),...(e.xs&&e.xs.length?{xs:e.xs}:{}),...(e.xh?{xh:e.xh}:{}),...(e.xt?{xt:e.xt}:{}),c:e.c||0,u:e.u||0}
     :e.k==='a'?{id:e.id,k:'a',t:e.t,q:e.q,ms:e.ms||0,sel:e.sel==null?-1:e.sel,ok:e.ok?1:0,ts:e.ts,...(e.cl?{cl:1}:{}),u:e.u||0}
     :e.k==='n'?{id:e.id,k:'n',t:e.t,h:e.h||1400,s:e.s||[],c:e.c||0,u:e.u||0}
     :e.k==='s'?{id:e.id,k:'s',name:e.name||'',c:e.c||0,u:e.u||0}
@@ -100,7 +102,7 @@ const RV=(()=>{
     return Array.isArray(j.items)?j.items:[];
   }
   /* newest timestamp wins; on a tie the remote copy wins, so every device converges */
-  function merge(a,b){const m=new Map();a.forEach(e=>m.set(e.id,e));b.forEach(e=>{const o=m.get(e.id);if(!o||(e.u||0)>(o.u||0))m.set(e.id,e)});return[...m.values()]}
+  function merge(a,b){const m=new Map();a.forEach(e=>m.set(e.id,e));b.forEach(e=>{const o=m.get(e.id);if(!o||(e.u||0)>(o.u||0)||richer(e,o))m.set(e.id,e)});return[...m.values()]}
   async function pull(c){
     const q=c.branch?'?ref='+encodeURIComponent(c.branch):'';
     const r=await fetch(url(c)+q,{headers:hdr(c,etag?{'If-None-Match':etag}:{}),cache:'no-store'});
