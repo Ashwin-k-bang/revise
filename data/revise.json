@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":90,"c":1793621690204,"u":1796311265212},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":92,"c":1793621690204,"u":1796311347231},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -820,6 +820,8 @@
 {"id":"mx7p8g8wz3vxa","k":"b","t":"mvz81ljwnvk6i","text":"A person bought two watches for ₹ 1800 and sold the first at 10% profit and second at 20% profit. If he sold the first at 20% profit and 2nd at 10% profit he could get ₹ 15 more. Find difference between CP of both the watches.","o":[],"a":-1,"x":"","c":1796311075138,"u":1796311075136},
 {"id":"mx7pacsesmw0o","k":"b","t":"mvz81ljwnvk6i","text":"The CP of 3 articles is Rs 200 and SP of same 2 articles is Rs 500. Find the P/L%","o":[],"a":-1,"x":"","c":1796311163966,"u":1796311163966},
 {"id":"mx7pbg7wer73m","k":"b","t":"mvz81ljwnvk6i","text":"If two articles-\n(1) Same SP\n(2) P% = L%","o":[],"a":-1,"x":"","c":1796311215068,"u":1796311215069},
-{"id":"mx7pciw2ngxd1","k":"b","t":"mvz81ljwnvk6i","text":"1. 16 2/3% profit\n2.  11 1/9% loss\n\nbut both have same SP,  find the overall P/L?","o":[],"a":-1,"x":"","c":1796311265186,"u":1796311265187}
+{"id":"mx7pciw2ngxd1","k":"b","t":"mvz81ljwnvk6i","text":"1. 16 2/3% profit\n2.  11 1/9% loss\n\nbut both have same SP,  find the overall P/L?","o":[],"a":-1,"x":"","c":1796311265186,"u":1796311265187},
+{"id":"mx7pdh856j1e9","k":"b","t":"mvz81ljwnvk6i","text":"Person got 33.33% profit by using false weight. Find the false weight if promise to give 1000gm.","o":[],"a":-1,"x":"","c":1796311309685,"u":1796311309685},
+{"id":"mx7pea640fwqp","k":"b","t":"mvz81ljwnvk6i","text":"Person got 11 1/9% profit by using false weight. Find the false weight if promise to give 1000gm.","o":[],"a":-1,"x":"","c":1796311347196,"u":1796311347196}
 ]
 }
