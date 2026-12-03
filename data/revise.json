@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":35,"c":1793621690204,"u":1796309939584},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":36,"c":1793621690204,"u":1796309989225},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -765,6 +765,7 @@
 {"id":"mx7ok41ag0gl9","k":"b","t":"mvz81ljwnvk6i","text":"On selling an article for ₹ 800 , a person loses 20% of its selling price. At what price should he sell it to gain 25% on its cost price ?","o":[],"a":-1,"x":"","c":1796309939568,"u":1796309939567},
 {"id":"mx7ok41aibwjt","k":"b","t":"mvz81ljwnvk6i","text":"By selling an article for Rs. 640, a person loses 15% of its selling price. At what price (in Rs.) should he sell it to gain 15% on its cost price?\n(a) 835 (b) 832 (c) 836.60 (d) 846.40","o":[],"a":-1,"x":"","c":1796309939569,"u":1796309939567},
 {"id":"mx7ok41av4mj8","k":"b","t":"mvz81ljwnvk6i","text":"If a person calculates his loss % on Selling Price and according to him, his loss is 37.5%. Find his actual loss %.","o":[],"a":-1,"x":"","c":1796309939567,"u":1796309939567},
-{"id":"mx7ok41ay6inv","k":"b","t":"mvz81ljwnvk6i","text":"There are 2 friends Neeraj and Deepak. Neeraj calculates his profit % on SP whereas Deepak calculates his profit % on CP. If both claim to make 20% profit and the difference between there actual profit is ₹ 100 and the SP of both is same. Find their SP.","o":[],"a":-1,"x":"","c":1796309939570,"u":1796309939567}
+{"id":"mx7ok41ay6inv","k":"b","t":"mvz81ljwnvk6i","text":"There are 2 friends Neeraj and Deepak. Neeraj calculates his profit % on SP whereas Deepak calculates his profit % on CP. If both claim to make 20% profit and the difference between there actual profit is ₹ 100 and the SP of both is same. Find their SP.","o":[],"a":-1,"x":"","c":1796309939570,"u":1796309939567},
+{"id":"mx7ol6bx1ks4m","k":"b","t":"mvz81ljwnvk6i","text":"The ratio of profit when aritcle is sold at 1400 to loss when sold at 700 is 4 : 3 . Find CP","o":[],"a":-1,"x":"","c":1796309989197,"u":1796309989197}
 ]
 }
