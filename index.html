@@ -137,7 +137,7 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
   <div class="legend" id="legend"></div>
   <div id="secs"></div>
   <button class="newsec" id="addsec" type="button">+ New section (separate heatmap &amp; planner)</button>
-  <p class="note" style="margin-top:16px">Tap a box (or &#8599;) = open the topic page. Practise questions there: each question counts toward completion for 30 days after you last practised it (or added its solution).</p>
+  <p class="note" style="margin-top:16px">Tap a box (or press and hold) = open the topic page, where you practice questions. Completion = how fresh your practiced questions are: each counts fully on the day and fades to zero over 30 days. Adding a solution also logs the question as practiced.</p>
 </main>
 
 <dialog id="dlg">
@@ -147,16 +147,16 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
 
-<script src="revise.js?v=11"></script>
+<script src="revise.js?v=13"></script>
 <script>
-let T=[],L=[],Bk=[],S=[],Q=[],mode='topic',pendSec='';
+let T=[],L=[],BK=[],AT=[],S=[],Q=[],mode='topic',pendSec='';
 const topicUrl=id=>'topic.html?t='+encodeURIComponent(id);
 const secList=()=>[{id:'',name:'Main'},...S];
 const paceKey=sid=>'rv-pace'+(sid?'-'+sid:'');
 const paceOf=sid=>{try{return localStorage.getItem(paceKey(sid))||''}catch(e){return''}};
 
 function boxHTML(t){
-  const s=scoreOf(t,L),uq=Q.filter(q=>q.t===t.id).length;
+  const s=scoreOf(t,BK,AT),uq=Q.filter(q=>q.t===t.id).length;
   return `<button class="box${s.S>75?' lite':''}${uq?' hasq':''}" data-id="${esc(t.id)}" style="--c:${colourOf(s.S)}" aria-label="${esc(t.name)}, ${s.pct}% complete, ${t.n||0} questions, ${uq} unsolved, ${esc(s.label)}. Tap to open.">
     <a class="go" href="${topicUrl(t.id)}" aria-label="Open ${esc(t.name)} page">&#8599;</a>${uq?`<span class="uq">${uq} unsolved</span>`:''}
     <span class="p">${s.pct}%</span><span class="n">${esc(t.name)}</span><span class="d">${esc(s.label)}</span><span class="q">${t.n||0} Q</span></button>`;
@@ -192,19 +192,17 @@ function render(){
 function buildModel(all){
   const ts=all.filter(t=>t.n>0),skipped=all.length-ts.length;
   if(!ts.length)return null;
-  /* age in days of each question's last practice (Infinity = never practised or expired). Questions not yet in the list count as unpractised. */
-  const ages=[];
-  ts.forEach(t=>{
-    const m=lastByQ(L,t.id),bank=Bk.filter(b=>b.t===t.id);
-    bank.forEach(b=>ages.push(m.has(b.id)?daysSince(m.get(b.id)):Infinity));
-    for(let i=bank.length;i<t.n;i++)ages.push(Infinity);
-  });
-  /* need[D] = questions that must be practised by day D (today = day 1) so that all are still counted on day D */
-  const need=[0];for(let D=1;D<=LIFE;D++)need[D]=ages.filter(a=>a+D-1>=LIFE).length;
-  const qNeed=[0];for(let D=1;D<=LIFE;D++)qNeed[D]=need[D]/D;
+  const MAXD=WIN,by=ts.map(t=>[...qState(t,BK,AT).values()].map(v=>v.d));
+  const qNeed=[0];let need1=0;
+  for(let D=1;D<=MAXD;D++){
+    /* on day D a question is inside the window if its age then (d+D-1) is under 30; everything else must be practiced within the D days */
+    let need=0;ts.forEach((t,i)=>{const ok=by[i].filter(d=>d+D-1<WIN).length;need+=Math.max(0,t.n-ok)});
+    if(D===1)need1=need;
+    qNeed[D]=need/D;
+  }
   const qmin=Math.min(...qNeed.slice(1));
-  const daysFor=q=>{for(let D=1;D<=LIFE;D++)if(need[D]<=q*D+1e-9)return D;return null};
-  return{skipped,need1:need[1],qmin,qlim:Math.ceil(qmin-1e-9),daysFor};
+  const daysFor=q=>{for(let D=1;D<=MAXD;D++)if(qNeed[D]<=q+1e-9)return D;return null};
+  return{skipped,need1,qmin,qlim:Math.ceil(qmin-1e-9),daysFor};
 }
 function plan(q,all){
   const m=buildModel(all);
@@ -237,7 +235,7 @@ function drawChart(sid,box,all,uq){
     if(userD)g+=`<circle class="dot" cx="${X(uq)}" cy="${Y(userD)}" r="5"/>`;
   }
   g+=`<line class="axis" x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}"/><line class="axis" x1="${l}" x2="${l}" y1="${t}" y2="${t+ph}"/>`;
-  g+=`<text x="${l+pw/2}" y="${H-6}" text-anchor="middle">Questions per day</text><text x="12" y="${t+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${t+ph/2})">Days until all at 100%</text>`;
+  g+=`<text x="${l+pw/2}" y="${H-6}" text-anchor="middle">Questions per day</text><text x="12" y="${t+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${t+ph/2})">Days to cover all questions</text>`;
   g+=`<line class="tipl" x1="0" x2="0" y1="${t}" y2="${t+ph}" style="display:none"/><text class="tipt" x="${l}" y="14"></text>`;
   box.innerHTML=`<svg class="cht" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart: days until every topic is fully revised against questions per day. Not possible below ${qlim} questions per day.">${g}</svg>
     <div class="chtkey"><span><i style="background:var(--acc)"></i>Days needed</span><span><i style="background:var(--rec);opacity:.35"></i>Not possible (below ${qlim}/day)</span>${uq>0?'<span><i style="background:none;border:1px dashed var(--acc)"></i>Your pace</span>':''}</div>`;
@@ -252,12 +250,12 @@ function updatePlan(sec){
   const r=plan(q,all);
   if(r.k==='none'){out.innerHTML='<div class="sub">Open a topic and enter its total number of questions first.</div>';return}
   const skip=r.skipped?`<div class="sub">${r.skipped} topic${r.skipped>1?'s have':' has'} no total questions yet and ${r.skipped>1?'are':'is'} left out.</div>`:'';
-  if(r.k==='done'){out.innerHTML='<div class="big">Already complete</div><div class="sub">Every topic is at 100% right now.</div>'+skip;return}
-  if(r.k==='never'){out.innerHTML=`<div class="warn">Not reachable at ${q} questions/day.</div><div class="sub">A question stops counting 30 days after you last practised it, so to hold every topic at 100% together you need at least ${r.min} questions/day.</div>`+skip;return}
+  if(r.k==='done'){out.innerHTML='<div class="big">Already complete</div><div class="sub">Every question has been practiced in the last 30 days.</div>'+skip;return}
+  if(r.k==='never'){out.innerHTML=`<div class="warn">Not reachable at ${q} questions/day.</div><div class="sub">Practice fades over 30 days, so to keep every question inside that window you need at least ${r.min} questions/day.</div>`+skip;return}
   const d=new Date();d.setDate(d.getDate()+r.D-1);
   out.innerHTML=`<div class="big">${r.D} day${r.D>1?'s':''}</div>
-    <div>Every topic reaches 100% on <b>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b> (counting today as day 1).</div>
-    <div class="sub">${Math.round(r.D*q)} questions in total at ${q} a day. Counts each question's latest practice; it stops counting after 30 days.</div>`+skip;
+    <div>Every question is back inside the 30-day window on <b>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b> (counting today as day 1).</div>
+    <div class="sub">${Math.round(r.D*q)} questions in total at ${q} a day. Counts each question's latest practice and the 30-day window.</div>`+skip;
 }
 /* hover / touch the chart to read any point */
 function chartTip(e){
@@ -271,7 +269,7 @@ function chartTip(e){
   tx.textContent=d?`${q} q/day → ${d} day${d>1?'s':''}`:`${q} q/day → not possible`;
   tx.setAttribute('text-anchor',x>c.W/2?'end':'start');tx.setAttribute('x',x>c.W/2?Math.min(x,c.W-4):Math.max(x,4));
 }
-async function load(){const d=await RV.all();T=d.topics;L=d.logs;Bk=d.bank;S=d.sections;Q=d.questions;render()}
+async function load(){const d=await RV.all();T=d.topics;L=d.logs;BK=d.bank;AT=d.attempts;S=d.sections;Q=d.questions;render()}
 
 /* ----- tap = revised now; long press = open topic page ----- */
 let lp=null,lpFired=false,sx=0,sy=0,lastLog=null,tt=null;
@@ -308,7 +306,7 @@ function histHTML(sec,ts){
     <button class="ddb" type="button" data-h="toggle" aria-expanded="${open}"><span class="ddl"></span><span aria-hidden="true">${open?'&#9652;':'&#9662;'}</span></button>
     <div class="ddp"${open?'':' hidden'}>
       <div class="ddtools"><button type="button" class="mini" data-h="all">Select all</button><button type="button" class="mini" data-h="none">Deselect all</button></div>
-      <div class="ddlist">${ts.length?ts.map(t=>`<label class="ddi"><input type="checkbox" data-t="${esc(t.id)}"${ds.has(t.id)?'':' checked'}><i style="background:${colourOf(scoreOf(t,L).S)}"></i><span>${esc(t.name)}</span></label>`).join(''):'<div class="note">No topics yet.</div>'}</div>
+      <div class="ddlist">${ts.length?ts.map(t=>`<label class="ddi"><input type="checkbox" data-t="${esc(t.id)}"${ds.has(t.id)?'':' checked'}><i style="background:${colourOf(scoreOf(t,BK,AT).S)}"></i><span>${esc(t.name)}</span></label>`).join(''):'<div class="note">No topics yet.</div>'}</div>
     </div>
     <div class="seg" role="group" aria-label="Chart type"><button type="button" data-h="cum" class="${m==='cum'?'on':''}">Running total</button><button type="button" data-h="day" class="${m==='day'?'on':''}">Per day</button></div>
     <div class="hsum" role="status"></div>
@@ -320,7 +318,7 @@ function updateHist(sec){
   const ts=T.filter(t=>(t.s||'')===sid),ds=getDesel(sid),sel=ts.filter(t=>!ds.has(t.id)),ids=new Set(sel.map(t=>t.id)),mode=hMode(sid);
   hs.querySelector('.ddl').textContent=!ts.length?'No topics yet':!sel.length?'No topics selected':sel.length===ts.length?`All topics (${ts.length})`:`${sel.length} of ${ts.length} topics selected`;
   const sum=hs.querySelector('.hsum'),box=hs.querySelector('.histChart');delete hcharts[sid];
-  const logs=L.filter(l=>ids.has(l.t));
+  const logs=AT.filter(l=>ids.has(l.t));
   if(!logs.length){sum.textContent='';box.innerHTML=`<p class="note">${!ts.length?'Add a topic to start tracking.':!sel.length?'Select at least one topic above.':'No practice logged yet for the selected topics.'}</p>`;return}
   const days=logs.map(l=>dayStart(l.ts)),day0=Math.min(...days),day1=Math.max(dayStart(Date.now()),...days);
   const n=Math.round((day1-day0)/864e5)+1,per=new Array(n).fill(0);
@@ -330,7 +328,7 @@ function updateHist(sec){
   const d0=new Date(day0),dayAt=i=>new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i).getTime();
   const multiY=new Date(day0).getFullYear()!==new Date(day1).getFullYear();
   const fmt=(ms,full)=>new Date(ms).toLocaleDateString(undefined,full?{day:'numeric',month:'short',year:'numeric'}:multiY?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'});
-  sum.innerHTML=`<b>${total.toLocaleString()}</b> practices &middot; ${active} active day${active===1?'':'s'}<div class="note">${fmt(day0,1)} &rarr; ${fmt(dayAt(n-1),1)}</div>`;
+  sum.innerHTML=`<b>${total.toLocaleString()}</b> questions done &middot; ${active} active day${active===1?'':'s'}<div class="note">${fmt(day0,1)} &rarr; ${fmt(dayAt(n-1),1)}</div>`;
   const ymx=Math.max(...vals,1),yst=tickStep(ymx,4),ymax=Math.ceil(ymx/yst-1e-9)*yst;
   const W=Math.max(260,box.clientWidth||320),H=250,l=Math.max(44,String(ymax).length*7+34),r=14,t=26,b=40,pw=W-l-r,ph=H-t-b,span=Math.max(1,n-1);
   const X=i=>l+i/span*pw,Y=v=>t+(1-v/ymax)*ph;
@@ -407,7 +405,8 @@ secs.addEventListener('click',e=>{
   const b=e.target.closest('.box');if(!b)return;
   if(b.classList.contains('add')){openDlg('topic',b.closest('.sec').dataset.sec);return}
   if(lpFired){lpFired=false;return}
-  location.href=topicUrl(b.dataset.id);
+  const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
+  location.href=topicUrl(t.id);
 });
 $('#undo').onclick=()=>{if(lastLog){RV.del(lastLog).then(load);lastLog=null}$('#toast').classList.remove('on')};
 $('#addsec').onclick=()=>openDlg('section');

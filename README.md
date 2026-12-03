@@ -1,6 +1,6 @@
 # Revise
 
-Standalone revision tracker. Tap a box (or the arrow) = open the topic page.
+Standalone revision tracker. Tap a box (or press and hold) = open the topic page.
 
 ## Deploy
 1. Create a new GitHub repo (e.g. `revise`), upload everything in this folder to the repo root.
@@ -16,7 +16,7 @@ This app has its own sync settings and does not use the Daylog repo or token.
 - Dashboard: same as before. The arrow on a box opens the topic page.
 - Topic page: add questions (text, optional picture, options A-D, correct answer, explanation). The topic's total question count is set from your list.
 - Tap a question to solve it. Press and hold it to open it with the writing pad. Start/stop the stopwatch, then record or discard the attempt.
-- Every practice of a question is logged (date, time taken; adding a solution logs a practice with time Nil). A question counts toward the topic's completion for 30 days after its latest practice: Completion = questions practised in the last 30 days / total questions.
+- Completion: each practiced question is worth 1 on the day, fading 1/30 per day to 0 after 30 days (best practice counts). Adding a solution logs a practice with time Nil, worth 0.6. Completion = sum of strengths / total questions. Every practice is kept in a log (topic page and each question's edit page).
 - Pictures and pad drawings are compressed and saved in `data/revise.json`, so keep an eye on the file size if you add many.
 
 ## Reorder and Notes

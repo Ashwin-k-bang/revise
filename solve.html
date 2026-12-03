@@ -51,7 +51,7 @@ dialog h3{margin:0 0 6px}
 <main id="main"><p class="cnt">Loading...</p></main>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="rec" class="pri">Record</button></div></dialog>
-<script src="revise.js?v=11"></script>
+<script src="revise.js?v=13"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
 let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1';
@@ -94,11 +94,11 @@ function toggle(){
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
 $('#rec').onclick=async()=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
-  await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,src:'solve',ts:Date.now()});
+  await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
   shown=true;$('#sb').disabled=true;
   const a=$('#ans');a.hidden=false;
   a.textContent='Attempt recorded.'+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
-  if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last question due for practice.';
+  if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last unattempted question.';
   if(b.xi){const i=new Image();i.src=b.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#ans').appendChild(i)}
 };
 /* writing pad */
@@ -140,7 +140,7 @@ async function savePad(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')savePad()});
 
 RV.open().then(async()=>{
-  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&daysSince(a.ts)<LIFE).map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
+  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&a.src!=='sol').map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
   view();RV.start(15000);
 });

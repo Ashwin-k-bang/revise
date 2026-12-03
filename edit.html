@@ -34,14 +34,14 @@ img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-t
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
-<script src="revise.js?v=11"></script>
+<script src="revise.js?v=13"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
 const topicUrl='topic.html?t='+encodeURIComponent(tid);
 const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl};
 $('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
 
-let B=[],A=[],cur=null,img='',noImg=false,noXi=false,tg='';
+let B=[],AL=[],cur=null,img='',noImg=false,noXi=false,tg='';
 function build(){
   const n=cur?B.findIndex(x=>x.id===cur.id)+1:B.length+1;
   $('#ttl').textContent=cur?'Edit question #'+n+' of '+B.length:'New question (will be #'+n+')';
@@ -57,29 +57,30 @@ function build(){
   <div class="lr"><label for="bX">Solution (optional, shown after you record an attempt)</label><button type="button" class="sm" id="xT">&#9998; Handwrite</button></div>
   <textarea id="bX" rows="1"></textarea>
   <div id="xpv"></div>
-  <div id="phist"></div>
   <div class="err" id="bErr" role="alert"></div>
   <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
   if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
   tg=cur&&cur.tg||'';showTg();
   $('#tgs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tg=tg===b.dataset.t?'':b.dataset.t;showTg()};   // tap again to remove the tag
-  showXi();fitTa();showPh();
+  showXi();fitTa();
   $('#xT').onclick=openSol;
   $('#xpv').onclick=e=>{if(e.target.id==='rmX'){noXi=true;showXi()}};
   $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
     r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
       c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.55);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
   if(cur){$('#pv').onclick=()=>step(i-1);$('#nx').onclick=()=>step(i+1)}
+  if(cur)logR();
   $('#bSave').onclick=()=>save(false);
   if(!cur)$('#bMore').onclick=()=>save(true);
   if(cur)$('#bDel').onclick=async()=>{if(!confirm('Delete this question and its attempts?'))return;
     const d=await RV.all();await RV.del([cur.id,...d.attempts.filter(a=>a.q===cur.id).map(a=>a.id)]);await syncCount(tid);goBack()};
   $('#pvw').onclick=e=>{if(e.target.id==='rmI'){img='';noImg=true;showPv()}};
 }
-function showPh(){
-  const el=$('#phist');if(!el)return;
-  const at=cur?A.filter(a=>a.q===cur.id):[];
-  el.innerHTML=cur?'<label>Practice history ('+at.length+')</label>'+(at.length?at.map(a=>{const d=new Date(a.ts);return '<div class="note" style="margin:2px 0">'+d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' &middot; time: '+(a.ms==null?'Nil':Math.floor(a.ms/60000)+':'+String(Math.round(a.ms/1000)%60).padStart(2,'0'))+(a.src==='sol'?' (solution added)':'')+'</div>'}).join(''):'<div class="note">Not practised yet.</div>'):'';
+function logR(){
+  const l=AL.filter(a=>a.q===cur.id),f=ms=>{if(!ms)return'Nil';const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const h=document.createElement('div');h.id='plog';
+  h.innerHTML='<label>Practice log ('+l.length+')</label>'+(l.length?l.map(a=>'<div class="note" style="padding:4px 0">'+new Date(a.ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+(a.src==='sol'?'solution added':'attempt')+' · time '+f(a.ms)+'</div>').join(''):'<div class="note">Not practiced yet.</div>');
+  $('#main').appendChild(h);
 }
 function fitTa(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
 $('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}});
@@ -99,9 +100,9 @@ async function persist(){
   if(noXi){rec.xi='';rec.xs=[]}
   if(tg)rec.tg=tg;else delete rec.tg;
   if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;   // when the solution was first added decides its place in the list
-  const hadSol=!!(cur&&(cur.x||cur.xi));
+  const firstSol=(rec.x||rec.xi)&&!(cur&&(cur.x||cur.xi));
   await RV.put(rec);
-  if(!hadSol&&(rec.x||rec.xi))await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:null,sel:-1,ok:null,src:'sol',ts:Date.now()});   // adding a solution counts as a practice, time = Nil
+  if(firstSol)await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});   // solution added = practiced, time Nil
   await syncCount(tid);cur=rec;img='';noImg=false;noXi=false;return true;
 }
 const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi||tg!==(cur.tg||''));
@@ -120,7 +121,7 @@ async function save(more){
   else goBack();
 }
 RV.open().then(async()=>{
-  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);A=d.attempts.filter(a=>a.t===tid);
+  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);AL=d.attempts.filter(a=>a.t===tid);
   if(qid){cur=B.find(b=>b.id===qid)||null;if(!cur){$('#main').innerHTML='<p>Question not found. It may have been deleted.</p>';return}}
   build();RV.start(15000);
 });

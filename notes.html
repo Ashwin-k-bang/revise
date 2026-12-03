@@ -40,7 +40,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fix
 /* writing window: no text selection or callout menu, no pinch zoom */
 ['selectstart','contextmenu','gesturestart'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
 </script>
-<script src="revise.js?v=11"></script>
+<script src="revise.js?v=13"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',nid=P.get('n')||'',topicUrl='topic.html?t='+encodeURIComponent(tid);
 const app=$('#app'),cv=$('#cv'),cx=cv.getContext('2d'),SIZES=[['S',1.6],['M',2.6],['L',4.5]];

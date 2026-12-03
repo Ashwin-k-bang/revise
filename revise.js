@@ -1,6 +1,6 @@
 /* ===== Revise: standalone revision tracker. Local storage + GitHub sync (data/revise.json) =====
    Has its own sync settings (localStorage key 'rv-sync'), independent of Daylog.
-   Records: topic {id,k:'t',name,n(total questions),c,u}   practice log {id,k:'a',t:topicId,q:questionId,ts,ms|null,src}   unsolved question {id,k:'q',t:topicId,text,c,u}   delete marker {id,del:true,u}
+   Records: topic {id,k:'t',name,n(total questions),c,u}   revision log {id,k:'r',t:topicId,ts,u}   unsolved question {id,k:'q',t:topicId,text,c,u}   delete marker {id,del:true,u}
    Each record is merged on its own (newest u wins), so two devices logging at once never lose a revision. */
 /* ----- small helpers ----- */
 const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
@@ -67,10 +67,10 @@ const RV=(()=>{
     const topics=raw.filter(e=>e.k==='t').sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
     const sections=raw.filter(e=>e.k==='s').sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
     const ids=new Set(topics.map(t=>t.id));
-        const questions=raw.filter(e=>e.k==='q'&&ids.has(e.t)).sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
+    const logs=raw.filter(e=>e.k==='r'&&ids.has(e.t)).sort((a,b)=>b.ts-a.ts);
+    const questions=raw.filter(e=>e.k==='q'&&ids.has(e.t)).sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
     const bank=raw.filter(e=>e.k==='b'&&ids.has(e.t)).sort((a,b)=>{const sa=(a.x||a.xi)?1:0,sb=(b.x||b.xi)?1:0;if(sa!==sb)return sb-sa;/* solved questions first, oldest solution first; the rest in your own order */const ka=sa?(a.xt||a.c||0):(a.c||0),kb=sb?(b.xt||b.c||0):(b.c||0);return ka-kb||(a.id<b.id?-1:1)});
     const attempts=raw.filter(e=>e.k==='a'&&ids.has(e.t)).sort((a,b)=>b.ts-a.ts);
-    const logs=attempts;   /* every practice of a question (timed attempt or added solution) is one log entry */
     const notes=raw.filter(e=>e.k==='n'&&ids.has(e.t)).sort((a,b)=>(a.c||0)-(b.c||0)||(a.id<b.id?-1:1));
     return{topics,logs,sections,questions,bank,attempts,notes};
   }
@@ -90,7 +90,7 @@ const RV=(()=>{
   const nEnt=e=>e.del?{id:e.id,del:true,u:e.u||0}
     :e.k==='q'?{id:e.id,k:'q',t:e.t,text:e.text||'',c:e.c||0,u:e.u||0}
     :e.k==='b'?{id:e.id,k:'b',t:e.t,text:e.text||'',o:e.o||[],a:e.a==null?-1:e.a,x:e.x||'',...(e.ans?{ans:e.ans}:{}),...(e.img?{img:e.img}:{}),...(e.ink?{ink:e.ink}:{}),...(e.xi?{xi:e.xi}:{}),...(e.xs&&e.xs.length?{xs:e.xs}:{}),...(e.xh?{xh:e.xh}:{}),...(e.xt?{xt:e.xt}:{}),...(e.tg?{tg:e.tg}:{}),c:e.c||0,u:e.u||0}
-    :e.k==='a'?{id:e.id,k:'a',t:e.t,q:e.q,ms:e.ms==null?null:e.ms,sel:e.sel==null?-1:e.sel,ok:e.ok?1:0,ts:e.ts,...(e.src?{src:e.src}:{}),...(e.cl?{cl:1}:{}),u:e.u||0}
+    :e.k==='a'?{id:e.id,k:'a',t:e.t,q:e.q,ms:e.ms||0,sel:e.sel==null?-1:e.sel,ok:e.ok?1:0,ts:e.ts,...(e.cl?{cl:1}:{}),...(e.src?{src:e.src}:{}),u:e.u||0}
     :e.k==='n'?{id:e.id,k:'n',t:e.t,h:e.h||1400,s:e.s||[],c:e.c||0,u:e.u||0}
     :e.k==='s'?{id:e.id,k:'s',name:e.name||'',c:e.c||0,u:e.u||0}
     :e.k==='t'?{id:e.id,k:'t',name:e.name||'',n:e.n||0,...(e.s?{s:e.s}:{}),c:e.c||0,u:e.u||0}
@@ -163,27 +163,34 @@ const RV=(()=>{
 })();
 
 /* ===== shared revision logic =====
-   Every practice of a question is logged as an attempt {k:'a',t,q,ts,ms,src}: ms = time taken, or null (shown as "Nil") when
-   the practice was only "a solution was added". A question counts toward completion while its LATEST practice is under 30 days old.
-   Completion C = (questions practised in the last 30 days) / total questions (n).
-   Recency R: 100 on the day of the latest practice in the topic, falling linearly to 0 at 30 days.
+   Every practice is one attempt record {k:'a', q:question, t:topic, ts, ms (time taken, 0 = Nil), src:'sol' when it was logged by adding a solution}.
+   A question's strength = (1 - days since practice / 30), floored at 0. Solution-only practice counts 0.6 of that. The best value over all its attempts is used.
+   Completion C = sum of question strengths / total questions (n), max 100%.   Recency R = freshness of the latest practice in the topic.
    Revision score S = 0.4*R + 0.6*(100*C), clamped 1..100. S decides the colour. */
-const LIFE=30;
+const WIN=30,SOLW=0.6;
 const dayStart=ms=>{const d=new Date(ms);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
 const daysSince=ts=>Math.round((dayStart(Date.now())-dayStart(ts))/864e5);
-const recency=d=>d>=LIFE?0:100*(1-d/LIFE);
-const lastOf=(logs,id)=>logs.reduce((m,l)=>l.t===id&&l.ts>m?l.ts:m,0);
-const agoLabel=d=>d==null?'Not revised yet':d===0?'Today':d===1?'1 day ago':d+' days ago';
-/* latest practice time of every question of a topic: Map(questionId -> ts) */
-function lastByQ(logs,tid){const m=new Map();for(const l of logs)if(l.t===tid&&l.q&&l.ts>(m.get(l.q)||0))m.set(l.q,l.ts);return m}
-function scoreOf(t,logs){
-  const m=lastByQ(logs,t.id);let cnt=0,last=0;
-  for(const ts of m.values()){if(ts>last)last=ts;if(daysSince(ts)<LIFE)cnt++}
-  const days=last?daysSince(last):null;
-  const R=last?recency(days):0;
-  const C=t.n>0?Math.min(1,cnt/t.n):0;
+const recency=d=>d>=WIN?0:d<=21?100-50*d/21:50-50*(d-21)/9;
+const strengthAt=(d,src)=>Math.max(0,1-d/WIN)*(src==='sol'?SOLW:1);
+const lastOf=(rows,id)=>rows.reduce((m,l)=>l.t===id&&l.ts>m?l.ts:m,0);
+const agoLabel=d=>d==null?'Not practiced yet':d===0?'Today':d===1?'1 day ago':d+' days ago';
+/* per question of a topic: {s: best strength, d: days since latest practice} (only questions practiced at least once) */
+function qState(t,bank,att){
+  const ids=new Set(bank.filter(b=>b.t===t.id).map(b=>b.id)),m=new Map();
+  for(const a of att){
+    if(a.t!==t.id||!ids.has(a.q))continue;
+    const d=daysSince(a.ts),s=strengthAt(d,a.src),o=m.get(a.q);
+    if(!o)m.set(a.q,{s,d});else{if(s>o.s)o.s=s;if(d<o.d)o.d=d}
+  }
+  return m;
+}
+function scoreOf(t,bank,att){
+  let sum=0,cov=0,days=null;
+  for(const v of qState(t,bank,att).values()){sum+=v.s;if(v.d<WIN)cov++;if(days===null||v.d<days)days=v.d}
+  const R=days==null?0:recency(days);
+  const C=t.n>0?Math.min(1,sum/t.n):0;
   const S=Math.max(1,Math.min(100,Math.round(0.4*R+0.6*100*C)));
-  return{S,R,C,pct:Math.round(C*100),days,label:agoLabel(days),sets:cnt,counted:cnt};
+  return{S,R,C,pct:Math.round(C*100),days,label:agoLabel(days),covered:cov,cov:t.n>0?Math.round(100*Math.min(1,cov/t.n)):0};
 }
 /* score -> colour: 1 black, 30 red, 60 orange, 80 yellow, 100 bright green */
 const STOPS=[[1,[0,0,0]],[30,[220,38,38]],[60,[234,122,12]],[80,[250,204,21]],[100,[34,229,94]]];
