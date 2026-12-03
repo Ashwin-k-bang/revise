@@ -731,6 +731,6 @@
 {"id":"mx7jwrfachwr7","k":"a","t":"mvy55crw4rjuf","q":"mx6c052fhn8om","ms":484,"sel":-1,"ok":0,"ts":1796302131670,"src":"solve","u":1796302131670},
 {"id":"mx7jwwbsem1mg","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f01hxh","ms":428,"sel":-1,"ok":0,"ts":1796302138024,"src":"solve","u":1796302138024},
 {"id":"mx7jwzg3itjyl","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f6nd7p","ms":649,"sel":-1,"ok":0,"ts":1796302142067,"src":"solve","u":1796302142067},
-{"id":"mx7ntzbv8jtig","k":"b","t":"mvz81ljwnvk6i","text":"cp = 1123.1\nsp = 2246.2\n\nP/L = ?","o":[],"a":-1,"x":"","c":1796308720411,"u":1796308720412}
+{"id":"mx7ntzbv8jtig","k":"b","t":"mvz81ljwnvk6i","text":"cp = 1123.1             sp = 2246.2\n\nP/L = ?","o":[],"a":-1,"x":"","c":1796308720411,"u":1796308732242}
 ]
 }
