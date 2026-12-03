@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":2,"c":1793621690204,"u":1796308764622},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":3,"c":1793621690204,"u":1796308822251},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -732,6 +732,7 @@
 {"id":"mx7jwwbsem1mg","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f01hxh","ms":428,"sel":-1,"ok":0,"ts":1796302138024,"src":"solve","u":1796302138024},
 {"id":"mx7jwzg3itjyl","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f6nd7p","ms":649,"sel":-1,"ok":0,"ts":1796302142067,"src":"solve","u":1796302142067},
 {"id":"mx7ntzbv8jtig","k":"b","t":"mvz81ljwnvk6i","text":"cp = 1123.1             sp = 2246.2\n\nP/L = ?","o":[],"a":-1,"x":"","c":1796308720411,"u":1796308732242},
-{"id":"mx7nuxey5mhrj","k":"b","t":"mvz81ljwnvk6i","text":"CP = 500,             SP = 700\nP/L = ?","o":[],"a":-1,"x":"","c":1796308764586,"u":1796308764586}
+{"id":"mx7nuxey5mhrj","k":"b","t":"mvz81ljwnvk6i","text":"CP = 500,             SP = 700\nP/L = ?","o":[],"a":-1,"x":"","c":1796308764586,"u":1796308764586},
+{"id":"mx7nw5vrh2vxy","k":"b","t":"mvz81ljwnvk6i","text":"SP = 120           P = 20%              CP = ?","o":[],"a":-1,"x":"","c":1796308822215,"u":1796308822215}
 ]
 }
