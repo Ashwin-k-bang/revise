@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sync check · Revise</title>
+<style>:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;margin:4px 6px 4px 0}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}a{color:var(--acc)}</style></head><body>
+<p><a href="./">&larr; Back</a></p><h2>Sync check</h2>
+<button class="pri" id="up">Re-upload handwriting from this device</button><button id="rf">Refresh</button>
+<pre id="o">Checking...</pre>
+<script src="revise.js?v=12"></script>
+<script>
+async function check(){
+  const o=[];o.push('revise.js version: '+(RV.version||'old (not updated)'));
+  const st=RV.state();o.push('Sync status: '+st.st+(st.msg?' - '+st.msg:''));
+  const l=(await RV.raw()).filter(e=>!e.del&&e.k==='b');
+  o.push('This device: '+l.length+' questions, '+l.filter(e=>e.xi).length+' with handwritten solution');
+  const c=RV.cfg();
+  try{
+    const r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/data/revise.json'+(c.branch?'?ref='+encodeURIComponent(c.branch):''),{headers:{Accept:'application/vnd.github.raw+json',...(c.token?{Authorization:'Bearer '+c.token}:{})},cache:'no-store'});
+    if(!r.ok)o.push('GitHub file: error '+r.status);
+    else{const t=await r.text(),j=JSON.parse(t),b=(j.items||[]).filter(e=>!e.del&&e.k==='b');
+      o.push('GitHub file: '+Math.round(t.length/1024)+' KB, '+b.length+' questions, '+b.filter(e=>e.xi).length+' with handwritten solution')}
+  }catch(e){o.push('GitHub file: '+e.message)}
+  o.push('Token on this device: '+(c.token?'yes':'NO (read-only)'));
+  $('#o').textContent=o.join('\n');
+}
+$('#rf').onclick=check;
+$('#up').onclick=async()=>{const n=await RV.bumpInk();RV.run();$('#o').textContent='Re-uploading '+n+' question(s)...';setTimeout(check,6000)};
+RV.open().then(()=>{RV.start(15000);setTimeout(check,1500)});
+</script></body></html>

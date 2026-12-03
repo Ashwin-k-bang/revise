@@ -150,13 +150,16 @@ const RV=(()=>{
     finally{busy=false;if(changed){dataL.forEach(f=>f());tabsR()}if(again){again=false;run()}}
   }
   function kick(){rev++;clearTimeout(kt);kt=setTimeout(()=>run(true),2500)}
+  /* re-save every question that has handwriting with a fresh timestamp, so this device's copy wins on every other device */
+  async function bumpInk(){const l=(await allRaw()).filter(e=>!e.del&&e.k==='b'&&(e.xi||(e.xs&&e.xs.length)));if(l.length)await putMany(l);return l.length}
   function start(ms){
+    try{if(!localStorage.getItem('rv-xfix2')){localStorage.setItem('rv-xfix2','1');bumpInk()}}catch(e){}
     run(true);clearInterval(pt);pt=setInterval(()=>{if(document.visibilityState==='visible')run()},ms||5000);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run()});
     addEventListener('online',()=>run(true));
   }
   if(BCr)BCr.onmessage=()=>dataL.forEach(f=>f());
-  return{open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
+  return{version:'12',raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
 })();
 
 /* ===== shared revision logic =====
