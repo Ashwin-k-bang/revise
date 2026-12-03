@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":66,"c":1793621690204,"u":1796310559320},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":73,"c":1793621690204,"u":1796310692960},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -796,6 +796,13 @@
 {"id":"mx7oxe82i938t","k":"b","t":"mvz81ljwnvk6i","text":"By selling 90 ball pens for ₹ 160 a person loses 20%. The number of ball pens, which should be sold for ₹ 96 so as to have a profit of 20% is","o":[],"a":-1,"x":"","c":1796310559302,"u":1796310559298},
 {"id":"mx7oxe82jf5sp","k":"b","t":"mvz81ljwnvk6i","text":"Munni bought a mobile and a gun for ₹ 115. She sold gun at 20% gain and mobile at 30% gain. She found that cost price of gun is equal to selling price of mobile. Find her overall profit amount and profit percent?","o":[],"a":-1,"x":"","c":1796310559301,"u":1796310559298},
 {"id":"mx7oxe82n1yzc","k":"b","t":"mvz81ljwnvk6i","text":"A person bought 7 apples for ₹ 3. At what price he should sell 100 apples to get the profit of 33%.","o":[],"a":-1,"x":"","c":1796310559304,"u":1796310559298},
-{"id":"mx7oxe82op57s","k":"b","t":"mvz81ljwnvk6i","text":"Two articles were sold for ₹ 2400 each by a shopkeeper. The shopkeeper incurred no profit and no loss on the whole transaction. If one of the two articles sold at a profit of 20%, then what was the loss incurred on the other article?","o":[],"a":-1,"x":"","c":1796310559300,"u":1796310559298}
+{"id":"mx7oxe82op57s","k":"b","t":"mvz81ljwnvk6i","text":"Two articles were sold for ₹ 2400 each by a shopkeeper. The shopkeeper incurred no profit and no loss on the whole transaction. If one of the two articles sold at a profit of 20%, then what was the loss incurred on the other article?","o":[],"a":-1,"x":"","c":1796310559300,"u":1796310559298},
+{"id":"mx7p09cf3p3ng","k":"b","t":"mvz81ljwnvk6i","text":"A trader cheats both his supplier and his customer by using faulty weights. When he buys from the supplier, he takes 20% more than the indicated weight. When he sells to his customer, he gives 20% less than the indicated weight. If he sells his articles at the cost price, what is his net profit%?","o":[],"a":-1,"x":"","c":1796310692948,"u":1796310692943},
+{"id":"mx7p09cf65hha","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest shopkeeper promises to sell his goods at its CP but he uses 30% less weight. Find his profit % ?","o":[],"a":-1,"x":"","c":1796310692945,"u":1796310692943},
+{"id":"mx7p09cflufan","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper marks up his goods 35% above the CP and gives 23% discount to the customer. at the time of buying he uses 1120 gm instead of 1kg and At the time of selling the goods he gives 880 gm weight instead of 1kg .find his profit %?","o":[],"a":-1,"x":"","c":1796310692949,"u":1796310692943},
+{"id":"mx7p09cfnj4va","k":"b","t":"mvz81ljwnvk6i","text":"By selling 3 dozen oranges for Rs 405, a trader loses 25% How many oranges should he sell for 288 if he needs to earn a profit of 20% in the transaction?","o":[],"a":-1,"x":"","c":1796310692943,"u":1796310692943},
+{"id":"mx7p09cfq4ilz","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest shopkeeper promises to sell his goods at 30% profit but he uses 800 gm weight instead of 1 kg .find his actual profit % ?","o":[],"a":-1,"x":"","c":1796310692946,"u":1796310692943},
+{"id":"mx7p09cfsgcl6","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest shopkeeper promises to sell his goods at 44% loss but he uses 910 gram weight instead of 1 kg. Find his actual loss percent ? (approx.)","o":[],"a":-1,"x":"","c":1796310692947,"u":1796310692943},
+{"id":"mx7p09cfxmlfv","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest merchant promises to sell article at cost price, but he uses 950 gm instead of 1 kg weight. What is his gain percent?","o":[],"a":-1,"x":"","c":1796310692944,"u":1796310692943}
 ]
 }
