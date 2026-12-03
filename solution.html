@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Solution · Revise</title>
+<style>:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on,button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+.sw{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid var(--line)}.sw.on{border-color:var(--acc);outline:2px solid var(--acc)}
+.sp{flex:1}
+#q{max-width:1000px;margin:10px auto 0;padding:0 8px}
+#qc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;max-height:30vh;overflow:auto}
+#qh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:4px}
+#qh button{padding:3px 10px;font-size:13px}
+#qt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+#qc img{max-width:100%;max-height:22vh;border-radius:8px;display:block;margin-top:8px}
+#wrap{max-width:1000px;margin:10px auto 16px;padding:0 8px}
+canvas{display:block;width:100%;background:#fff;touch-action:none;border:1px solid var(--line);border-radius:10px}
+[hidden]{display:none!important}
+</style></head><body>
+<header>
+  <button id="back">&larr; Cancel</button>
+  <button id="pen" class="on">Pen</button><button id="era">Eraser</button>
+  <button class="sw on" data-c="#17302D" style="background:#17302D" aria-label="Black"></button>
+  <button class="sw" data-c="#1D4ED8" style="background:#1D4ED8" aria-label="Blue"></button>
+  <button class="sw" data-c="#DC2626" style="background:#DC2626" aria-label="Red"></button>
+  <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
+  <button id="sz">Size M</button><span class="sp"></span>
+  <button id="un">Undo</button><button id="cl">Clear</button><button id="sp">+ Space</button>
+  <button id="fg" title="Off: only the pen draws and a finger scrolls">Finger: Off</button>
+  <button id="sv" class="pri">Save</button>
+</header>
+<div id="q"><div id="qc"><div id="qh"><span>Question</span><button id="qtg">Hide</button></div><div id="qb"><div id="qt"></div><div id="qi"></div></div></div></div>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<script src="revise.js?v=11"></script>
+<script>
+const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
+const editUrl='edit.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(qid);
+const cv=$('#cv'),cx=cv.getContext('2d'),SIZES=[['S',1.6],['M',2.6],['L',4.5]];
+let cur=null,S=[],H=1400,col='#17302D',er=false,fing=false,si=1,sc=1,dirty=false,draw=false,scr=false,fy=0,cs=null,bg=null,bgH=0;
+function paint(c,grid){
+  c.fillStyle='#fff';c.fillRect(0,0,1000,H);
+  if(grid){c.strokeStyle='#E3EAE8';c.lineWidth=1;for(let y=40;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(1000,y);c.stroke()}}
+  if(bg)c.drawImage(bg,0,0,1000,bgH);
+  c.lineCap=c.lineJoin='round';
+  for(const s of S){const p=s.p;c.strokeStyle=s.c;c.lineWidth=s.w;c.beginPath();c.moveTo(p[0],p[1]);if(p.length<4)c.lineTo(p[0]+.1,p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}
+}
+function fit(){
+  sc=cv.getBoundingClientRect().width/1000||1;
+  const dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(12e6/(1000*H*sc*sc)));
+  cv.style.height=H*sc+'px';cv.width=Math.round(1000*sc*dpr);cv.height=Math.round(H*sc*dpr);
+  cx.setTransform(cv.width/1000,0,0,cv.height/H,0,0);paint(cx,true);
+}
+const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/sc*10)/10,Math.round((e.clientY-r.top)/sc*10)/10]};
+const near=(p,q)=>{for(let i=0;i<p.length;i+=2)if(Math.hypot(p[i]-q[0],p[i+1]-q[1])<14)return true;return false};
+function erase(p){const n=S.length;S=S.filter(s=>!near(s.p,p));if(S.length!==n){paint(cx,true);dirty=true}}
+function more(){if(H<7000){H+=700;fit();dirty=true}}
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();cv.setPointerCapture(e.pointerId);
+  if(e.pointerType==='touch'&&!fing){scr=true;fy=e.clientY;return}
+  draw=true;const p=pt(e);
+  if(er){erase(p);return}
+  cs={c:col,w:SIZES[si][1],p:[p[0],p[1]]};S.push(cs);dirty=true;
+  cx.lineCap='round';cx.strokeStyle=cs.c;cx.lineWidth=cs.w;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]);cx.stroke();
+});
+cv.addEventListener('pointermove',e=>{
+  if(scr){scrollBy(0,fy-e.clientY);fy=e.clientY;return}
+  if(!draw)return;e.preventDefault();
+  for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e])){
+    const p=pt(ev);
+    if(er){erase(p);continue}
+    const n=cs.p.length,lx=cs.p[n-2],ly=cs.p[n-1];
+    if(Math.hypot(p[0]-lx,p[1]-ly)<1.2)continue;
+    cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
+    if(p[1]>H-120)more();
+  }
+});
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,()=>{scr=false;draw=false;cs=null}));
+const mode=x=>{er=x;$('#pen').classList.toggle('on',!x);$('#era').classList.toggle('on',x)};
+$('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(false);document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
+$('#sz').onclick=()=>{si=(si+1)%SIZES.length;$('#sz').textContent='Size '+SIZES[si][0]};
+$('#un').onclick=()=>{if(S.length){S.pop();paint(cx,true);dirty=true}};
+$('#cl').onclick=()=>{if((S.length||bg)&&confirm('Clear everything you wrote?')){S=[];bg=null;paint(cx,true);dirty=true}};
+$('#sp').onclick=more;
+$('#fg').onclick=()=>{fing=!fing;$('#fg').textContent='Finger: '+(fing?'On':'Off');$('#fg').classList.toggle('on',fing)};
+$('#qtg').onclick=()=>{const h=!$('#qb').hidden;$('#qb').hidden=h;$('#qtg').textContent=h?'Show':'Hide'};
+$('#back').onclick=()=>{if(dirty&&!confirm('Discard your changes to the solution?'))return;location.replace(editUrl)};
+/* Save: only the written area (bounding box of the ink plus a margin) becomes the solution picture */
+$('#sv').onclick=async()=>{
+  let xi='',xs=S,xh=H;
+  if(S.length||bg){
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+    for(const s of S)for(let i=0;i<s.p.length;i+=2){x0=Math.min(x0,s.p[i]-s.w);x1=Math.max(x1,s.p[i]+s.w);y0=Math.min(y0,s.p[i+1]-s.w);y1=Math.max(y1,s.p[i+1]+s.w)}
+    if(bg){x0=Math.min(x0,0);y0=Math.min(y0,0);x1=Math.max(x1,1000);y1=Math.max(y1,bgH)}
+    x0=Math.max(0,x0-20);y0=Math.max(0,y0-20);x1=Math.min(1000,x1+20);y1=Math.min(H,y1+20);
+    const o=document.createElement('canvas');o.width=Math.max(1,Math.round(x1-x0));o.height=Math.max(1,Math.round(y1-y0));
+    const c=o.getContext('2d');c.translate(-x0,-y0);paint(c,false);
+    xi=o.toDataURL('image/jpeg',.6);
+  }
+  await RV.put({...cur,xi,xs:xs,xh:xh});dirty=false;location.replace(editUrl);
+};
+addEventListener('resize',()=>{if(cv.getBoundingClientRect().width)fit()});
+RV.open().then(async()=>{
+  const d=await RV.all();cur=d.bank.find(b=>b.id===qid)||null;
+  if(!cur){document.body.innerHTML='<p style="padding:16px">Question not found. It may have been deleted.</p>';return}
+  $('#qt').textContent=cur.text||'';
+  if(cur.img){const i=new Image();i.src=cur.img;i.alt='Question picture';$('#qi').appendChild(i)}
+  S=cur.xs||[];H=cur.xh||1400;
+  if(!S.length&&cur.xi){   // solution picture without strokes: load it as the background so it stays editable
+    await new Promise(r=>{const i=new Image();i.onload=()=>{bg=i;bgH=Math.round(1000*i.height/i.width);H=Math.max(H,bgH+500);r()};i.onerror=r;i.src=cur.xi});
+  }
+  fit();RV.start(15000);
+});
+</script></body></html>
