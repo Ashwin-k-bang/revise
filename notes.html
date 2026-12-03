@@ -29,7 +29,7 @@ canvas{display:block;width:100%;background:#fff;touch-action:none;border:1px sol
   <button id="fg" title="Off: only the pen draws and a finger scrolls">Finger: Off</button>
 </header>
 <div id="wrap"><canvas id="cv"></canvas></div>
-<script src="revise.js?v=10"></script>
+<script src="revise.js?v=11"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',nid=P.get('n')||'',topicUrl='topic.html?t='+encodeURIComponent(tid);
 const cv=$('#cv'),cx=cv.getContext('2d'),SIZES=[['S',1.6],['M',2.6],['L',4.5]];

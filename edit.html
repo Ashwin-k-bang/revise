@@ -25,7 +25,7 @@ img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-t
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
-<script src="revise.js?v=10"></script>
+<script src="revise.js?v=11"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
 const topicUrl='topic.html?t='+encodeURIComponent(tid);
@@ -48,8 +48,8 @@ function build(){
   <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
   if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
   $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
-      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.7);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
+    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.55);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
   if(cur){$('#pv').onclick=()=>step(i-1);$('#nx').onclick=()=>step(i+1)}
   $('#bSave').onclick=()=>save(false);
   if(!cur)$('#bMore').onclick=()=>save(true);

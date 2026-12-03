@@ -147,7 +147,7 @@ const RV=(()=>{
     }catch(e){set('err',e.message||String(e))}
     finally{busy=false;if(changed){dataL.forEach(f=>f());tabsR()}if(again){again=false;run()}}
   }
-  function kick(){rev++;clearTimeout(kt);kt=setTimeout(()=>run(true),700)}
+  function kick(){rev++;clearTimeout(kt);kt=setTimeout(()=>run(true),2500)}
   function start(ms){
     run(true);clearInterval(pt);pt=setInterval(()=>{if(document.visibilityState==='visible')run()},ms||5000);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run()});
