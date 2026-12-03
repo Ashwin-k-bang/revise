@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":43,"c":1793621690204,"u":1796310118854},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":52,"c":1793621690204,"u":1796310292230},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -773,6 +773,15 @@
 {"id":"mx7onyd4gyvr2","k":"b","t":"mvz81ljwnvk6i","text":"A trader bought some orange at 7 for ₹ 11. He sold all at 2 for ₹ 3. Thereby he losses ₹ 30. Find number of oranges sold.","o":[],"a":-1,"x":"","c":1796310118843,"u":1796310118840},
 {"id":"mx7onyd4s4565","k":"b","t":"mvz81ljwnvk6i","text":"On selling an article for ₹ 246.80, the gain is 20% more than the amount of loss incurred on selling it for ₹ 216. If the article is sold for ₹ 220.75, then what is the gain/loss percent (correct to nearest integer)?","o":[],"a":-1,"x":"","c":1796310118841,"u":1796310118840},
 {"id":"mx7onyd4th2bj","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper sold an article for ₹ 455 at a loss (in ₹). If he sells it for ₹ 490, then he would gain an amount four times the loss. At what price (in ₹) should he sell the article to gain 25% ?","o":[],"a":-1,"x":"","c":1796310118840,"u":1796310118840},
-{"id":"mx7onyd4wcsc2","k":"b","t":"mvz81ljwnvk6i","text":"A trader bought some apples at 15 for ₹ 8 and sold all at X for ₹ 2. Thereby he gains 25%. Find the value of X?","o":[],"a":-1,"x":"","c":1796310118845,"u":1796310118840}
+{"id":"mx7onyd4wcsc2","k":"b","t":"mvz81ljwnvk6i","text":"A trader bought some apples at 15 for ₹ 8 and sold all at X for ₹ 2. Thereby he gains 25%. Find the value of X?","o":[],"a":-1,"x":"","c":1796310118845,"u":1796310118840},
+{"id":"mx7oro564om6h","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper bought 60 pencils at a rate of 4 for Rs5 and another 60 pencils at a rate of 2 for Rs.3. He mixed all the pencils and sold them at a rate of 3 for Rs4. Find his gain or loss percentage.","o":[],"a":-1,"x":"","c":1796310292218,"u":1796310292218},
+{"id":"mx7oro566odpy","k":"b","t":"mvz81ljwnvk6i","text":"1/3 of a commodity is sold at 15% profit, 3/4 is sold at 20% profit and the rest at 24% profit. If a total profit of ₹ 62 is earned, then find the value of the commodity.","o":[],"a":-1,"x":"","c":1796310292226,"u":1796310292218},
+{"id":"mx7oro569td99","k":"b","t":"mvz81ljwnvk6i","text":"A fruit merchant bought some bananas. One fifth of them got rotten and were thrown away. He sold two fifth of the bananas with him at 15% profit and the remaining bananas with him at 10% profit. Find his overall loss or profit percent","o":[],"a":-1,"x":"","c":1796310292223,"u":1796310292218},
+{"id":"mx7oro56d9zdk","k":"b","t":"mvz81ljwnvk6i","text":"A cloth merchant sold half of his cloth at 20% profit, half of the remaining cloth at 20% loss and the rest was sold at his cost price. In the total transaction, his gain or loss will be","o":[],"a":-1,"x":"","c":1796310292222,"u":1796310292218},
+{"id":"mx7oro56fzecf","k":"b","t":"mvz81ljwnvk6i","text":"A dealer bought some toys for ₹ 1800. He sold 40% of these at a loss of 15% and 33 1/3 % of the remaining toys at 20% profit. At what percent profit should he sell the remaining toys to earn an overall profit of 10%?","o":[],"a":-1,"x":"","c":1796310292224,"u":1796310292218},
+{"id":"mx7oro56h2wr2","k":"b","t":"mvz81ljwnvk6i","text":"A man bought three articles for ₹ 6,000 each. He sold the articles respectively at 15% profit, 12% profit and 15% loss. The total percentage profit/loss he earned is:","o":[],"a":-1,"x":"","c":1796310292220,"u":1796310292218},
+{"id":"mx7oro56k45ch","k":"b","t":"mvz81ljwnvk6i","text":"A man bought three articles for ₹ 3,000 each. He sold the articles respectively at 10% profit, 5% profit and 15% loss. The total percentage profit/loss he earned is:","o":[],"a":-1,"x":"","c":1796310292219,"u":1796310292218},
+{"id":"mx7oro56uq3cu","k":"b","t":"mvz81ljwnvk6i","text":"Two-Thirds of a consignment was sold at a profit of 5% and the remaining at a loss of 2%. If the total profit was ₹ 400, then the value of consignment was","o":[],"a":-1,"x":"","c":1796310292225,"u":1796310292218},
+{"id":"mx7oro56zbcsg","k":"b","t":"mvz81ljwnvk6i","text":"A person bought some articles. He sold 1/3 articles at profit of 14%, 3/5 articles at profit of 17.5 % and rest at profit of 20%. Find his total profit%.","o":[],"a":-1,"x":"","c":1796310292221,"u":1796310292218}
 ]
 }
