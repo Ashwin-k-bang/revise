@@ -1,6 +1,6 @@
 /* Revise service worker: network first, cached copy only when offline. Data (data/*) and the GitHub API are never cached.
    Only caches starting with "revise-" are touched, so other apps on the same github.io domain are left alone. */
-const V='revise-v13';
+const V='revise-v14';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('revise-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{
