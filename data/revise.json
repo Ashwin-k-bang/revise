@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":73,"c":1793621690204,"u":1796310692960},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":81,"c":1793621690204,"u":1796310955949},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -803,6 +803,14 @@
 {"id":"mx7p09cfnj4va","k":"b","t":"mvz81ljwnvk6i","text":"By selling 3 dozen oranges for Rs 405, a trader loses 25% How many oranges should he sell for 288 if he needs to earn a profit of 20% in the transaction?","o":[],"a":-1,"x":"","c":1796310692943,"u":1796310692943},
 {"id":"mx7p09cfq4ilz","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest shopkeeper promises to sell his goods at 30% profit but he uses 800 gm weight instead of 1 kg .find his actual profit % ?","o":[],"a":-1,"x":"","c":1796310692946,"u":1796310692943},
 {"id":"mx7p09cfsgcl6","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest shopkeeper promises to sell his goods at 44% loss but he uses 910 gram weight instead of 1 kg. Find his actual loss percent ? (approx.)","o":[],"a":-1,"x":"","c":1796310692947,"u":1796310692943},
-{"id":"mx7p09cfxmlfv","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest merchant promises to sell article at cost price, but he uses 950 gm instead of 1 kg weight. What is his gain percent?","o":[],"a":-1,"x":"","c":1796310692944,"u":1796310692943}
+{"id":"mx7p09cfxmlfv","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest merchant promises to sell article at cost price, but he uses 950 gm instead of 1 kg weight. What is his gain percent?","o":[],"a":-1,"x":"","c":1796310692944,"u":1796310692943},
+{"id":"mx7p5w9p15z6w","k":"b","t":"mvz81ljwnvk6i","text":"An article was sold at 12% profit. Had it been purchase at 10% less and sold at ₹ 5.75 more there would have been profit of 30%. Find C.P. of article?","o":[],"a":-1,"x":"","c":1796310955937,"u":1796310955933},
+{"id":"mx7p5w9p86zy6","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest dealer sells the goods at 6 1/4 % loss on cost price but uses 12 1/2 % less weight. What is his profit or loss %.","o":[],"a":-1,"x":"","c":1796310955936,"u":1796310955933},
+{"id":"mx7p5w9pg79rj","k":"b","t":"mvz81ljwnvk6i","text":"Anu fixes the selling price of an article at 25% above its cost of production. If the cost of production goes up by 20% and she raises the selling price by 10%, then her percentage profit is (correct to one decimal place):","o":[],"a":-1,"x":"","c":1796310955940,"u":1796310955933},
+{"id":"mx7p5w9pmt9po","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest dealer sells the goods at 15% loss on cost price but uses false weight. So his over all profit is 25% find what gram he used in place of 1 kg.","o":[],"a":-1,"x":"","c":1796310955934,"u":1796310955933},
+{"id":"mx7p5w9pmve2p","k":"b","t":"mvz81ljwnvk6i","text":"A person sold a house at 15% profit. If he had purchased it for 25% less & sold it for ₹ 60 less, then there would have been a profit of 32%. Find the cost price of house.","o":[],"a":-1,"x":"","c":1796310955939,"u":1796310955933},
+{"id":"mx7p5w9pt49hy","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest dealer sells the goods at 80% loss on cost price but uses false weight. So his over all loss is 11 1/9 % find what gram he used in place of 1 kg.","o":[],"a":-1,"x":"","c":1796310955935,"u":1796310955933},
+{"id":"mx7p5w9ptv7qh","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper promised to sells his goods at CP but he used a false weight of some gm instead of 945gm and he gains by 26%. Find false weight ?","o":[],"a":-1,"x":"","c":1796310955933,"u":1796310955933},
+{"id":"mx7p5w9pvcm6f","k":"b","t":"mvz81ljwnvk6i","text":"A person sells an article at 10% profit. If he buys it at 10% less rate and sells at ₹ 3 more, than the profit will be 25%. What is the cost price?","o":[],"a":-1,"x":"","c":1796310955938,"u":1796310955933}
 ]
 }
