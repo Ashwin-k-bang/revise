@@ -17,6 +17,10 @@ button.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-wei
 #wrap{max-width:1000px;margin:12px auto;padding:0 8px}
 canvas{display:block;width:100%;background:#fff;touch-action:none;border:1px solid var(--line);border-radius:10px}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+*{touch-action:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;width:100%;display:flex;flex-direction:column}   /* the page itself can never move; only the writing area below the toolbar scrolls, and only via the buttons */
+#app{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none}
+#sc{display:flex;gap:6px}#sc button{width:44px;padding:8px 0;font-size:16px}
 </style></head><body>
 <header>
   <a class="back" id="back" href="./">&larr; Back</a>
@@ -27,8 +31,11 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
   <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
   <button id="sz">Size M</button><span class="sp"></span>
   <button id="un">Undo</button><button id="sp">+ Space</button>
+  <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
+<div id="app">
 <div id="wrap"><canvas id="cv"></canvas></div>
+</div>
 <script>
 /* writing window: no text selection or callout menu, no pinch zoom */
 ['selectstart','contextmenu','gesturestart'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
@@ -36,10 +43,11 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 <script src="revise.js?v=11"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',nid=P.get('n')||'',topicUrl='topic.html?t='+encodeURIComponent(tid);
-const cv=$('#cv'),cx=cv.getContext('2d'),SIZES=[['S',1.6],['M',2.6],['L',4.5]];
+const app=$('#app'),cv=$('#cv'),cx=cv.getContext('2d'),SIZES=[['S',1.6],['M',2.6],['L',4.5]];
 let cur=null,S=[],H=1400,col='#17302D',er=false,fing=false,si=1,sc=1,dirty=false,tm=null,draw=false,scr=false,fy=0,cs=null;
+var lw=0,lockY=0;
 function fit(){
-  sc=cv.getBoundingClientRect().width/1000||1;
+  lw=cv.getBoundingClientRect().width;sc=lw/1000||1;
   const dpr=Math.min(2,devicePixelRatio||1,Math.sqrt(12e6/(1000*H*sc*sc)));
   cv.style.height=H*sc+'px';cv.width=Math.round(1000*sc*dpr);cv.height=Math.round(H*sc*dpr);
   cx.setTransform(cv.width/1000,0,0,cv.height/H,0,0);redraw();
@@ -54,19 +62,18 @@ const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.l
 const near=(p,q)=>{for(let i=0;i<p.length;i+=2)if(Math.hypot(p[i]-q[0],p[i+1]-q[1])<14)return true;return false};
 function erase(p){const n=S.length;S=S.filter(s=>!near(s.p,p));if(S.length!==n){redraw();queue()}}
 function more(){if(H<7000){H+=700;fit();queue()}}
-/* Pencil (or mouse) draws. A single finger or a palm does nothing. Two fingers scroll. */
-const tp=new Map();
+/* Pencil (or mouse) draws. Fingers and palms do nothing. The page moves only with the up / down buttons. */
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
-  if(e.pointerType==='touch'){tp.set(e.pointerId,[e.clientX,e.clientY]);return}
-  cv.setPointerCapture(e.pointerId);
+  if(e.pointerType==='touch')return;
+  cv.setPointerCapture(e.pointerId);lockY=app.scrollTop;
   draw=true;const p=pt(e);
   if(er){erase(p);return}
   cs={c:col,w:SIZES[si][1],p:[p[0],p[1]]};S.push(cs);
   cx.lineCap='round';cx.strokeStyle=cs.c;cx.lineWidth=cs.w;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]);cx.stroke();
 });
 cv.addEventListener('pointermove',e=>{
-  if(e.pointerType==='touch'){const o=tp.get(e.pointerId);if(!o)return;e.preventDefault();if(tp.size===2&&!draw)scrollBy(0,(o[1]-e.clientY)/2);tp.set(e.pointerId,[e.clientX,e.clientY]);return}
+  if(e.pointerType==='touch')return;
   if(!draw)return;e.preventDefault();
   for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e])){
     const p=pt(ev);
@@ -74,10 +81,9 @@ cv.addEventListener('pointermove',e=>{
     const n=cs.p.length,lx=cs.p[n-2],ly=cs.p[n-1];
     if(Math.hypot(p[0]-lx,p[1]-ly)<1.2)continue;
     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
-    if(p[1]>H-120)more();
   }
 });
-['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tp.delete(e.pointerId);if(e.pointerType==='touch')return;if(draw){draw=false;if(cs)queue();cs=null}}));
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(e.pointerType==='touch')return;if(draw){draw=false;if(cs)queue();cs=null}}));
 /* saving: the note record is created on the first stroke, then rewritten as you write */
 async function save(){clearTimeout(tm);if(!dirty)return;dirty=false;
   if(!cur)cur={id:RV.uid(),k:'n',t:tid,c:Date.now()};
@@ -85,6 +91,20 @@ async function save(){clearTimeout(tm);if(!dirty)return;dirty=false;
 function queue(){dirty=true;clearTimeout(tm);tm=setTimeout(save,800)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 /* toolbar */
+/* page scrolling: tap = smooth glide of about 70% of the screen, hold = steady scroll */
+let anim=0;
+const maxY=()=>app.scrollHeight-app.clientHeight;
+function glide(to){cancelAnimationFrame(anim);to=Math.max(0,Math.min(maxY(),to));const from=app.scrollTop,t0=performance.now(),dur=350;
+  (function f(n){const k=Math.min(1,(n-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;app.scrollTop=from+(to-from)*e;if(k<1)anim=requestAnimationFrame(f)})(t0)}
+function hold(dir){cancelAnimationFrame(anim);let y=app.scrollTop;(function f(){y=Math.max(0,Math.min(maxY(),y+dir*12));app.scrollTop=y;anim=requestAnimationFrame(f)})()}
+function scrollBtn(id,dir){
+  const b=$(id);let tmr=0,held=false;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();held=false;tmr=setTimeout(()=>{held=true;hold(dir)},350)});
+  const end=up=>{clearTimeout(tmr);if(held){cancelAnimationFrame(anim);held=false}else if(up&&tmr)glide(app.scrollTop+dir*app.clientHeight*.7);tmr=0};
+  b.addEventListener('pointerup',()=>end(true));['pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>end(false)));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+scrollBtn('#sUp',-1);scrollBtn('#sDn',1);
 const mode=x=>{er=x;$('#pen').classList.toggle('on',!x);$('#era').classList.toggle('on',x)};
 $('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(false);document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
@@ -93,7 +113,9 @@ $('#un').onclick=()=>{if(S.length){S.pop();redraw();queue()}};
 $('#sp').onclick=more;
 $('#back').addEventListener('click',e=>{e.preventDefault();save().then(()=>{
   if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl})});
-addEventListener('resize',()=>{if(cv.getBoundingClientRect().width)fit()});
+/* never reposition while writing: ignore resizes that don't change the width, and hold the scroll position while the pencil is down */
+addEventListener('resize',()=>{const w=cv.getBoundingClientRect().width;if(w&&Math.abs(w-lw)>1&&!draw)fit()});
+app.addEventListener('scroll',()=>{if(draw&&Math.abs(app.scrollTop-lockY)>.5)app.scrollTop=lockY},{passive:true});
 RV.open().then(async()=>{
   if(nid){const d=await RV.all();cur=d.notes.find(n=>n.id===nid)||null;
     if(!cur){$('#wrap').innerHTML='<p>Note not found. It may have been deleted.</p>';return}
