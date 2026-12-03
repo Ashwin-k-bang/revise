@@ -17,6 +17,10 @@ input,textarea{font:inherit;color:inherit;width:100%;background:var(--card);bord
 textarea{resize:none;overflow:hidden;min-height:44px}
 .lr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}.lr label{margin:0}
 .sm{padding:6px 12px;font-size:14px;white-space:nowrap;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer}
+.tgs{display:flex;gap:8px;flex-wrap:wrap}.tgs button{padding:8px 16px;font-weight:600;background:var(--card)}
+.tgs button[data-t=doubt]{color:#E5484D;border:2px solid #E5484D}.tgs button[data-t=doubt].on{background:#E5484D;color:#fff}
+.tgs button[data-t=important]{color:#D97706;border:2px solid #F59E0B}.tgs button[data-t=important].on{background:#F59E0B;color:#17302D}
+.tgs button[data-t=mastered]{color:#15803D;border:2px solid #16A34A}.tgs button[data-t=mastered].on{background:#16A34A;color:#fff}
 .sm.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 img.pvx{max-width:100%;border-radius:8px;display:block;margin-top:8px;background:#fff;border:1px solid var(--line)}
 [hidden]{display:none!important}
@@ -37,7 +41,7 @@ const topicUrl='topic.html?t='+encodeURIComponent(tid);
 const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl};
 $('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
 
-let B=[],cur=null,img='',noImg=false,noXi=false;
+let B=[],cur=null,img='',noImg=false,noXi=false,tg='';
 function build(){
   const n=cur?B.findIndex(x=>x.id===cur.id)+1:B.length+1;
   $('#ttl').textContent=cur?'Edit question #'+n+' of '+B.length:'New question (will be #'+n+')';
@@ -47,6 +51,8 @@ function build(){
   <div class="lr"><label for="bQ">Question (include the options in the text if it has any)</label><label class="sm" for="bI">&#128247; Picture</label><input id="bI" type="file" accept="image/*" hidden></div>
   <textarea id="bQ" rows="2"></textarea>
   <div id="pvw"></div>
+  <div class="lr"><label>Tag (shown as a coloured border in the list)</label></div>
+  <div class="tgs" id="tgs"><button type="button" data-t="doubt">Doubt</button><button type="button" data-t="important">Important</button><button type="button" data-t="mastered">Mastered</button></div>
   <label for="bAns">Answer</label><textarea id="bAns" rows="1"></textarea>
   <div class="lr"><label for="bX">Solution (optional, shown after you record an attempt)</label><button type="button" class="sm" id="xT">&#9998; Handwrite</button></div>
   <textarea id="bX" rows="1"></textarea>
@@ -54,6 +60,8 @@ function build(){
   <div class="err" id="bErr" role="alert"></div>
   <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
   if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
+  tg=cur&&cur.tg||'';showTg();
+  $('#tgs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tg=tg===b.dataset.t?'':b.dataset.t;showTg()};   // tap again to remove the tag
   showXi();fitTa();
   $('#xT').onclick=openSol;
   $('#xpv').onclick=e=>{if(e.target.id==='rmX'){noXi=true;showXi()}};
@@ -72,6 +80,7 @@ $('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTARE
 addEventListener('resize',fitTa);
 function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
   $('#pvw').innerHTML=s?`<img class="pv" src="${s}" alt="Question picture"><button type="button" id="rmI" style="margin-top:8px;padding:6px 12px">Remove picture</button>`:''}
+function showTg(){document.querySelectorAll('#tgs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tg))}
 function showXi(){const s=!noXi&&cur&&cur.xi||'';
   $('#xpv').innerHTML=s?`<img class="pvx" src="${s}" alt="Handwritten solution"><button type="button" id="rmX" style="margin-top:8px;padding:6px 12px">Remove handwriting</button>`:'';
   $('#xT').textContent=s?'\u270E Edit handwriting':'\u270E Handwrite'}
@@ -82,10 +91,11 @@ async function persist(){
   Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
   if(img)rec.img=img;else if(noImg)rec.img='';
   if(noXi){rec.xi='';rec.xs=[]}
+  if(tg)rec.tg=tg;else delete rec.tg;
   if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;   // when the solution was first added decides its place in the list
   await RV.put(rec);await syncCount(tid);cur=rec;img='';noImg=false;noXi=false;return true;
 }
-const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi);
+const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi||tg!==(cur.tg||''));
 async function openSol(){
   if(!cur||dirty()){if(!await persist())return}   // question is saved first, then the writing page opens
   location.replace('solution.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(cur.id));

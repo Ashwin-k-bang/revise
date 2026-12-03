@@ -70,6 +70,9 @@ button.tog{font-size:13px;padding:8px 10px;white-space:nowrap}
 button.tog[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
 mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 .qi.sol{background:color-mix(in srgb,#8B5CF6 14%,var(--card));border-color:color-mix(in srgb,#8B5CF6 45%,var(--line))}
+.qi.t-doubt{border:2px solid #E5484D;padding:9px 11px}
+.qi.t-important{border:2px solid #F59E0B;padding:9px 11px}
+.qi.t-mastered{border:2px solid #16A34A;padding:9px 11px}
 .qi.sol:active{background:color-mix(in srgb,#8B5CF6 26%,var(--card))}
 .qi small.m{color:var(--acc)}
 .gh{touch-action:none;cursor:grab;font-size:22px;line-height:1;color:var(--mute);padding:10px 8px 10px 0;margin:-8px 0;align-self:center;-webkit-user-select:none;user-select:none}
@@ -204,7 +207,7 @@ function listR(){
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return `<div class="qi${(b.x||b.xi)?' sol':''}" data-id="${esc(b.id)}">${S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
+    return `<div class="qi${(b.x||b.xi)?' sol':''}${b.tg?' t-'+b.tg:''}" data-id="${esc(b.id)}">${S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
 }
 const clearS=()=>{S='';$('#qs').value='';$('#qx').hidden=true;onlyM=true;$('#qf').setAttribute('aria-pressed','true');$('#qf').textContent='Only matches: On';listR();$('#qs').focus()};
