@@ -130,7 +130,10 @@ $('#sv').onclick=async()=>{
     xi=o.toDataURL('image/jpeg',.6);
   }
   const rec={...cur,xi,xs:xs,xh:xh};if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
-  await RV.put(rec);dirty=false;location.replace(editUrl);
+  const hadSol=!!(cur.x||cur.xi);
+  await RV.put(rec);
+  if(!hadSol&&(rec.x||rec.xi))await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:null,sel:-1,ok:null,src:'sol',ts:Date.now()});   // adding a solution counts as a practice, time = Nil
+  dirty=false;location.replace(editUrl);
 };
 /* never reposition while writing: ignore resizes that don't change the width (iPad toolbar / address bar), and hold the scroll position while the pencil is down */
 addEventListener('resize',()=>{const w=cv.getBoundingClientRect().width;if(w&&Math.abs(w-lw)>1&&!draw)fit()});

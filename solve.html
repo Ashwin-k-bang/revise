@@ -94,25 +94,13 @@ function toggle(){
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
 $('#rec').onclick=async()=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
-  await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
+  await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,src:'solve',ts:Date.now()});
   shown=true;$('#sb').disabled=true;
   const a=$('#ans');a.hidden=false;
   a.textContent='Attempt recorded.'+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
-  await autoRevise();
-  if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last unattempted question.';
+  if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last question due for practice.';
   if(b.xi){const i=new Image();i.src=b.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#ans').appendChild(i)}
 };
-/* every 20 recorded attempts = one revision instance for the topic */
-async function autoRevise(){
-  const d=await RV.all(),un=d.attempts.filter(a=>a.t===tid&&!a.cl);
-  if(un.length>=20){
-    const use=un.slice(0,20);
-    await RV.putMany(use.map(a=>({...a,cl:1})));
-    await RV.put({id:RV.uid(),k:'r',t:tid,ts:Date.now()});
-    $('#ans').textContent+='\n\n✓ 20 questions done: topic marked revised today.';
-  }
-}
-
 /* writing pad */
 let cv,cx,draw=false,erase=false,dirty=false,saveT=null,lx=0,ly=0;
 function initPad(){
@@ -152,7 +140,7 @@ async function savePad(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')savePad()});
 
 RV.open().then(async()=>{
-  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid).map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
+  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&daysSince(a.ts)<LIFE).map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
   view();RV.start(15000);
 });

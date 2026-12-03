@@ -110,7 +110,7 @@ function build(){
 
   <section class="card">
     <h3>Questions <span class="note" id="bc"></span></h3>
-    <p class="note" style="margin:0">Tap a question to open its edit page. Press Practice beside a question to solve it, or use the Practice button at the top to go through your unattempted questions in order. Every 20 attempts you record counts as one revision. Drag the ⠿ handle to put questions in your own order (clear the search first).</p>
+    <p class="note" style="margin:0">Tap a question to open its edit page. Press Practice beside a question to solve it, or use the Practice button at the top to go through your unattempted questions in order. A question counts toward completion for 30 days after you last practise it (a recorded attempt, or adding its solution). Drag the ⠿ handle to put questions in your own order (clear the search first).</p>
     <div class="row" style="margin-top:12px"><a class="lnk pri2" href="edit.html?t=${encodeURIComponent(tid)}">+ Add a question</a><a class="lnk" href="batch.html?t=${encodeURIComponent(tid)}">Batch upload</a></div>
     <div class="qb2" id="bList"></div>
   </section>
@@ -118,7 +118,7 @@ function build(){
     <label for="tIn" style="margin-top:0;font-weight:600;color:var(--ink)">Total questions in this topic</label>
     <input id="tIn" type="number" inputmode="numeric" min="0" step="1" style="font-size:20px;font-weight:700">
     <div class="err" id="err" role="alert"></div>
-    <p class="note" style="margin:0">Set automatically from your question list once you add questions. Completion % = sum of current set values &divide; this total (each tap = a set of 20, worth 20 today, losing 1 per day).</p>
+    <p class="note" style="margin:0">Set automatically from your question list once you add questions. Completion % = questions practised in the last 30 days &divide; this total.</p>
   </section>
   <section class="card">
     <h3>Topic settings</h3>
@@ -133,7 +133,7 @@ function build(){
   const edit=id=>location.href='edit.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id);
   let lp=null,fired=false;
   const go=(id,pad,prac)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'')+(prac?'&prac=1':'');
-  $('#prac').onclick=()=>{const q=B.find(b=>!A.some(a=>a.q===b.id));if(q)go(q.id,0,1)};
+  $('#prac').onclick=()=>{const q=B.find(b=>!recent(b.id));if(q)go(q.id,0,1)};
   const bl=$('#bList');
   bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(!r||e.target.closest('button,.gh'))return;fired=false;
     lp=setTimeout(()=>{fired=true;navigator.vibrate&&navigator.vibrate(30);go(r.dataset.id,1)},550)});
@@ -179,18 +179,18 @@ function render(){
   $('#hero').style.setProperty('--c',colourOf(s.S));$('#hero').classList.toggle('lite',s.S>75);
   $('#hB').textContent='Score '+s.S+' · Recency '+Math.round(s.R)+' · Completion '+s.pct+'% · '+(T.n||0)+' questions';
   $('#hN').textContent=T.name;
-  $('#hS').textContent=last?'Last revised: '+s.label+' ('+new Date(last).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+')':'Not revised yet';
+  $('#hS').textContent=last?'Last practised: '+s.label+' ('+new Date(last).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+')':'Not practised yet';
   const act=document.activeElement;
   if(act!==$('#tIn'))$('#tIn').value=T.n||0;
   if(act!==$('#nIn'))$('#nIn').value=T.name;
 
-  const left=B.filter(b=>!A.some(a=>a.q===b.id)).length;$('#prac').textContent=left?'Practice ('+left+' unattempted)':'All questions attempted';$('#prac').disabled=!left;$('#prac').style.opacity=left?1:.7;
+  const left=B.filter(b=>!recent(b.id)).length;$('#prac').textContent=left?'Practice ('+left+' due)':'All practised in the last 30 days';$('#prac').disabled=!left;$('#prac').style.opacity=left?1:.7;
   $('#tIn').disabled=B.length>0;
   notesR();listR();
   const mine=L.filter(l=>l.t===T.id);
-  $('#hc').textContent='· '+mine.length+' revision'+(mine.length===1?'':'s');
-  $('#hist').innerHTML=mine.length?mine.map(l=>{const d=new Date(l.ts);
-    return `<div class="log"><div>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}<small>${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' days ago'}</small></div><button data-d="${esc(l.id)}" aria-label="Remove this revision">×</button></div>`}).join(''):'<p class="note">No revisions logged yet.</p>';
+  $('#hc').textContent='· '+mine.length+' practice'+(mine.length===1?'':'s');
+  $('#hist').innerHTML=mine.length?mine.map(l=>{const d=new Date(l.ts),bi=B.findIndex(b=>b.id===l.q);
+    return `<div class="log"><div>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}<small>${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' days ago'} · ${bi>=0?'Q'+(bi+1):'deleted question'} · ${l.ms==null?'Nil (solution added)':fmtT(l.ms)}</small></div><button data-d="${esc(l.id)}" aria-label="Remove this practice">×</button></div>`}).join(''):'<p class="note">No practice logged yet.</p>';
 }
 /* ----- search ----- */
 let S='',onlyM=true;
@@ -205,7 +205,7 @@ function listR(){
   const n=q?B.filter(hit).length:0;
   $('#bc').textContent='· '+(q?n+' of '+B.length+' match':B.length);
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
-    const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · done</small>`:'<small>Not attempted</small>';
+    const dl=l?daysSince(l.ts):null,st=l?`<small>${at.length} practice${at.length===1?'':'s'} · last ${l.ms==null?'Nil':fmtT(l.ms)} · ${dl<LIFE?'counts, '+(LIFE-dl)+' day'+(LIFE-dl===1?'':'s')+' left':'expired'}</small>`:'<small>Not practised</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
     return `<div class="qi${(b.x||b.xi)?' sol':''}${b.tg?' t-'+b.tg:''}" data-id="${esc(b.id)}">${S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div><button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button></div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
@@ -243,7 +243,8 @@ document.addEventListener('pointermove',e=>{if(dg){dg.y=e.clientY;dm()}});
   if(!dg)return;const d=dg;dg=null;clearInterval(d.iv);d.g.remove();d.ln.remove();d.row.classList.remove('lift');
   if(v==='pointerup'){const o=B.filter(b=>b.id!==d.id&&!(b.x||b.xi));let k=d.ref?o.findIndex(b=>b.id===d.ref.dataset.id):o.length;if(k<0)k=0;await place(d.id,k)}else listR()}));
 
-const fmtT=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+const fmtT=ms=>{if(ms==null)return'Nil';const s=Math.round(ms/1000);return Math.floor(s/60)+':'+pad(s%60)};
+const recent=qid=>A.some(a=>a.q===qid&&daysSince(a.ts)<LIFE);
 async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);N=d.notes.filter(n=>n.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
 
 $('#back').addEventListener('click',e=>{e.preventDefault();goBack('./')});
