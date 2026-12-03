@@ -36,7 +36,7 @@ main{max-width:none;margin:0;padding:14px;display:flex;flex-direction:column;gap
 #pad{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
 .tools{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center}
 .tools button{padding:6px 12px;font-size:14px}.tools button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-canvas{width:100%;height:340px;display:block;border-radius:10px;border:1px dashed var(--line);background:#fff;touch-action:none}
+canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;width:100%;height:340px;display:block;border-radius:10px;border:1px dashed var(--line);background:#fff;touch-action:none}
 #ans{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:var(--r);padding:14px;white-space:pre-wrap}
 nav{display:flex;gap:10px}nav button{flex:1}
 [hidden]{display:none!important}
@@ -121,9 +121,10 @@ function initPad(){
   $('#era').onclick=()=>{erase=true;$('#era').classList.add('on');$('#pen').classList.remove('on')};
   $('#clr').onclick=()=>{if(confirm('Clear the whole pad?')){fit(true);dirty=true;savePad()}};
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);draw=true;[lx,ly]=pt(e);stroke(lx,ly,lx+.01,ly,e)});
-  cv.addEventListener('pointermove',e=>{if(!draw)return;e.preventDefault();const[x,y]=pt(e);stroke(lx,ly,x,y,e);lx=x;ly=y});
-  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,()=>{if(!draw)return;draw=false;dirty=true;clearTimeout(saveT);saveT=setTimeout(savePad,800)}));
+  const tp=new Map();   // pencil draws; a finger or palm does nothing; two fingers scroll
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(e.pointerType==='touch'){tp.set(e.pointerId,[e.clientX,e.clientY]);return}cv.setPointerCapture(e.pointerId);draw=true;[lx,ly]=pt(e);stroke(lx,ly,lx+.01,ly,e)});
+  cv.addEventListener('pointermove',e=>{if(e.pointerType==='touch'){const o=tp.get(e.pointerId);if(!o)return;e.preventDefault();if(tp.size===2&&!draw)scrollBy(0,(o[1]-e.clientY)/2);tp.set(e.pointerId,[e.clientX,e.clientY]);return}if(!draw)return;e.preventDefault();const[x,y]=pt(e);stroke(lx,ly,x,y,e);lx=x;ly=y});
+  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tp.delete(e.pointerId);if(e.pointerType==='touch')return;if(!draw)return;draw=false;dirty=true;clearTimeout(saveT);saveT=setTimeout(savePad,800)}));
   addEventListener('pagehide',savePad);
 }
 function stroke(x1,y1,x2,y2,e){
