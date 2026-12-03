@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":27,"c":1793621690204,"u":1796309742344},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":29,"c":1793621690204,"u":1796309787121},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -757,6 +757,8 @@
 {"id":"mx7oew6t5agk1","k":"b","t":"mvz81ljwnvk6i","text":"After selling 25 articles, a shopkeeper earns profit equal to the cost price of 5 articles. If he bought articles of total ₹800 then he will have sold it for.","o":[],"a":-1,"x":"","c":1796309696121,"u":1796309696117},
 {"id":"mx7oew6t98e46","k":"b","t":"mvz81ljwnvk6i","text":"By selling two articles for ₹ 800, a person gains the cost price of 5 articles. The profit percent is :","o":[],"a":-1,"x":"","c":1796309696120,"u":1796309696117},
 {"id":"mx7oew6tg92yb","k":"b","t":"mvz81ljwnvk6i","text":"The cost price of 15 article is equal to selling price of 10 article. Then find the profit or loss percentage.","o":[],"a":-1,"x":"","c":1796309696117,"u":1796309696117},
-{"id":"mx7ofvti6v7ah","k":"b","t":"mvz81ljwnvk6i","text":"CP = 80           P = 20        SP = 100\n(a) P% on CP\n(b) P% on SP","o":[],"a":-1,"x":"","c":1796309742294,"u":1796309742294}
+{"id":"mx7ofvti6v7ah","k":"b","t":"mvz81ljwnvk6i","text":"CP = 80           P = 20        SP = 100\n(a) P% on CP\n(b) P% on SP","o":[],"a":-1,"x":"","c":1796309742294,"u":1796309742294},
+{"id":"mx7ogh5a15204","k":"b","t":"mvz81ljwnvk6i","text":"P = 20% on CP, whats the CP:SP","o":[],"a":-1,"x":"","c":1796309769934,"u":1796309769934},
+{"id":"mx7ogudlzshwt","k":"b","t":"mvz81ljwnvk6i","text":"P = 20% on SP, whats the CP : SP","o":[],"a":-1,"x":"","c":1796309787081,"u":1796309787081}
 ]
 }
