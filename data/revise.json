@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","k":"t","name":"Time and Work","n":40,"c":1793556404990,"u":1794326721972},
 {"id":"mvz80kyymxo7e","k":"t","name":"Number System + LCM/ HCF","n":0,"c":1793621642794,"u":1793621659666},
 {"id":"mvz81cvimq6sk","k":"t","name":"Percentage","n":0,"c":1793621678958,"u":1793621678958},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":81,"c":1793621690204,"u":1796310955949},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":87,"c":1793621690204,"u":1796311075154},
 {"id":"mvz81t230vbul","k":"t","name":"Discount","n":369,"c":1793621699931,"u":1794228855696},
 {"id":"mvz822o611hhz","k":"t","name":"Pipe and Cistern","n":0,"c":1793621712390,"u":1793621712390},
 {"id":"mvz82cn70mht3","k":"t","name":"Time and Distance","n":0,"c":1793621725315,"u":1793621725315},
@@ -811,6 +811,12 @@
 {"id":"mx7p5w9pmve2p","k":"b","t":"mvz81ljwnvk6i","text":"A person sold a house at 15% profit. If he had purchased it for 25% less & sold it for ₹ 60 less, then there would have been a profit of 32%. Find the cost price of house.","o":[],"a":-1,"x":"","c":1796310955939,"u":1796310955933},
 {"id":"mx7p5w9pt49hy","k":"b","t":"mvz81ljwnvk6i","text":"A dishonest dealer sells the goods at 80% loss on cost price but uses false weight. So his over all loss is 11 1/9 % find what gram he used in place of 1 kg.","o":[],"a":-1,"x":"","c":1796310955935,"u":1796310955933},
 {"id":"mx7p5w9ptv7qh","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper promised to sells his goods at CP but he used a false weight of some gm instead of 945gm and he gains by 26%. Find false weight ?","o":[],"a":-1,"x":"","c":1796310955933,"u":1796310955933},
-{"id":"mx7p5w9pvcm6f","k":"b","t":"mvz81ljwnvk6i","text":"A person sells an article at 10% profit. If he buys it at 10% less rate and sells at ₹ 3 more, than the profit will be 25%. What is the cost price?","o":[],"a":-1,"x":"","c":1796310955938,"u":1796310955933}
+{"id":"mx7p5w9pvcm6f","k":"b","t":"mvz81ljwnvk6i","text":"A person sells an article at 10% profit. If he buys it at 10% less rate and sells at ₹ 3 more, than the profit will be 25%. What is the cost price?","o":[],"a":-1,"x":"","c":1796310955938,"u":1796310955933},
+{"id":"mx7p8g8wc502t","k":"b","t":"mvz81ljwnvk6i","text":"A person buys 5 tables and 9 chairs for ₹15,400. He sells tables at 10% profit and chairs at 20% profit. If his total profit on selling all the tables and chairs is ₹2,080, what is the cost price of 3 chairs?","o":[],"a":-1,"x":"","c":1796311075140,"u":1796311075136},
+{"id":"mx7p8g8wg46ua","k":"b","t":"mvz81ljwnvk6i","text":"A man sells a table at 12% loss and a book at 19% profit and earns a profit of ₹ 160 but if he sells, the table at 12% profit and book at 16% loss, then he bears a loss of ₹ 40. Find the difference between price of a table and a book.","o":[],"a":-1,"x":"","c":1796311075137,"u":1796311075136},
+{"id":"mx7p8g8wijmni","k":"b","t":"mvz81ljwnvk6i","text":"Two horses were bought at ₹ 1600. First was sold at 10% profit and second at 20% profit. If first were sold at 20% profit and second at 10% profit he would get ₹ 5 more. Find the difference between the cost price of both the horses.","o":[],"a":-1,"x":"","c":1796311075139,"u":1796311075136},
+{"id":"mx7p8g8womfdw","k":"b","t":"mvz81ljwnvk6i","text":"If I sell a horse for ₹ 6200 and a cow for ₹2600 I will earn 10% profit. If I sell a horse for ₹ 6000 and a cow at its C.P. then I will earn 12 1/2 % profit. Find C.P. of horse ?","o":[],"a":-1,"x":"","c":1796311075141,"u":1796311075136},
+{"id":"mx7p8g8wwp6ru","k":"b","t":"mvz81ljwnvk6i","text":"On selling a product a lady gets 20% profit. Had she purchased it for 1000 ₹ less and sold it for 400 ₹ less then she would gain 40%. What was the initial cost price?","o":[],"a":-1,"x":"","c":1796311075136,"u":1796311075136},
+{"id":"mx7p8g8wz3vxa","k":"b","t":"mvz81ljwnvk6i","text":"A person bought two watches for ₹ 1800 and sold the first at 10% profit and second at 20% profit. If he sold the first at 20% profit and 2nd at 10% profit he could get ₹ 15 more. Find difference between CP of both the watches.","o":[],"a":-1,"x":"","c":1796311075138,"u":1796311075136}
 ]
 }
