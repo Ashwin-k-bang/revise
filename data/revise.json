@@ -1128,6 +1128,7 @@
 {"id":"mx7tczsz43x3s","k":"b","t":"mvz81ljwnvk6i","text":"Divya bought a car for Rs 3,50,000 and sold it for Rs 4,35,000. Whatt is her percentage profit (correct up to one decimal place)? (1) 23.3% (2) 24.3% (3) 21.5% (4) 20.7%","o":[],"a":-1,"x":"","ans":"2","c":1796318005571,"u":1796318005572},
 {"id":"mx7teq8ejk398","k":"b","t":"mvz81ljwnvk6i","text":"Shashi buys an old refrigerator for Rs 12,000 and spends Rs. 1,000 on its repairs. If he sells the refrigerator for Rs 15,000, then his gain percentage is?","o":[],"a":-1,"x":"","ans":"15 5/13%","c":1796318086478,"u":1796318086479},
 {"id":"mx8n1ufejkq3y","k":"b","t":"mvz81ljwnvk6i","text":"the selling price of 32 items is equal to the cost price of 45 items. What is the percentage of profit made on the sale of each item?\n(1) 40.75% (2) 40.5% (3) 40.725% (4) 40.625%","o":[],"a":-1,"x":"","ans":"4","c":1796367873866,"u":1796367873866},
-{"id":"mx943fv9v2ebw","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper marks his goods at 25% above the cost price. He sells three-fourth of the goods at the marked price and the remaining at 40% discount on the marked price. His gain/loss percentage is: (1) Loss 8.75% (2) Loss 12.5% (3) Gain 10.5% (4) Gain 12.5%","o":[],"a":-1,"x":"","c":1796396501782,"u":1796396501783}
+{"id":"mx943fv9v2ebw","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper marks his goods at 25% above the cost price. He sells three-fourth of the goods at the marked price and the remaining at 40% discount on the marked price. His gain/loss percentage is: (1) Loss 8.75% (2) Loss 12.5% (3) Gain 10.5% (4) Gain 12.5%","o":[],"a":-1,"x":"","c":1796396501782,"u":1796396501783},
+{"id":"mx96x4c1g2h6t","k":"t","name":"Discount","n":0,"c":1796401245745,"u":1796401245745}
 ]
 }
