@@ -41,17 +41,16 @@ function parseBatch(s){
   }
   return out.map(q=>{
     let raw=q.l.join('\n').trim(),ans='';
-    const two=raw.match(/:_{2,}:([\s\S]*?):_{2,}:/);
-    if(two)ans=two[1].trim();
-    else{const one=raw.match(/:_{2,}:[ \t]*(.*)$/m);if(one)ans=one[1].trim()}
-    const text=raw.replace(/[ \t]*:_{2,}:[ \t]*/g,' ').replace(/[ \t]+\n/g,'\n').replace(/\n +/g,'\n').replace(/ {2,}/g,' ').trim();
+    const m=raw.match(/<([^<>]+)>/);   // the correct option sits between < and >
+    if(m)ans=m[1].trim();
+    const text=raw.replace(/<([^<>]+)>/,'$1').replace(/[ \t]+\n/g,'\n').replace(/\n +/g,'\n').replace(/ {2,}/g,' ').trim();   // brackets removed, the option text stays in the question
     return{text,ans};
   }).filter(q=>q.text);
 }
 $('#ttl').textContent='Batch upload';
 $('#main').innerHTML=`
-  <p class="note" style="margin:0">Paste a numbered list (1. 2. 3. ...) with the options under each question. Put the correct option between two <b>:____:</b> markers, for example <code>:____: (b) 12 :____:</code>. The markers are removed and that option is saved as the answer.</p>
-  <textarea id="bT" style="min-height:320px" placeholder="1. What is 2+2?&#10;(a) 3&#10;:____: (b) 4 :____:&#10;(c) 5&#10;2. Next question..."></textarea>
+  <p class="note" style="margin:0">Paste a numbered list (1. 2. 3. ...) with the options under each question. Put the correct option between <b>&lt; &gt;</b>, for example <code>&lt;(b) 12&gt;</code>. The brackets are removed from the question and the text inside is saved as its answer.</p>
+  <textarea id="bT" style="min-height:320px" placeholder="1. What is 2+2?&#10;(a) 3&#10;&lt;(b) 4&gt;&#10;(c) 5&#10;2. Next question..."></textarea>
   <div class="note" id="bP" role="status"></div>
   <div class="btns"><button class="pri" id="bGo">Import questions</button></div>`;
 $('#bT').oninput=()=>{const l=parseBatch($('#bT').value);$('#bP').textContent=l.length?l.length+' question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer.':''};
