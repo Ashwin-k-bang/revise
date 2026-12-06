@@ -20,7 +20,7 @@ This app has its own sync settings and does not use the Daylog repo or token.
 - Pictures and pad drawings are compressed and saved in `data/revise.json`, so keep an eye on the file size if you add many.
 
 ## Maths in questions
-Write formulas in LaTeX between dollar signs, in the question, answer or solution text: `$\dfrac{1+\sin\theta}{\cos\theta}$` (inline) or `$$ ... $$` (own line). They show properly in the topic list, the solve page and the solution page, and the edit page shows a live preview under each box. KaTeX loads from a CDN only when a formula is present and is kept for offline use by the service worker. Upload `math.js` together with the changed pages.
+Write formulas in LaTeX between dollar signs, in the question, answer or solution text: `$\dfrac{1+\sin\theta}{\cos\theta}$` (inline) or `$$ ... $$` (own line). They are drawn automatically wherever the text appears (topic list, solve and solution pages, the dashboard, previews), and the edit and batch pages show a live preview. Search highlighting works around formulas. KaTeX loads from a CDN only when a formula is present and is kept for offline use by the service worker. Upload `math.js` together with the changed pages (`topic`, `solve`, `solution`, `edit`, `batch`, `index`, `sw.js`).
 
 ## Reorder and Notes
 - Topic page: drag the ⠿ handle on a question to move it. New and batch-imported questions go to the end. (Solutions-first sorting was removed so your order is respected.)

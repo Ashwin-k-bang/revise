@@ -98,7 +98,7 @@ mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 <main id="main"><p class="note" id="load">Loading...</p></main>
 
 <script src="revise.js?v=13"></script>
-<script src="math.js?v=1"></script>
+<script src="math.js?v=2"></script>
 <script>
 
 const goBack=(fb)=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=fb};
@@ -216,6 +216,13 @@ function setSel(on){selMode=on;picked.clear();if($('#selT'))$('#selT').textConte
 const hl=s=>{s=String(s||'');if(!S)return esc(s);const re=new RegExp(S.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');let o='',l=0;
   for(const m of s.matchAll(re)){o+=esc(s.slice(l,m.index))+'<mark>'+esc(m[0])+'</mark>';l=m.index+m[0].length}return o+esc(s.slice(l))};
 const has=(s,q)=>String(s||'').toLowerCase().includes(q);
+/* questions with a formula ($ $) are drawn first and the search words are highlighted afterwards, outside the formulas */
+const mq=s=>window.RVMath&&/\$|\\[(\[]/.test(s||'')?'<span class="qm">'+esc(s)+'</span>':hl(s||'(picture question)');
+function markIn(el,q){const ql=q.toLowerCase(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.katex')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),ns=[];
+  while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const s=n.nodeValue,lo=s.toLowerCase();let l=0,i,f=null;
+    while((i=lo.indexOf(ql,l))>-1){f=f||document.createDocumentFragment();f.append(s.slice(l,i));const k=document.createElement('mark');k.textContent=s.slice(i,i+ql.length);f.append(k);l=i+ql.length}
+    if(f){f.append(s.slice(l));n.replaceWith(f)}})}
 function listR(){
   if(!$('#bList')||dg)return;
   const q=S.toLowerCase();
@@ -231,9 +238,9 @@ function listR(){
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' d ago'}</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return `<div class="qi${(b.x||b.xi)?' sol':''}${b.tg?' t-'+b.tg:''}${selMode&&picked.has(b.id)?' picked':''}" data-id="${esc(b.id)}">${selMode?`<input type="checkbox" class="ck" tabindex="-1" aria-label="Select question ${i+1}"${picked.has(b.id)?' checked':''}>`:S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${hl(b.text||'(picture question)')}${where}${st}</div>${selMode?'':`<button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button>`}</div>`}).join('')
+    return `<div class="qi${(b.x||b.xi)?' sol':''}${b.tg?' t-'+b.tg:''}${selMode&&picked.has(b.id)?' picked':''}" data-id="${esc(b.id)}">${selMode?`<input type="checkbox" class="ck" tabindex="-1" aria-label="Select question ${i+1}"${picked.has(b.id)?' checked':''}>`:S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${mq(b.text)}${where}${st}</div>${selMode?'':`<button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button>`}</div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
-  if(window.RVMath)document.querySelectorAll('#bList .tx').forEach(RVMath.render);   // formulas between $ $
+  if(window.RVMath)document.querySelectorAll('#bList .qm').forEach(el=>RVMath.render(el).then(()=>{if(S)markIn(el,S)}));   // formulas between $ $
 }
 const clearS=()=>{S='';$('#qs').value='';$('#qx').hidden=true;onlyM=true;$('#qf').setAttribute('aria-pressed','true');$('#qf').textContent='Only matches: On';listR();$('#qs').focus()};
 $('#qs').addEventListener('input',e=>{S=e.target.value.trim();$('#qx').hidden=!e.target.value;listR()});

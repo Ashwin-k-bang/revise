@@ -15,6 +15,8 @@ main{padding:16px;display:flex;flex-direction:column;gap:6px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
 input,textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
 textarea{resize:vertical;min-height:120px}
+.mv{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
+#bV{max-height:45vh;overflow-y:auto}.mv small{color:var(--mute)}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
 button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
@@ -26,6 +28,7 @@ img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-t
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
 <script src="revise.js?v=13"></script>
+<script src="math.js?v=2"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
 const topicUrl='topic.html?t='+encodeURIComponent(tid);
@@ -52,8 +55,13 @@ $('#main').innerHTML=`
   <p class="note" style="margin:0">Paste a numbered list (1. 2. 3. ...) with the options under each question. Put the correct option between <b>&lt; &gt;</b>, for example <code>&lt;(b) 12&gt;</code>. The brackets are removed from the question and the text inside is saved as its answer.</p>
   <textarea id="bT" style="min-height:320px" placeholder="1. What is 2+2?&#10;(a) 3&#10;&lt;(b) 4&gt;&#10;(c) 5&#10;2. Next question..."></textarea>
   <div class="note" id="bP" role="status"></div>
+  <div id="bV" aria-label="Preview"></div>
   <div class="btns"><button class="pri" id="bGo">Import questions</button></div>`;
-$('#bT').oninput=()=>{const l=parseBatch($('#bT').value);$('#bP').textContent=l.length?l.length+' question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer.':''};
+let pvT=0;
+$('#bT').oninput=()=>{const l=parseBatch($('#bT').value);$('#bP').textContent=l.length?l.length+' question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer.':'';
+  clearTimeout(pvT);pvT=setTimeout(()=>{   // preview with formulas ($ $) drawn
+    $('#bV').innerHTML=l.map((q,i)=>`<div class="mv"><b>${i+1}.</b> ${esc(q.text)}${q.ans?'<br><small>Answer: </small>'+esc(q.ans):'<br><small>No answer marked</small>'}</div>`).join('');
+    if(window.RVMath)document.querySelectorAll('#bV .mv').forEach(RVMath.render)},300)};
 $('#bGo').onclick=async()=>{
   const l=parseBatch($('#bT').value);if(!l.length){$('#bP').textContent='No numbered questions found. Start each one with 1. 2. 3. ...';return}
   const d=await RV.all(),n=Math.max(Date.now(),Math.max(0,...d.bank.filter(b=>b.t===tid).map(b=>b.c||0))+1);
