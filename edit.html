@@ -30,11 +30,13 @@ button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-we
 .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btns button{flex:1}
 .err{color:var(--rec);font-size:13px;min-height:18px}.note{font-size:13px;color:var(--mute)}
 .danger{color:var(--rec)}
+.mv{border:1px dashed var(--line);border-radius:10px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px}
 img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-top:8px}
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
 <script src="revise.js?v=13"></script>
+<script src="math.js?v=1"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
 const topicUrl='topic.html?t='+encodeURIComponent(tid);
@@ -50,19 +52,23 @@ function build(){
   ${cur?`<div class="btns" style="margin:0 0 4px"><button id="pv" ${i<=0?'disabled':''}>&larr; Previous (#${i})</button><button id="nx" ${i>=B.length-1?'disabled':''}>Next (#${i+2}) &rarr;</button></div>`:''}
   <div class="lr"><label for="bQ">Question (include the options in the text if it has any)</label><label class="sm" for="bI">&#128247; Picture</label><input id="bI" type="file" accept="image/*" hidden></div>
   <textarea id="bQ" rows="2"></textarea>
+  <div class="mv" id="mvQ" hidden></div>
+  <div class="note">Maths: write LaTeX between dollar signs, e.g. $\\dfrac{a}{b}$, $\\sin\\theta$, $x^2$, $\\sqrt{x}$. A preview appears under the box.</div>
   <div id="pvw"></div>
   <div class="lr"><label>Tag (shown as a coloured border in the list)</label></div>
   <div class="tgs" id="tgs"><button type="button" data-t="doubt">Doubt</button><button type="button" data-t="important">Important</button><button type="button" data-t="mastered">Mastered</button></div>
   <label for="bAns">Answer</label><textarea id="bAns" rows="1"></textarea>
+  <div class="mv" id="mvA" hidden></div>
   <div class="lr"><label for="bX">Solution (optional, shown after you record an attempt)</label><button type="button" class="sm" id="xT">&#9998; Handwrite</button></div>
   <textarea id="bX" rows="1"></textarea>
+  <div class="mv" id="mvX" hidden></div>
   <div id="xpv"></div>
   <div class="err" id="bErr" role="alert"></div>
   <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
   if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
   tg=cur&&cur.tg||'';showTg();
   $('#tgs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tg=tg===b.dataset.t?'':b.dataset.t;showTg()};   // tap again to remove the tag
-  showXi();fitTa();
+  showXi();fitTa();mathPv();
   $('#xT').onclick=openSol;
   $('#xpv').onclick=e=>{if(e.target.id==='rmX'){noXi=true;showXi()}};
   $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
@@ -82,6 +88,11 @@ function logR(){
   h.innerHTML='<label>Practice log ('+l.length+')</label>'+(l.length?l.map(a=>'<div class="note" style="padding:4px 0">'+new Date(a.ts).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+(a.src==='sol'?'solution added':'attempt')+' · time '+f(a.ms)+'</div>').join(''):'<div class="note">Not practiced yet.</div>');
   $('#main').appendChild(h);
 }
+/* live preview of formulas ($ ... $) under each box */
+let mvT=0;
+function mathPv(){clearTimeout(mvT);mvT=setTimeout(()=>{[['bQ','mvQ'],['bAns','mvA'],['bX','mvX']].forEach(([a,p])=>{
+  const t=$('#'+a),v=$('#'+p);if(!t||!v)return;const f=/\$|\\[(\[]/.test(t.value);v.hidden=!f;if(f){v.textContent=t.value;window.RVMath&&RVMath.render(v)}})},250)}
+$('#main').addEventListener('input',mathPv);
 function fitTa(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
 $('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}});
 addEventListener('resize',fitTa);

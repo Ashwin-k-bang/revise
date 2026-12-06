@@ -19,6 +19,9 @@ This app has its own sync settings and does not use the Daylog repo or token.
 - Completion: each practiced question is worth 1 on the day, fading 1/30 per day to 0 after 30 days (best practice counts). Adding a solution logs a practice with time Nil, worth 0.6. Completion = sum of strengths / total questions. Every practice is kept in a log (topic page and each question's edit page).
 - Pictures and pad drawings are compressed and saved in `data/revise.json`, so keep an eye on the file size if you add many.
 
+## Maths in questions
+Write formulas in LaTeX between dollar signs, in the question, answer or solution text: `$\dfrac{1+\sin\theta}{\cos\theta}$` (inline) or `$$ ... $$` (own line). They show properly in the topic list, the solve page and the solution page, and the edit page shows a live preview under each box. KaTeX loads from a CDN only when a formula is present and is kept for offline use by the service worker. Upload `math.js` together with the changed pages.
+
 ## Reorder and Notes
 - Topic page: drag the ⠿ handle on a question to move it. New and batch-imported questions go to the end. (Solutions-first sorting was removed so your order is respected.)
 - Each topic has a **Notes** card at the top. Tap **New handwritten note** and write with Apple Pencil: the pen draws, one finger scrolls (turn on **Finger** to draw with a finger). Notes are saved as compact vector strokes in `data/revise.json` and sync like everything else.

@@ -49,6 +49,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
 ['selectstart','contextmenu','gesturestart'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
 </script>
 <script src="revise.js?v=13"></script>
+<script src="math.js?v=1"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
 const editUrl='edit.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(qid);
@@ -141,7 +142,7 @@ app.addEventListener('scroll',()=>{if(draw&&Math.abs(app.scrollTop-lockY)>.5)app
 RV.open().then(async()=>{
   const d=await RV.all();cur=d.bank.find(b=>b.id===qid)||null;
   if(!cur){document.body.innerHTML='<p style="padding:16px">Question not found. It may have been deleted.</p>';return}
-  $('#qt').textContent=cur.text||'';
+  $('#qt').textContent=cur.text||'';window.RVMath&&RVMath.render($('#qt'));
   if(cur.img){const i=new Image();i.src=cur.img;i.alt='Question picture';$('#qi').appendChild(i)}
   S=cur.xs||[];H=cur.xh||1400;
   if(!S.length&&cur.xi){   // solution picture without strokes: load it as the background so it stays editable
