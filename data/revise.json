@@ -2475,7 +2475,7 @@
 {"id":"mxal7on7tpjwd","k":"b","t":"mxaktzu676uwf","text":"A milkman mixes water with milk and sells the mixture at the cost price of pure milk. The volume of water in litres to be mixed with each litre of milk to get a 25% profit is\n(1) $\\frac{1}{4}$ (2) $\\frac{1}{5}$ (3) $1\\frac{1}{4}$ (4) cannot be calculated without knowing the cost price of milk","o":[],"a":-1,"x":"","ans":"$\\frac{1}{5}$","c":1796485719490,"u":1796485719427},
 {"id":"mxal7on7truxg","k":"b","t":"mxaktzu676uwf","text":"A shopkeeper mixes two qualities of rice, which cost him Rs. 40 per kg and Rs. 47.50 per kg respectively, in such a way that he has 15 kg of the blended rice costing him a total of Rs. 645. What is the weight (in kg.) of the rice that cost him Rs. 47.50 per kg.?\n(1) 5 (2) 6 (3) 10 (4) 9","o":[],"a":-1,"x":"","ans":"6","c":1796485719493,"u":1796485719427},
 {"id":"mxal7on7yavmi","k":"b","t":"mxaktzu676uwf","text":"In what ratio must a grocer mix two varieties of sweets costing Rs. 30 and Rs. 20 per kg respectively so as to get a mixture worth Rs. 25 per kg?\n(1) 2:3 (2) 1:1 (3) 5:4 (4) 4:5","o":[],"a":-1,"x":"","ans":"1:1","c":1796485719494,"u":1796485719427},
-{"id":"mxalf5m8wjhgv","k":"t","name":"Percentage","n":251,"c":1796486068016,"u":1796651802919},
+{"id":"mxalf5m8wjhgv","k":"t","name":"Percentage","n":256,"c":1796486068016,"u":1796652105934},
 {"id":"mxalndtl0dya6","k":"b","t":"mxalf5m8wjhgv","text":"A invested 30% more than B, B invested 40% less than C, who invested Rs. 8, 000. The average of the total amount invested by all of them together ( to the nearest Rs. ) is :\n(1) 6,347 (2) 6,417 (3) 6,215 (4) 6,143","o":[],"a":-1,"x":"","ans":"6,347","c":1796486451955,"u":1796486451897},
 {"id":"mxalndtl0uznl","k":"b","t":"mxalf5m8wjhgv","text":"In an election, there were two candidates Ram and Soham. The total number of voters in this constituency was 85800 and 80% of the total votes were polled. If 65% of the polled votes were cast in favour of Soham, how many votes were received by Ram?\n(1) 34034 (2) 38038 (3) 24024 (4) 26026","o":[],"a":-1,"x":"","ans":"24024","c":1796486451951,"u":1796486451897},
 {"id":"mxalndtl37j38","k":"b","t":"mxalf5m8wjhgv","text":"The population of a city decreased from 156940 to 141246 due to breakout of pandemic. What is the percentage decrease in population?\n(1) 8% (2) 10% (3) 12% (4) 15%","o":[],"a":-1,"x":"","ans":"10%","c":1796486451940,"u":1796486451897},
@@ -4061,6 +4061,11 @@
 {"id":"mxdaq2san1egb","k":"a","t":"mxalf5m8wjhgv","q":"mxdaiv9li1sng","ms":0,"sel":-1,"ok":0,"ts":1796649500314,"src":"sol","u":1796649500314},
 {"id":"mxdascocsuapt","k":"a","t":"mxalf5m8wjhgv","q":"mxdaiv9l618v5","ms":0,"sel":-1,"ok":0,"ts":1796649606444,"src":"sol","u":1796649606444},
 {"id":"mxdc3datz78dn","del":true,"u":1796651802890},
-{"id":"mxdc49fppgdah","k":"a","t":"mxalf5m8wjhgv","q":"mxdaiv9lccj2o","ms":0,"sel":-1,"ok":0,"ts":1796651841733,"src":"sol","u":1796651841733}
+{"id":"mxdc49fppgdah","k":"a","t":"mxalf5m8wjhgv","q":"mxdaiv9lccj2o","ms":0,"sel":-1,"ok":0,"ts":1796651841733,"src":"sol","u":1796651841733},
+{"id":"mxdc9x9v7qk74","k":"b","t":"mxalf5m8wjhgv","text":"0.002 is what percent of 0.12?\n(a) 6% (b) $\\frac{5}{3}\\%$ (c) $\\frac{3}{5}\\%$ (d) 5%","o":[],"a":-1,"x":"","c":1796652105906,"u":1796652105907},
+{"id":"mxdc9x9v96z8b","k":"b","t":"mxalf5m8wjhgv","text":"The cost price of an item increased from ₹2,500 to ₹3,000. Find the increase percentage.\n(a) 15% (b) 20% (c) 30% (d) 25%","o":[],"a":-1,"x":"","c":1796652105907,"u":1796652105907},
+{"id":"mxdc9x9vah5oz","k":"b","t":"mxalf5m8wjhgv","text":"A man multiplied a number by $\\frac{8}{5}$ instead of $\\frac{5}{8}$, what is the percentage error in the calculation?\n(a) 124% (b) 162% (c) 156% (d) 100%","o":[],"a":-1,"x":"","c":1796652105910,"u":1796652105907},
+{"id":"mxdc9x9vbin72","k":"b","t":"mxalf5m8wjhgv","text":"If 25% of k is 10 less than 1800% of 10, then k is:\n(a) 640 (b) 680 (c) 660 (d) 720","o":[],"a":-1,"x":"","c":1796652105908,"u":1796652105907},
+{"id":"mxdc9x9vhg6ix","k":"b","t":"mxalf5m8wjhgv","text":"A fraction $\\frac{4}{5}$ is changed to $\\frac{5}{6}$. How much percentage change is done in the fraction?\n(a) 4.73% (b) 4.71% (c) 4.17% (d) 4.37%","o":[],"a":-1,"x":"","c":1796652105909,"u":1796652105907}
 ]
 }
