@@ -135,7 +135,7 @@ function build(){
   <section class="card"><h3 style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Practice log <span class="note" id="hc"></span></span><button type="button" id="hT" aria-expanded="false" aria-controls="hist" style="padding:4px 12px;font-size:14px;font-weight:600">Show &#9662;</button></h3><div id="hist" hidden></div></section>
   <button class="danger" id="delT">Delete this topic</button>
   <div id="selbar" hidden><span class="sc" id="selc"></span><button type="button" id="selAll">Select all</button><button type="button" class="dl" id="selDel">Delete</button><button type="button" id="selX">Cancel</button></div>`;
-  built=true;
+  built=true;initLog();
 
   /* ----- question list ----- */
   const syncN=()=>syncCount(tid);
@@ -211,10 +211,10 @@ function render(){
   $('#hist').innerHTML=A.length?A.map(a=>{const d=new Date(a.ts);
     return `<div class="log"><div>Q${num(a.q)} · ${a.src==='sol'?'solution added':'attempt'} · time ${esc(fmtT(a.ms))}<small>${esc(d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))} ${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${daysSince(a.ts)===0?'today':daysSince(a.ts)+' days ago'}</small></div><button data-d="${esc(a.id)}" aria-label="Remove this practice">×</button></div>`}).join(''):'<p class="note">No practice logged yet.</p>';
 }
-/* practice log: collapsed by default, remembered per device */
-(function(){const k='revise-plog-open';let o=false;try{o=localStorage.getItem(k)==='1'}catch(e){}
+/* practice log: collapsed by default, remembered per device. Runs after build() because #hist/#hT only exist then. */
+function initLog(){const k='revise-plog-open';let o=false;try{o=localStorage.getItem(k)==='1'}catch(e){}
   const set=v=>{o=v;$('#hist').hidden=!o;$('#hT').innerHTML=o?'Hide &#9652;':'Show &#9662;';$('#hT').setAttribute('aria-expanded',o);try{localStorage.setItem(k,o?'1':'0')}catch(e){}};
-  set(o);$('#hT').onclick=()=>set(!o)})();
+  set(o);$('#hT').onclick=()=>set(!o)}
 /* ----- search ----- */
 let S='',onlyM=true,selMode=false,picked=new Set(),shownIds=[];
 function setSel(on){selMode=on;picked.clear();if($('#selT'))$('#selT').textContent=on?'Done':'Select';listR()}
