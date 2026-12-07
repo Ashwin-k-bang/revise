@@ -15,7 +15,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) 40px env(safe-area-inset-left)}
 a{color:inherit}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header .back{text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+header .back{font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
 .sp{flex:1}
 #syncb{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
 #syncb.ok{color:var(--acc)}#syncb.err{color:var(--rec)}
@@ -90,6 +90,7 @@ mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 <body>
 <header>
   <a class="back" id="back" href="./">&larr; Back</a>
+  <button id="toEnd" class="back" type="button" aria-label="Go to end of page">&darr; End</button>
   <span class="sp"></span>
   <span id="qw"><input id="qs" type="text" enterkeyhint="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off"><button id="qx" type="button" aria-label="Clear search" hidden>&times;</button></span>
   <button id="qf" class="tog" type="button" aria-pressed="true" title="On: show only questions containing the text. Off: show all and highlight matches.">Only matches: On</button>
@@ -279,6 +280,7 @@ const fmtT=ms=>{if(!ms)return'Nil';const s=Math.round(ms/1000);return Math.floor
 async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;L=d.logs;Q=d.questions;B=d.bank.filter(b=>b.t===tid);N=d.notes.filter(n=>n.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
 
 $('#back').addEventListener('click',e=>{e.preventDefault();goBack('./')});
+$('#toEnd').addEventListener('click',()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}));
 RV.on(load);bindSyncButton();
 RV.onStatus(s=>{if((s==='ok'||s==='ro'||s==='err')&&!synced){synced=true;if(!T)render()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
