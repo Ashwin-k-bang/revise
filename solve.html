@@ -56,6 +56,9 @@ dialog h3{margin:0 0 6px}
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
 let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1';
+/* tags: a question can carry several. Order = hierarchy, outermost line first */
+const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt',important:'Important',mastered:'Mastered'};
+const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
 const fmt=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
 const nextI=()=>{for(let i=idx+1;i<B.length;i++)if(!prac||!att.has(B[i].id))return i;return -1};
 const prevI=()=>{for(let i=idx-1;i>=0;i--)if(!prac||!att.has(B[i].id))return i;return -1};
@@ -96,9 +99,12 @@ $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
 $('#rec').onclick=async()=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
+  /* auto tags: over 35 s = Time Consuming, under 20 s = Mastered (added, never removed) */
+  const add=acc>35000?'time':(acc>0&&acc<20000)?'mastered':'',old=tgList(b);let tagMsg='';
+  if(add&&!old.includes(add)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||old.includes(t))};await RV.put(cur);tagMsg='\n\nTagged: '+TG_NAME[add]}
   shown=true;$('#sb').disabled=true;
   const a=$('#ans');a.hidden=false;
-  a.textContent='Attempt recorded.'+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
+  a.textContent='Attempt recorded.'+tagMsg+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
   if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last unattempted question.';
   window.RVMath&&RVMath.render($('#ans'));
   if(b.xi){const i=new Image();i.src=b.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#ans').appendChild(i)}

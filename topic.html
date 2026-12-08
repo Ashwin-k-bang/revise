@@ -222,6 +222,11 @@ const hl=s=>{s=String(s||'');if(!S)return esc(s);const re=new RegExp(S.replace(/
   for(const m of s.matchAll(re)){o+=esc(s.slice(l,m.index))+'<mark>'+esc(m[0])+'</mark>';l=m.index+m[0].length}return o+esc(s.slice(l))};
 const has=(s,q)=>String(s||'').toLowerCase().includes(q);
 /* questions with a formula ($ $) are drawn first and the search words are highlighted afterwards, outside the formulas */
+/* tags: a question can carry several. Order = hierarchy, outermost line first */
+const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt',important:'Important',mastered:'Mastered'};
+const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
+const tgStyle=b=>{const l=tgList(b);if(!l.length)return'';const n=l.length,e=2*(n-1),c=l.map(t=>TG_COL[t]);
+  return` style="border:2px solid ${c[0]};padding:${9+e}px ${11+e}px${n>1?';box-shadow:'+c.slice(1).map((x,k)=>'inset 0 0 0 '+2*(k+1)+'px '+x).join(','):''}"`};
 const mq=s=>window.RVMath&&/\$|\\[(\[]/.test(s||'')?'<span class="qm">'+esc(s)+'</span>':hl(s||'(picture question)');
 function markIn(el,q){const ql=q.toLowerCase(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.katex')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),ns=[];
   while(w.nextNode())ns.push(w.currentNode);
@@ -243,7 +248,7 @@ function listR(){
   $('#bList').innerHTML=shown.map(({b,i})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' d ago'}</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return `<div class="qi${(b.x||b.xi)?' sol':''}${b.tg?' t-'+b.tg:''}${selMode&&picked.has(b.id)?' picked':''}" data-id="${esc(b.id)}">${selMode?`<input type="checkbox" class="ck" tabindex="-1" aria-label="Select question ${i+1}"${picked.has(b.id)?' checked':''}>`:S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${mq(b.text)}${where}${st}</div>${selMode?'':`<button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button>`}</div>`}).join('')
+    return `<div class="qi${(b.x||b.xi)?' sol':''}${selMode&&picked.has(b.id)?' picked':''}" data-id="${esc(b.id)}"${tgStyle(b)}>${selMode?`<input type="checkbox" class="ck" tabindex="-1" aria-label="Select question ${i+1}"${picked.has(b.id)?' checked':''}>`:S?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${i+1}</span><div class="tx">${mq(b.text)}${where}${st}</div>${selMode?'':`<button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button>`}</div>`}).join('')
     ||(q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
   if(window.RVMath)document.querySelectorAll('#bList .qm').forEach(el=>RVMath.render(el).then(()=>{if(S)markIn(el,S)}));   // formulas between $ $
 }

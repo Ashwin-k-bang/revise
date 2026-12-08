@@ -21,6 +21,7 @@ textarea{resize:none;overflow:hidden;min-height:44px}
 .tgs button[data-t=doubt]{color:#E5484D;border:2px solid #E5484D}.tgs button[data-t=doubt].on{background:#E5484D;color:#fff}
 .tgs button[data-t=important]{color:#D97706;border:2px solid #F59E0B}.tgs button[data-t=important].on{background:#F59E0B;color:#17302D}
 .tgs button[data-t=mastered]{color:#15803D;border:2px solid #16A34A}.tgs button[data-t=mastered].on{background:#16A34A;color:#fff}
+.tgs button[data-t=time]{color:#EA580C;border:2px solid #F97316}.tgs button[data-t=time].on{background:#F97316;color:#fff}
 .sm.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 img.pvx{max-width:100%;border-radius:8px;display:block;margin-top:8px;background:#fff;border:1px solid var(--line)}
 [hidden]{display:none!important}
@@ -43,7 +44,10 @@ const topicUrl='topic.html?t='+encodeURIComponent(tid);
 const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl};
 $('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
 
-let B=[],AL=[],cur=null,img='',noImg=false,noXi=false,tg='';
+/* tags: a question can carry several. Order = hierarchy, outermost line first */
+const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt',important:'Important',mastered:'Mastered'};
+const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
+let B=[],AL=[],cur=null,img='',noImg=false,noXi=false,tg=[];
 function build(){
   const n=cur?B.findIndex(x=>x.id===cur.id)+1:B.length+1;
   $('#ttl').textContent=cur?'Edit question #'+n+' of '+B.length:'New question (will be #'+n+')';
@@ -55,8 +59,8 @@ function build(){
   <div class="mv" id="mvQ" hidden></div>
   <div class="note">Maths: write LaTeX between dollar signs, e.g. $\\dfrac{a}{b}$, $\\sin\\theta$, $x^2$, $\\sqrt{x}$. A preview appears under the box.</div>
   <div id="pvw"></div>
-  <div class="lr"><label>Tag (shown as a coloured border in the list)</label></div>
-  <div class="tgs" id="tgs"><button type="button" data-t="doubt">Doubt</button><button type="button" data-t="important">Important</button><button type="button" data-t="mastered">Mastered</button></div>
+  <div class="lr"><label>Tags (each one adds a coloured line in the list, outermost first: Time Consuming, Doubt, Important, Mastered)</label></div>
+  <div class="tgs" id="tgs"><button type="button" data-t="time">Time Consuming</button><button type="button" data-t="doubt">Doubt</button><button type="button" data-t="important">Important</button><button type="button" data-t="mastered">Mastered</button></div>
   <label for="bAns">Answer</label><textarea id="bAns" rows="1"></textarea>
   <div class="mv" id="mvA" hidden></div>
   <div class="lr"><label for="bX">Solution (optional, shown after you record an attempt)</label><button type="button" class="sm" id="xT">&#9998; Handwrite</button></div>
@@ -66,8 +70,8 @@ function build(){
   <div class="err" id="bErr" role="alert"></div>
   <div class="btns"><button class="pri" id="bSave">Save</button>${cur?'':'<button id="bMore">Save and add another</button>'}${cur?'<button class="danger" id="bDel">Delete question</button>':''}</div>`;
   if(cur){$('#bQ').value=cur.text||'';$('#bAns').value=cur.ans||'';$('#bX').value=cur.x||'';showPv()}
-  tg=cur&&cur.tg||'';showTg();
-  $('#tgs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tg=tg===b.dataset.t?'':b.dataset.t;showTg()};   // tap again to remove the tag
+  tg=tgList(cur);showTg();
+  $('#tgs').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t;tg=tg.includes(t)?tg.filter(x=>x!==t):TG_ORDER.filter(x=>tg.includes(x)||x===t);showTg()};   // tap again to remove the tag
   showXi();fitTa();mathPv();
   $('#xT').onclick=openSol;
   $('#xpv').onclick=e=>{if(e.target.id==='rmX'){noXi=true;showXi()}};
@@ -98,7 +102,7 @@ $('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTARE
 addEventListener('resize',fitTa);
 function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
   $('#pvw').innerHTML=s?`<img class="pv" src="${s}" alt="Question picture"><button type="button" id="rmI" style="margin-top:8px;padding:6px 12px">Remove picture</button>`:''}
-function showTg(){document.querySelectorAll('#tgs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tg))}
+function showTg(){document.querySelectorAll('#tgs button').forEach(b=>b.classList.toggle('on',tg.includes(b.dataset.t)))}
 function showXi(){const s=!noXi&&cur&&cur.xi||'';
   $('#xpv').innerHTML=s?`<img class="pvx" src="${s}" alt="Handwritten solution"><button type="button" id="rmX" style="margin-top:8px;padding:6px 12px">Remove handwriting</button>`:'';
   $('#xT').textContent=s?'\u270E Edit handwriting':'\u270E Handwrite'}
@@ -109,14 +113,14 @@ async function persist(){
   Object.assign(rec,{text:text.slice(0,4000),o:[],a:-1,ans:$('#bAns').value.trim().slice(0,2000),x:$('#bX').value.trim().slice(0,4000)});
   if(img)rec.img=img;else if(noImg)rec.img='';
   if(noXi){rec.xi='';rec.xs=[]}
-  if(tg)rec.tg=tg;else delete rec.tg;
+  if(tg.length)rec.tg=TG_ORDER.filter(t=>tg.includes(t));else delete rec.tg;
   if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;   // when the solution was first added decides its place in the list
   const firstSol=(rec.x||rec.xi)&&!(cur&&(cur.x||cur.xi));
   await RV.put(rec);
   if(firstSol)await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});   // solution added = practiced, time Nil
   await syncCount(tid);cur=rec;img='';noImg=false;noXi=false;return true;
 }
-const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi||tg!==(cur.tg||''));
+const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi||tg.join()!==tgList(cur).join());
 async function openSol(){
   if(!cur||dirty()){if(!await persist())return}   // question is saved first, then the writing page opens
   location.replace('solution.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(cur.id));
