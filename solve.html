@@ -134,7 +134,7 @@ function initPad(){
   const tp=new Map();   // pencil draws; a finger or palm does nothing; two fingers scroll
   cv.addEventListener('pointerdown',e=>{e.preventDefault();if(scrollMode){sStart(e);return}if(e.pointerType==='touch'){tp.set(e.pointerId,[e.clientX,e.clientY]);return}cv.setPointerCapture(e.pointerId);draw=true;[lx,ly]=pt(e);stroke(lx,ly,lx+.01,ly,e)});
   cv.addEventListener('pointermove',e=>{if(scrollMode){sMove(e);return}if(e.pointerType==='touch'){const o=tp.get(e.pointerId);if(!o)return;e.preventDefault();if(tp.size===2&&!draw)scrollBy(0,(o[1]-e.clientY)/2);tp.set(e.pointerId,[e.clientX,e.clientY]);return}if(!draw)return;e.preventDefault();const[x,y]=pt(e);stroke(lx,ly,x,y,e);lx=x;ly=y});
-  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}tp.delete(e.pointerId);if(e.pointerType==='touch')return;if(!draw)return;draw=false;dirty=true;clearTimeout(saveT);saveT=setTimeout(savePad,800)}));
+  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}tp.delete(e.pointerId);if(e.pointerType==='touch')return;if(!draw)return;draw=false;dirty=true;if(cv.height-ly<120*1.5)growPad();clearTimeout(saveT);saveT=setTimeout(savePad,800)}));
   addEventListener('pagehide',savePad);
 }
 function stroke(x1,y1,x2,y2,e){
@@ -142,11 +142,15 @@ function stroke(x1,y1,x2,y2,e){
   cx.strokeStyle='#17302D';cx.lineWidth=erase?26:(e.pressure&&e.pointerType==='pen'?1+e.pressure*4:2.4)*(cv.width/cv.getBoundingClientRect().width);
   cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();
 }
+/* auto space: the pad grows by itself when you write near its bottom */
+function growPad(){const t=document.createElement('canvas');t.width=cv.width;t.height=cv.height;t.getContext('2d').drawImage(cv,0,0);
+  const h=cv.getBoundingClientRect().height+340;cv.style.height=h+'px';cv.width=t.width;cv.height=Math.round(h*1.5);
+  cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(t,0,0)}
 function fit(clear){
   const r=cv.getBoundingClientRect();if(!r.width)return;
-  cv.width=Math.round(r.width*1.5);cv.height=Math.round(r.height*1.5);
-  cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
-  if(!clear&&cur.ink){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,cv.width,cv.height);im.src=cur.ink}
+  const setup=h=>{cv.style.height=h+'px';cv.width=Math.round(r.width*1.5);cv.height=Math.round(h*1.5);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)};
+  setup(340);
+  if(!clear&&cur.ink){const im=new Image();im.onload=()=>{setup(Math.max(340,r.width*im.height/im.width));cx.drawImage(im,0,0,cv.width,cv.height)};im.src=cur.ink}
 }
 function showPad(){
   $('#pad').hidden=!padOn;

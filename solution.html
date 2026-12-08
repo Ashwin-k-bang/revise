@@ -36,7 +36,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
   <button class="sw" data-c="#DC2626" style="background:#DC2626" aria-label="Red"></button>
   <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
   <button id="sz">Size M</button><button id="md">Mode: Write</button><span class="sp"></span>
-  <button id="un">Undo</button><button id="cl">Clear</button><button id="sp">+ Space</button>
+  <button id="un">Undo</button><button id="cl">Clear</button>
   <button id="sv" class="pri">Save</button>
   <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
@@ -72,6 +72,8 @@ function fit(){
 const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/sc*10)/10,Math.round((e.clientY-r.top)/sc*10)/10]};
 const near=(p,q)=>{for(let i=0;i<p.length;i+=2)if(Math.hypot(p[i]-q[0],p[i+1]-q[1])<14)return true;return false};
 function erase(p){const n=S.length;S=S.filter(s=>!near(s.p,p));if(S.length!==n){paint(cx,true);dirty=true}}
+/* auto space: when a stroke ends within EXT_LINES ruled lines of the bottom, the page grows (no + Space button) */
+const EXT_LINES=8,lowY=s=>{let m=0;for(let i=1;i<s.p.length;i+=2)m=Math.max(m,s.p[i]);return m};
 function more(){if(H<7000){H+=700;fit();dirty=true}}
 /* Pencil (or mouse) draws. Fingers and palms do nothing. The page moves only with the up / down buttons. */
 cv.addEventListener('pointerdown',e=>{
@@ -96,7 +98,7 @@ cv.addEventListener('pointermove',e=>{
     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
   }
 });
-['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;draw=false;cs=null}));
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw&&cs&&lowY(cs)>H-EXT_LINES*40)more();draw=false;cs=null}));
 /* page scrolling: tap = smooth glide of about 70% of the screen, hold = steady scroll */
 let anim=0;
 const maxY=()=>app.scrollHeight-app.clientHeight;
@@ -124,7 +126,6 @@ document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(
 $('#sz').onclick=()=>{si=(si+1)%SIZES.length;$('#sz').textContent='Size '+SIZES[si][0]};
 $('#un').onclick=()=>{if(S.length){S.pop();paint(cx,true);dirty=true}};
 $('#cl').onclick=()=>{if((S.length||bg)&&confirm('Clear everything you wrote?')){S=[];bg=null;paint(cx,true);dirty=true}};
-$('#sp').onclick=more;
 $('#qtg').onclick=()=>{const h=!$('#qb').hidden;$('#qb').hidden=h;$('#qtg').textContent=h?'Show':'Hide'};
 $('#back').onclick=()=>{if(dirty&&!confirm('Discard your changes to the solution?'))return;location.replace(editUrl)};
 /* Save: only the written area (bounding box of the ink plus a margin) becomes the solution picture */

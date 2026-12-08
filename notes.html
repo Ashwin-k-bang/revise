@@ -30,7 +30,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fix
   <button class="sw" data-c="#DC2626" style="background:#DC2626" aria-label="Red"></button>
   <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
   <button id="sz">Size M</button><button id="md">Mode: Write</button><span class="sp"></span>
-  <button id="un">Undo</button><button id="sp">+ Space</button>
+  <button id="un">Undo</button>
   <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
 <div id="app">
@@ -61,6 +61,8 @@ function redraw(){
 const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/sc*10)/10,Math.round((e.clientY-r.top)/sc*10)/10]};
 const near=(p,q)=>{for(let i=0;i<p.length;i+=2)if(Math.hypot(p[i]-q[0],p[i+1]-q[1])<14)return true;return false};
 function erase(p){const n=S.length;S=S.filter(s=>!near(s.p,p));if(S.length!==n){redraw();queue()}}
+/* auto space: when a stroke ends within EXT_LINES ruled lines of the bottom, the page grows (no + Space button) */
+const EXT_LINES=8,lowY=s=>{let m=0;for(let i=1;i<s.p.length;i+=2)m=Math.max(m,s.p[i]);return m};
 function more(){if(H<7000){H+=700;fit();queue()}}
 /* Pencil (or mouse) draws. Fingers and palms do nothing. The page moves only with the up / down buttons. */
 cv.addEventListener('pointerdown',e=>{
@@ -85,7 +87,7 @@ cv.addEventListener('pointermove',e=>{
     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
   }
 });
-['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw){draw=false;if(cs)queue();cs=null}}));
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw){draw=false;if(cs){if(lowY(cs)>H-EXT_LINES*40)more();queue()}cs=null}}));
 /* saving: the note record is created on the first stroke, then rewritten as you write */
 async function save(){clearTimeout(tm);if(!dirty)return;dirty=false;
   if(!cur)cur={id:RV.uid(),k:'n',t:tid,c:Date.now()};
@@ -119,7 +121,6 @@ $('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(false);document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
 $('#sz').onclick=()=>{si=(si+1)%SIZES.length;$('#sz').textContent='Size '+SIZES[si][0]};
 $('#un').onclick=()=>{if(S.length){S.pop();redraw();queue()}};
-$('#sp').onclick=more;
 $('#back').addEventListener('click',e=>{e.preventDefault();save().then(()=>{
   if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl})});
 /* never reposition while writing: ignore resizes that don't change the width, and hold the scroll position while the pencil is down */
