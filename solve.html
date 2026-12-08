@@ -50,7 +50,7 @@ dialog h3{margin:0 0 6px}
 <header><button id="back" aria-label="Back to topic">&larr; Back</button><span class="sp"></span><span class="cnt" id="cnt"></span></header>
 <main id="main"><p class="cnt">Loading...</p></main>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><p style="margin:8px 0 0">Record this attempt or discard?</p>
-  <div class="dr"><button id="dis">Discard</button><button id="rec" class="pri">Record</button></div></dialog>
+  <div class="dr"><button id="dis">Discard</button><button id="cns" title="Could not solve: records the attempt and tags it Doubt">CNS</button><button id="rec" class="pri">Record</button></div></dialog>
 <script src="revise.js?v=13"></script>
 <script src="math.js?v=2"></script>
 <script>
@@ -96,11 +96,11 @@ function toggle(){
   $('#dlg').showModal();
 }
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
-$('#rec').onclick=async()=>{
+const doRec=async cns=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
-  /* auto tags: over 35 s = Time Consuming, under 20 s = Mastered (added, never removed) */
-  const add=acc>35000?'time':(acc>0&&acc<20000)?'mastered':'',old=tgList(b);let tagMsg='';
+  /* auto tags: CNS = Doubt; otherwise over 35 s = Time Consuming, under 20 s = Mastered (added, never removed) */
+  const add=cns?'doubt':acc>35000?'time':(acc>0&&acc<20000)?'mastered':'',old=tgList(b);let tagMsg='';
   if(add&&!old.includes(add)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||old.includes(t))};await RV.put(cur);tagMsg='\n\nTagged: '+TG_NAME[add]}
   shown=true;$('#sb').disabled=true;
   const a=$('#ans');a.hidden=false;
@@ -109,6 +109,7 @@ $('#rec').onclick=async()=>{
   window.RVMath&&RVMath.render($('#ans'));
   if(b.xi){const i=new Image();i.src=b.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#ans').appendChild(i)}
 };
+$('#rec').onclick=()=>doRec(false);$('#cns').onclick=()=>doRec(true);
 /* writing pad */
 /* Write / Scroll mode: in Scroll mode the pencil (or a finger) drags the page with smooth momentum; Write mode is unchanged */
 let scrollMode=false,sy=0,st=0,sv=0,sl=0,sT=0,sid=null,inert=0;
