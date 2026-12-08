@@ -43,13 +43,14 @@ nav{display:flex;gap:10px}nav button{flex:1}
 dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);padding:20px;width:min(92vw,380px)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{margin:0 0 6px}
+.tgrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}.tgc{border:2px solid;border-radius:999px;padding:2px 10px;font-weight:700;background:var(--card)}
 .dr{display:flex;gap:10px;margin-top:14px}.dr button{flex:1;padding:12px}
 </style>
 </head>
 <body>
 <header><button id="back" aria-label="Back to topic">&larr; Back</button><span class="sp"></span><span class="cnt" id="cnt"></span></header>
 <main id="main"><p class="cnt">Loading...</p></main>
-<dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><p style="margin:8px 0 0">Record this attempt or discard?</p>
+<dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><div class="tgrow" id="dtg" style="margin-top:8px"></div><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="cns" title="Could not solve: records the attempt and tags it Doubt">CNS</button><button id="rec" class="pri">Record</button></div></dialog>
 <script src="revise.js?v=13"></script>
 <script src="math.js?v=2"></script>
@@ -73,7 +74,7 @@ function view(){
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
   <div id="pad" hidden><div class="tools"><button id="pen" class="on">Pen</button><button id="era">Eraser</button><button id="md">Mode: Write</button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
   <div id="ans" hidden></div>
-  <div id="cw" hidden><button id="cns2">CNS (tag as Doubt)</button></div>
+  <div id="cw" hidden><div class="tgrow" id="ctg" style="margin-bottom:8px"></div><button id="cns2">CNS (tag as Doubt)</button></div>
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
   $('#qt').textContent=b.text||'';window.RVMath&&RVMath.render($('#qt'));
   $('#sb').onclick=toggle;
@@ -94,12 +95,13 @@ function toggle(){
   if(!t0){if(shown)return;t0=Date.now();tm=setInterval(tick,250);$('#sb').textContent='■ Stop';$('#sb').classList.add('run');return}
   acc+=Date.now()-t0;t0=0;clearInterval(tm);tick();$('#sb').textContent='▶ Start';$('#sb').classList.remove('run');
   const b=cur,ok=b.a>=0&&sel===b.a;
-  $('#dmsg').textContent='Time '+fmt(acc);
+  $('#dmsg').textContent='Time '+fmt(acc);$('#dtg').innerHTML=tgHtml(cur);
   $('#dlg').showModal();
 }
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
 /* after recording: CNS button under the solution adds the Doubt tag later */
-function showCns(){const w=$('#cw'),b=$('#cns2');if(!w)return;w.hidden=false;const has=tgList(cur).includes('doubt');b.disabled=has;b.textContent=has?'Tagged Doubt \u2713':'CNS (tag as Doubt)'}
+const tgHtml=b=>{const l=tgList(b);return'<span>Tags:</span>'+(l.length?l.map(t=>`<span class="tgc" style="color:${TG_COL[t]};border-color:${TG_COL[t]}">${TG_NAME[t]}</span>`).join(''):'<span>none yet</span>')};
+function showCns(){$('#ctg')&&($('#ctg').innerHTML=tgHtml(cur));const w=$('#cw'),b=$('#cns2');if(!w)return;w.hidden=false;const has=tgList(cur).includes('doubt');b.disabled=has;b.textContent=has?'Tagged Doubt \u2713':'CNS (tag as Doubt)'}
 const doRec=async cns=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
