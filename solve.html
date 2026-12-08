@@ -45,11 +45,13 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{margin:0 0 6px}
 .tgrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}.tgc{border:2px solid;border-radius:999px;padding:2px 10px;font-weight:700;background:var(--card)}
 .dr{display:flex;gap:10px;margin-top:14px}.dr button{flex:1;padding:12px}
+#mi{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(23,48,45,.4);color:#fff;font-size:13px;font-weight:600;opacity:.7}
 </style>
 </head>
 <body>
 <header><button id="back" aria-label="Back to topic">&larr; Back</button><span class="sp"></span><span class="cnt" id="cnt"></span></header>
 <main id="main"><p class="cnt">Loading...</p></main>
+<div id="mi" hidden>Write mode</div>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><div class="tgrow" id="dtg" style="margin-top:8px"></div><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="cns" title="Could not solve: records the attempt and tags it Doubt">CNS</button><button id="rec" class="pri">Record</button></div></dialog>
 <script src="revise.js?v=13"></script>
@@ -72,7 +74,7 @@ function view(){
   $('#main').innerHTML=`
   <div class="sw"><div id="time">00:00</div><button id="sb" class="pri">▶ Start</button></div>
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
-  <div id="pad" hidden><div class="tools"><button id="pen" class="on">Pen</button><button id="era">Eraser</button><button id="md">Mode: Write</button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
+  <div id="pad" hidden><div class="tools"><button id="pen" class="on">Pen</button><button id="era">Eraser</button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
   <div id="ans" hidden></div>
   <div id="cw" hidden><div class="tgrow" id="ctg" style="margin-bottom:8px"></div><button id="cns2">CNS (tag as Doubt)</button></div>
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
@@ -119,22 +121,29 @@ $('#rec').onclick=()=>doRec(false);$('#cns').onclick=()=>doRec(true);
 /* writing pad */
 /* Write / Scroll mode: in Scroll mode the pencil (or a finger) drags the page with smooth momentum; Write mode is unchanged */
 let scrollMode=false,sy=0,st=0,sv=0,sl=0,sT=0,sid=null,inert=0;
-function setScroll(x){scrollMode=x;const b=$('#md');if(b){b.textContent=x?'Mode: Scroll':'Mode: Write';b.classList.toggle('on',x)}}
+function setScroll(x){scrollMode=x;$('#mi').textContent=x?'Scroll mode':'Write mode'}
+/* double tap with a finger toggles Write / Scroll; the small label at the bottom left shows the current mode */
+let tD=null,tL=0,tP=null;
+function tapDown(e){if(e.pointerType==='touch')tD={t:performance.now(),x:e.clientX,y:e.clientY,id:e.pointerId}}
+function tapUp(e,v){if(v!=='pointerup'||e.pointerType!=='touch'||!tD||tD.id!==e.pointerId)return;
+  const n=performance.now(),ok=n-tD.t<250&&Math.hypot(e.clientX-tD.x,e.clientY-tD.y)<12;tD=null;
+  if(!ok){tL=0;return}
+  if(tL&&n-tL<350&&Math.hypot(e.clientX-tP[0],e.clientY-tP[1])<40){tL=0;setScroll(!scrollMode)}else{tL=n;tP=[e.clientX,e.clientY]}}
+
 function sStart(e){cancelAnimationFrame(inert);sid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}sy=sl=e.clientY;st=scrollY;sT=performance.now();sv=0}
 function sMove(e){if(e.pointerId!==sid)return;e.preventDefault();scrollTo(0,st-(e.clientY-sy));const n=performance.now(),dt=n-sT;if(dt>0)sv=.7*sv+.3*((sl-e.clientY)/dt);sl=e.clientY;sT=n}
 function sEnd(e){if(e.pointerId!==sid)return;sid=null;let v=performance.now()-sT>80?0:sv*16;(function f(){if(Math.abs(v)<.3)return;scrollBy(0,v);v*=.95;inert=requestAnimationFrame(f)})()}
 let cv,cx,draw=false,erase=false,dirty=false,saveT=null,lx=0,ly=0;
 function initPad(){
   cv=$('#cv');cx=cv.getContext('2d');
-  $('#md').onclick=()=>setScroll(!scrollMode);
   $('#pen').onclick=()=>{setScroll(false);erase=false;$('#pen').classList.add('on');$('#era').classList.remove('on')};
   $('#era').onclick=()=>{setScroll(false);erase=true;$('#era').classList.add('on');$('#pen').classList.remove('on')};
   $('#clr').onclick=()=>{if(confirm('Clear the whole pad?')){fit(true);dirty=true;savePad()}};
   const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
   const tp=new Map();   // pencil draws; a finger or palm does nothing; two fingers scroll
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(scrollMode){sStart(e);return}if(e.pointerType==='touch'){tp.set(e.pointerId,[e.clientX,e.clientY]);return}cv.setPointerCapture(e.pointerId);draw=true;[lx,ly]=pt(e);stroke(lx,ly,lx+.01,ly,e)});
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();tapDown(e);if(scrollMode){sStart(e);return}if(e.pointerType==='touch'){tp.set(e.pointerId,[e.clientX,e.clientY]);return}cv.setPointerCapture(e.pointerId);draw=true;[lx,ly]=pt(e);stroke(lx,ly,lx+.01,ly,e)});
   cv.addEventListener('pointermove',e=>{if(scrollMode){sMove(e);return}if(e.pointerType==='touch'){const o=tp.get(e.pointerId);if(!o)return;e.preventDefault();if(tp.size===2&&!draw)scrollBy(0,(o[1]-e.clientY)/2);tp.set(e.pointerId,[e.clientX,e.clientY]);return}if(!draw)return;e.preventDefault();const[x,y]=pt(e);stroke(lx,ly,x,y,e);lx=x;ly=y});
-  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}tp.delete(e.pointerId);if(e.pointerType==='touch')return;if(!draw)return;draw=false;dirty=true;if(cv.height-ly<120*1.5)growPad();clearTimeout(saveT);saveT=setTimeout(savePad,800)}));
+  ['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tapUp(e,v);if(scrollMode){sEnd(e);return}tp.delete(e.pointerId);if(e.pointerType==='touch')return;if(!draw)return;draw=false;dirty=true;if(cv.height-ly<120*1.5)growPad();clearTimeout(saveT);saveT=setTimeout(savePad,800)}));
   addEventListener('pagehide',savePad);
 }
 function stroke(x1,y1,x2,y2,e){
@@ -153,7 +162,7 @@ function fit(clear){
   if(!clear&&cur.ink){const im=new Image();im.onload=()=>{setup(Math.max(340,r.width*im.height/im.width));cx.drawImage(im,0,0,cv.width,cv.height)};im.src=cur.ink}
 }
 function showPad(){
-  $('#pad').hidden=!padOn;
+  $('#pad').hidden=!padOn;$('#mi').hidden=!padOn;
   if(padOn&&!cv._ready){cv._ready=1;fit(false)}
   if(padOn)setTimeout(()=>$('#pad').scrollIntoView({behavior:'smooth',block:'nearest'}),50);
 }
