@@ -29,7 +29,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fix
   <button class="sw" data-c="#1D4ED8" style="background:#1D4ED8" aria-label="Blue"></button>
   <button class="sw" data-c="#DC2626" style="background:#DC2626" aria-label="Red"></button>
   <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
-  <button id="sz">Size M</button><span class="sp"></span>
+  <button id="sz">Size M</button><button id="md">Mode: Write</button><span class="sp"></span>
   <button id="un">Undo</button><button id="sp">+ Space</button>
   <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
@@ -65,6 +65,7 @@ function more(){if(H<7000){H+=700;fit();queue()}}
 /* Pencil (or mouse) draws. Fingers and palms do nothing. The page moves only with the up / down buttons. */
 cv.addEventListener('pointerdown',e=>{
   e.preventDefault();
+  if(scrollMode){sStart(e);return}
   if(e.pointerType==='touch')return;
   cv.setPointerCapture(e.pointerId);lockY=app.scrollTop;
   draw=true;const p=pt(e);
@@ -73,6 +74,7 @@ cv.addEventListener('pointerdown',e=>{
   cx.lineCap='round';cx.strokeStyle=cs.c;cx.lineWidth=cs.w;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]);cx.stroke();
 });
 cv.addEventListener('pointermove',e=>{
+  if(scrollMode){sMove(e);return}
   if(e.pointerType==='touch')return;
   if(!draw)return;e.preventDefault();
   for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e])){
@@ -83,7 +85,7 @@ cv.addEventListener('pointermove',e=>{
     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
   }
 });
-['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(e.pointerType==='touch')return;if(draw){draw=false;if(cs)queue();cs=null}}));
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw){draw=false;if(cs)queue();cs=null}}));
 /* saving: the note record is created on the first stroke, then rewritten as you write */
 async function save(){clearTimeout(tm);if(!dirty)return;dirty=false;
   if(!cur)cur={id:RV.uid(),k:'n',t:tid,c:Date.now()};
@@ -105,7 +107,14 @@ function scrollBtn(id,dir){
   b.addEventListener('contextmenu',e=>e.preventDefault());
 }
 scrollBtn('#sUp',-1);scrollBtn('#sDn',1);
-const mode=x=>{er=x;$('#pen').classList.toggle('on',!x);$('#era').classList.toggle('on',x)};
+/* Write / Scroll mode: in Scroll mode the pencil (or a finger) drags the page with smooth momentum; Write mode is unchanged */
+let scrollMode=false,sy=0,st=0,sv=0,sl=0,sT=0,sid=null,inert=0;
+function setScroll(x){scrollMode=x;$('#md').textContent=x?'Mode: Scroll':'Mode: Write';$('#md').classList.toggle('on',x)}
+function sStart(e){cancelAnimationFrame(anim);cancelAnimationFrame(inert);sid=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch(_){}sy=sl=e.clientY;st=app.scrollTop;sT=performance.now();sv=0}
+function sMove(e){if(e.pointerId!==sid)return;e.preventDefault();app.scrollTop=st-(e.clientY-sy);const n=performance.now(),dt=n-sT;if(dt>0)sv=.7*sv+.3*((sl-e.clientY)/dt);sl=e.clientY;sT=n}
+function sEnd(e){if(e.pointerId!==sid)return;sid=null;let v=performance.now()-sT>80?0:sv*16;(function f(){if(Math.abs(v)<.3)return;app.scrollTop+=v;v*=.95;inert=requestAnimationFrame(f)})()}
+$('#md').onclick=()=>setScroll(!scrollMode);
+const mode=x=>{setScroll(false);er=x;$('#pen').classList.toggle('on',!x);$('#era').classList.toggle('on',x)};
 $('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(false);document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
 $('#sz').onclick=()=>{si=(si+1)%SIZES.length;$('#sz').textContent='Size '+SIZES[si][0]};
