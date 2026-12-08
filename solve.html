@@ -73,9 +73,11 @@ function view(){
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
   <div id="pad" hidden><div class="tools"><button id="pen" class="on">Pen</button><button id="era">Eraser</button><button id="md">Mode: Write</button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
   <div id="ans" hidden></div>
+  <div id="cw" hidden><button id="cns2">CNS (tag as Doubt)</button></div>
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
   $('#qt').textContent=b.text||'';window.RVMath&&RVMath.render($('#qt'));
   $('#sb').onclick=toggle;
+  $('#cns2').onclick=async()=>{const old=tgList(cur);if(old.includes('doubt'))return;cur={...cur,tg:TG_ORDER.filter(t=>t==='doubt'||old.includes(t))};await RV.put(cur);showCns()};
   $('#pv').onclick=()=>go(prevI());$('#nx').onclick=()=>go(nextI());
   $('#pv').disabled=prevI()<0;$('#nx').disabled=nextI()<0;
   let lp=null;const qa=$('#qa');
@@ -96,13 +98,15 @@ function toggle(){
   $('#dlg').showModal();
 }
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
+/* after recording: CNS button under the solution adds the Doubt tag later */
+function showCns(){const w=$('#cw'),b=$('#cns2');if(!w)return;w.hidden=false;const has=tgList(cur).includes('doubt');b.disabled=has;b.textContent=has?'Tagged Doubt \u2713':'CNS (tag as Doubt)'}
 const doRec=async cns=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
   /* auto tags: CNS = Doubt; otherwise over 35 s = Time Consuming, under 20 s = Mastered (added, never removed) */
   const add=cns?'doubt':acc>35000?'time':(acc>0&&acc<20000)?'mastered':'',old=tgList(b);let tagMsg='';
   if(add&&!old.includes(add)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||old.includes(t))};await RV.put(cur);tagMsg='\n\nTagged: '+TG_NAME[add]}
-  shown=true;$('#sb').disabled=true;
+  shown=true;$('#sb').disabled=true;showCns();
   const a=$('#ans');a.hidden=false;
   a.textContent='Attempt recorded.'+tagMsg+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
   if(prac&&nextI()<0)$('#ans').textContent+='\n\nThat was the last unattempted question.';
