@@ -22,6 +22,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fix
 #app{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:none}
 #sc{display:flex;gap:6px}#sc button{width:44px;padding:8px 0;font-size:16px}
 #mi{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(23,48,45,.4);color:#fff;font-size:13px;font-weight:600;opacity:.7}
+button:disabled{opacity:.35;cursor:default}
 </style></head><body>
 <header>
   <a class="back" id="back" href="./">&larr; Back</a>
@@ -32,7 +33,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fix
   <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
   <button class="sw" data-c="#EA580C" style="background:#EA580C" aria-label="Orange"></button>
   <button id="sz">Size M</button><span class="sp"></span>
-  <button id="un">Undo</button>
+  <button id="un">Undo</button><button id="re">Redo</button>
   <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
 <div id="mi">Write mode</div>
@@ -74,7 +75,7 @@ cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch')return;
   cv.setPointerCapture(e.pointerId);lockY=app.scrollTop;
   draw=true;const p=pt(e);
-  if(er){erase(p);return}
+  if(er){eb=S.slice();erase(p);return}
   cs={c:col,w:SIZES[si][1],p:[p[0],p[1]]};S.push(cs);
   cx.lineCap='round';cx.strokeStyle=cs.c;cx.lineWidth=cs.w;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]);cx.stroke();
 });
@@ -90,7 +91,7 @@ cv.addEventListener('pointermove',e=>{
     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
   }
 });
-['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tapUp(e,v);if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw){draw=false;if(cs){if(lowY(cs)>H-EXT_LINES*40)more();queue()}cs=null}}));
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tapUp(e,v);if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw){draw=false;if(cs){if(lowY(cs)>H-EXT_LINES*40)more();hp(S.slice(0,-1),S.slice());queue()}else if(eb&&S.length!==eb.length)hp(eb,S.slice());eb=null;cs=null}}));
 /* saving: the note record is created on the first stroke, then rewritten as you write */
 async function save(){clearTimeout(tm);if(!dirty)return;dirty=false;
   if(!cur)cur={id:RV.uid(),k:'n',t:tid,c:Date.now()};
@@ -130,7 +131,13 @@ const mode=x=>{setScroll(false);er=x;$('#pen').classList.toggle('on',!x);$('#era
 $('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(false);document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
 $('#sz').onclick=()=>{si=(si+1)%SIZES.length;$('#sz').textContent='Size '+SIZES[si][0]};
-$('#un').onclick=()=>{if(S.length){S.pop();redraw();queue()}};
+/* undo / redo: every stroke, every erase swipe is one step; a new action clears the redo steps */
+let U=[],R=[],eb=null;
+const hb=()=>{$('#un').disabled=!U.length;$('#re').disabled=!R.length};
+function hp(b,a){U.push({b,a});if(U.length>200)U.shift();R=[];hb()}
+function undo(){if(draw||!U.length)return;const h=U.pop();R.push(h);S=h.b.slice();redraw();queue();hb()}
+function redo(){if(draw||!R.length)return;const h=R.pop();U.push(h);S=h.a.slice();redraw();queue();hb()}
+$('#un').onclick=undo;$('#re').onclick=redo;hb();
 $('#back').addEventListener('click',e=>{e.preventDefault();save().then(()=>{
   if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl})});
 /* never reposition while writing: ignore resizes that don't change the width, and hold the scroll position while the pencil is down */

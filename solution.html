@@ -28,6 +28,7 @@ canvas{display:block;width:100%;background:#fff;touch-action:none;border:1px sol
 *{touch-action:none}html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{position:fixed;inset:0;width:100%;display:flex;flex-direction:column}   /* the page itself can never move; only the writing area below the toolbar scrolls, and only via the buttons */   /* no native scrolling or zoom anywhere: the page moves only with three fingers */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #mi{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(23,48,45,.4);color:#fff;font-size:13px;font-weight:600;opacity:.7}
+button:disabled{opacity:.35;cursor:default}
 </style></head><body>
 <header>
   <button id="back">&larr; Cancel</button>
@@ -38,7 +39,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webki
   <button class="sw" data-c="#15803D" style="background:#15803D" aria-label="Green"></button>
   <button class="sw" data-c="#EA580C" style="background:#EA580C" aria-label="Orange"></button>
   <button id="sz">Size M</button><span class="sp"></span>
-  <button id="un">Undo</button><button id="cl">Clear</button>
+  <button id="un">Undo</button><button id="re">Redo</button><button id="cl">Clear</button>
   <button id="sv" class="pri">Save</button>
   <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
@@ -85,7 +86,7 @@ cv.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch')return;
   cv.setPointerCapture(e.pointerId);lockY=app.scrollTop;
   draw=true;const p=pt(e);
-  if(er){erase(p);return}
+  if(er){eb=S.slice();erase(p);return}
   cs={c:col,w:SIZES[si][1],p:[p[0],p[1]]};S.push(cs);dirty=true;
   cx.lineCap='round';cx.strokeStyle=cs.c;cx.lineWidth=cs.w;cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]);cx.stroke();
 });
@@ -101,7 +102,7 @@ cv.addEventListener('pointermove',e=>{
     cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();cs.p.push(p[0],p[1]);
   }
 });
-['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tapUp(e,v);if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw&&cs&&lowY(cs)>H-EXT_LINES*40)more();draw=false;cs=null}));
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{tapUp(e,v);if(scrollMode){sEnd(e);return}if(e.pointerType==='touch')return;if(draw){if(cs){if(lowY(cs)>H-EXT_LINES*40)more();hp(S.slice(0,-1),S.slice())}else if(eb&&S.length!==eb.length)hp(eb,S.slice())}draw=false;cs=null;eb=null}));
 /* page scrolling: tap = smooth glide of about 70% of the screen, hold = steady scroll */
 let anim=0;
 const maxY=()=>app.scrollHeight-app.clientHeight;
@@ -134,8 +135,14 @@ const mode=x=>{setScroll(false);er=x;$('#pen').classList.toggle('on',!x);$('#era
 $('#pen').onclick=()=>mode(false);$('#era').onclick=()=>mode(true);
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{col=b.dataset.c;mode(false);document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
 $('#sz').onclick=()=>{si=(si+1)%SIZES.length;$('#sz').textContent='Size '+SIZES[si][0]};
-$('#un').onclick=()=>{if(S.length){S.pop();paint(cx,true);dirty=true}};
-$('#cl').onclick=()=>{if((S.length||bg)&&confirm('Clear everything you wrote?')){S=[];bg=null;paint(cx,true);dirty=true}};
+/* undo / redo: every stroke, every erase swipe and Clear is one step; a new action clears the redo steps */
+let U=[],R=[],eb=null;
+const hb=()=>{$('#un').disabled=!U.length;$('#re').disabled=!R.length};
+function hp(b,a,gb,ga){U.push({b,a,gb:gb===undefined?bg:gb,ga:ga===undefined?bg:ga});if(U.length>200)U.shift();R=[];hb()}
+function undo(){if(draw||!U.length)return;const h=U.pop();R.push(h);S=h.b.slice();bg=h.gb;paint(cx,true);dirty=true;hb()}
+function redo(){if(draw||!R.length)return;const h=R.pop();U.push(h);S=h.a.slice();bg=h.ga;paint(cx,true);dirty=true;hb()}
+$('#un').onclick=undo;$('#re').onclick=redo;hb();
+$('#cl').onclick=()=>{if((S.length||bg)&&confirm('Clear everything you wrote?')){hp(S,[],bg,null);S=[];bg=null;paint(cx,true);dirty=true}};
 $('#qtg').onclick=()=>{const h=!$('#qb').hidden;$('#qb').hidden=h;$('#qtg').textContent=h?'Show':'Hide'};
 $('#back').onclick=()=>{if(dirty&&!confirm('Discard your changes to the solution?'))return;location.replace(editUrl)};
 /* Save: only the written area (bounding box of the ink plus a margin) becomes the solution picture */
