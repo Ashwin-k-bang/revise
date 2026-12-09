@@ -4031,7 +4031,7 @@
 {"id":"mxbj1bjvw07wg","k":"b","t":"mxbfdgd8k0ufo","text":"PA and PB are two tangents from a point P outside the circle with centre O. If A and B are points on the circle such that $\\angle APB = 142^\\circ$, then $\\angle OAB$ is equal to :\n(1) 58° (2) 31° (3) 71° (4) 64°","o":[],"a":-1,"x":"","ans":"(3) 71°","c":1796542529516,"u":1796542529467},
 {"id":"mxbj1bjvwab1t","k":"b","t":"mxbfdgd8k0ufo","text":"AB is a chord of a circle with centre O. C is a point on the circle in the minor sector. If $\\angle ABO = 50^\\circ$, then what is the degree measure of $\\angle ACB$?\n(1) 100° (2) 130° (3) 110° (4) 140°","o":[],"a":-1,"x":"","ans":"(4) 140°","c":1796542529501,"u":1796542529467},
 {"id":"mxbj1bjvwvnxn","k":"b","t":"mxbfdgd8k0ufo","text":"If triangles ABC and PQR are both isosceles with AB = AC and PQ = PR, respectively. If also AB = PQ and BC = QR and angle B = 50°, then what is the measure of angle R?\n(1) 50° (2) 80° (3) 90° (4) 60°","o":[],"a":-1,"x":"","ans":"(1) 50°","c":1796542529533,"u":1796542529467},
-{"id":"mxd7lifpzyj82","k":"n","t":"mxalf5m8wjhgv","h":7000,"c":1796644248469,"u":1796715362834},
+{"id":"mxd7lifpzyj82","k":"n","t":"mxalf5m8wjhgv","h":7000,"c":1796644248469,"u":1796814167697},
 {"id":"mxd8ni4n2m4mf","k":"b","t":"mxalf5m8wjhgv","text":"60% of 400","o":[],"a":-1,"x":"","xh":1400,"xt":1796646251850,"c":1796646020999,"u":1796646255801},
 {"id":"mxd8sg9e3ylfk","k":"a","t":"mxalf5m8wjhgv","q":"mxd8ni4n2m4mf","ms":0,"sel":-1,"ok":0,"ts":1796646251858,"src":"sol","u":1796646251858},
 {"id":"mxd8t74j1two1","k":"b","t":"mxalf5m8wjhgv","text":"35% of 320","o":[],"a":-1,"x":"","xh":1400,"xt":1796646420533,"c":1796646286675,"u":1796646425020},
