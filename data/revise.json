@@ -4131,7 +4131,7 @@
 {"id":"mxefark81sfim","k":"a","t":"mxalf5m8wjhgv","q":"mxefa05s3ttc6","ms":0,"sel":-1,"ok":0,"ts":1796717650184,"src":"sol","u":1796717650184},
 {"id":"mxefu6lzgsbvg","k":"a","t":"mxalf5m8wjhgv","q":"mxeefjp6dgapq","ms":0,"sel":-1,"ok":0,"ts":1796718556151,"src":"sol","u":1796718556151},
 {"id":"mxefwwil72cyf","k":"b","t":"mxalf5m8wjhgv","text":"The length and breadth of a rectangle are increased by 8% and 5%, respectively. By how much percentage will the area of the rectangle increase?\n(a) 13.4% (b) 15.4% (c) 12.4% (d) 16.4%","o":[],"a":-1,"x":"","xh":1400,"xt":1796718760743,"tg":["mastered"],"c":1796718683036,"u":1796815531857},
-{"id":"mxefwwillfvva","k":"b","t":"mxalf5m8wjhgv","text":"The base of a triangle is increased by 40%. By what percentage (correct to two decimal places) should its height be increased so that the area increases by 60%?\n(a) 15.54% (b) 20.01% (c) 14.29% (d) 18.62%","o":[],"a":-1,"x":"","xh":1400,"xt":1796724641987,"c":1796718683038,"u":1796724645048},
+{"id":"mxefwwillfvva","k":"b","t":"mxalf5m8wjhgv","text":"The base of a triangle is increased by 40%. By what percentage (correct to two decimal places) should its height be increased so that the area increases by 60%?\n(a) 15.54% (b) 20.01% (c) 14.29% (d) 18.62%","o":[],"a":-1,"x":"","xh":1400,"xt":1796724641987,"tg":["time"],"c":1796718683038,"u":1796816156951},
 {"id":"mxefwwilyn4a8","del":true,"u":1796801828478},
 {"id":"mxefykh7i2e1a","k":"a","t":"mxalf5m8wjhgv","q":"mxefwwil72cyf","ms":0,"sel":-1,"ok":0,"ts":1796718760747,"src":"sol","u":1796718760747},
 {"id":"mxeiunndaldhh","k":"b","t":"mxalf5m8wjhgv","text":"A square plot of land is to be expanded such that its area becomes 225% of the original. By what percentage must each side be increased?\n(a) 50% (b) 100% (c) 25% (d) 50.5%","o":[],"a":-1,"x":"","xh":1400,"xt":1796723693679,"tg":["time"],"c":1796723617081,"u":1796816020446},
@@ -4764,6 +4764,7 @@
 {"id":"mxg1kpjixhdci","k":"a","t":"mxalf5m8wjhgv","q":"mxefwwil72cyf","ms":13947,"sel":-1,"ok":0,"ts":1796815531854,"u":1796815531854},
 {"id":"mxg1ly7pghtk7","k":"a","t":"mxalf5m8wjhgv","q":"mxeiunndaldhh","ms":38662,"sel":-1,"ok":0,"ts":1796815589749,"u":1796815589749},
 {"id":"mxg1ue5h8cbmb","k":"a","t":"mxalf5m8wjhgv","q":"mxeiunndaldhh","ms":12582,"sel":-1,"ok":0,"ts":1796815983653,"u":1796815983653},
-{"id":"mxg1wy3jiadzm","k":"a","t":"mxalf5m8wjhgv","q":"mxeixh5vclzvg","ms":21656,"sel":-1,"ok":0,"ts":1796816102815,"u":1796816102815}
+{"id":"mxg1wy3jiadzm","k":"a","t":"mxalf5m8wjhgv","q":"mxeixh5vclzvg","ms":21656,"sel":-1,"ok":0,"ts":1796816102815,"u":1796816102815},
+{"id":"mxg1y3v9ms0h7","k":"a","t":"mxalf5m8wjhgv","q":"mxefwwillfvva","ms":42766,"sel":-1,"ok":0,"ts":1796816156949,"u":1796816156949}
 ]
 }
