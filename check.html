@@ -20,11 +20,10 @@ async function check(){
   o.push('This device: '+l.length+' questions, '+l.filter(e=>e.xi).length+' with handwritten solution');
   const c=RV.cfg();
   try{
-    const r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/data/revise.json'+(c.branch?'?ref='+encodeURIComponent(c.branch):''),{headers:{Accept:'application/vnd.github.raw+json',...(c.token?{Authorization:'Bearer '+c.token}:{})},cache:'no-store'});
-    if(!r.ok)o.push('GitHub file: error '+r.status);
-    else{const t=await r.text(),j=JSON.parse(t),b=(j.items||[]).filter(e=>!e.del&&e.k==='b');
-      o.push('GitHub file: '+Math.round(t.length/1024)+' KB, '+b.length+' questions, '+b.filter(e=>e.xi).length+' with handwritten solution')}
-  }catch(e){o.push('GitHub file: '+e.message)}
+    const r=await fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/data'+(c.branch?'?ref='+encodeURIComponent(c.branch):''),{headers:{Accept:'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{})},cache:'no-store'});
+    if(!r.ok)o.push('GitHub data folder: error '+r.status);
+    else{const l=await r.json();o.push('GitHub data folder: '+l.map(f=>f.name+' '+Math.round(f.size/1024)+' KB').join(', '))}
+  }
   o.push('Token on this device: '+(c.token?'yes':'NO (read-only)'));
   $('#o').textContent=o.join('\n');
 }

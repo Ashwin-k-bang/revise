@@ -25,3 +25,8 @@ Write formulas in LaTeX between dollar signs, in the question, answer or solutio
 ## Reorder and Notes
 - Topic page: drag the ⠿ handle on a question to move it. New and batch-imported questions go to the end. (Solutions-first sorting was removed so your order is respected.)
 - Each topic has a **Notes** card at the top. Tap **New handwritten note** and write with Apple Pencil: the pen draws, one finger scrolls (turn on **Finger** to draw with a finger). Notes are saved as compact vector strokes in `data/revise.json` and sync like everything else.
+
+## Fast sync
+- `data/revise.json` now holds only the small text records. Pictures, handwriting and note strokes are stored in `data/ink-0.json` ... `data/ink-7.json`, so an edit uploads only the files that changed (about 1 MB for a normal edit instead of the whole database) and other devices download only those files.
+- Each device checks for changes every 2.5 s with one tiny cached request (answered "304 not modified" when nothing changed), so edits show up on your other devices in about 2 to 3 seconds. Local changes are pushed 0.35 s after you stop editing.
+- The first sync after updating converts your existing single file automatically. Update every device (reload the app once) so none of them keeps writing the old format.

@@ -32,7 +32,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 })();
 
 const RV=(()=>{
-  let db,rev=0,etag=null,sha=null,remote=[],busy=false,again=false,kt=null,pt=null,st='off',msg='',last=0,pause=0;
+  let db,rev=0,etag=null,sha=null,remote=[],busy=false,again=false,kt=null,pt=null,st='off',msg='',last=0,pause=0,remoteSer=null,pend=false,needFull=true,shas={},rtext={},rit={};
   const dataL=[],statL=[],BCr=window.BroadcastChannel?new BroadcastChannel('daylog-revise'):null;
   const tabsR=()=>{try{BCr&&BCr.postMessage(1)}catch(e){}};
   const cfg=()=>{
@@ -41,8 +41,8 @@ const RV=(()=>{
     return{owner:s.owner||(m?m[1]:''),repo:s.repo||(m?(location.pathname.split('/')[1]||''):''),
       branch:s.branch||'',path:'data/revise.json',token:(s.token||'').trim()};
   };
-  const save=o=>{localStorage.setItem('rv-sync',JSON.stringify(o));etag=null;sha=null;remote=[];pause=0;last=0};
-  const set=(s,m)=>{st=s;msg=m||'';statL.forEach(f=>f(st,msg))};
+  const save=o=>{localStorage.setItem('rv-sync',JSON.stringify(o));etag=null;sha=null;remote=[];shas={};rtext={};rit={};needFull=true;pause=0;last=0};
+  const set=(s,m)=>{if(s===st&&(m||'')===msg)return;st=s;msg=m||'';statL.forEach(f=>f(st,msg))};
   const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
   /* local storage (IndexedDB, works offline) */
@@ -78,7 +78,9 @@ const RV=(()=>{
   /* GitHub */
   const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
   const b64e=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=8192)o+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(o)};
-  const url=c=>`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;
+  const dirOf=c=>c.path.split('/').slice(0,-1).map(encodeURIComponent).join('/');
+  const dirUrl=c=>`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${dirOf(c)}`;
+  const furl=(c,n)=>dirUrl(c)+'/'+encodeURIComponent(n);
   const hdr=(c,x)=>({Accept:'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{}),...x});
   const fail=r=>{
     const e=new Error(r.status===401?'GitHub rejected the token. Make a new one.':
@@ -95,7 +97,19 @@ const RV=(()=>{
     :e.k==='s'?{id:e.id,k:'s',name:e.name||'',c:e.c||0,u:e.u||0}
     :e.k==='t'?{id:e.id,k:'t',name:e.name||'',n:e.n||0,...(e.s?{s:e.s}:{}),c:e.c||0,u:e.u||0}
     :{id:e.id,k:'r',t:e.t,ts:e.ts,u:e.u||0};
-  const ser=l=>'{\n"v":1,\n"items":[\n'+[...l].map(nEnt).sort((a,b)=>a.id<b.id?-1:1).map(e=>JSON.stringify(e)).join(',\n')+'\n]\n}\n';
+  /* FAST SYNC layout: data/revise.json holds only the small text records; the heavy parts (pictures, handwriting, note strokes) live in 8 shard files data/ink-0..7.json.
+     So a normal edit moves ~1 MB instead of the whole database, and each file is only downloaded or uploaded when it actually changed. */
+  const NS=8,LIGHT='revise.json',shardName=i=>'ink-'+i+'.json',NAMES=[LIGHT,...Array.from({length:NS},(_,i)=>shardName(i))];
+  const HK={b:['img','ink','xi','xs'],n:['s']};
+  const hs=id=>{let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return h%NS};
+  const wrap=a=>'{\n"v":1,\n"items":[\n'+a.sort((x,y)=>x.id<y.id?-1:1).map(e=>JSON.stringify(e)).join(',\n')+'\n]\n}\n';
+  function split(list){const L=[],S=Array.from({length:NS},()=>[]);
+    for(const e of list){const n=nEnt(e),o={};let any=false;
+      for(const f of HK[n.k]||[]){const v=n[f];if(v&&(typeof v==='string'||v.length)){o[f]=v;any=true}delete n[f]}
+      if(any)S[hs(n.id)].push({id:n.id,u:n.u,...o});L.push(n)}
+    return{l:wrap(L),s:S.map(wrap)}}
+  function assemble(f){const H=new Map();for(let i=0;i<NS;i++)(f[shardName(i)]||[]).forEach(h=>H.set(h.id,h));
+    return(f[LIGHT]||[]).map(e=>{const h=!e.del&&H.get(e.id);return h?{...e,...h,id:e.id,k:e.k,u:e.u}:e})}
   function parse(t){
     if(!t.trim())return[];
     let j;try{j=JSON.parse(t)}catch(e){throw new Error('data/revise.json is not valid JSON. Sync stopped so nothing gets overwritten.')}
@@ -103,24 +117,29 @@ const RV=(()=>{
   }
   /* newest timestamp wins; on a tie the remote copy wins, so every device converges */
   function merge(a,b){const m=new Map();a.forEach(e=>m.set(e.id,e));b.forEach(e=>{const o=m.get(e.id);if(!o||(e.u||0)>(o.u||0)||richer(e,o))m.set(e.id,e)});return[...m.values()]}
+  /* one tiny request (the data folder listing, with ETag) tells whether ANYTHING changed; only files whose sha changed are downloaded */
   async function pull(c){
     const q=c.branch?'?ref='+encodeURIComponent(c.branch):'';
-    const r=await fetch(url(c)+q,{headers:hdr(c,etag?{'If-None-Match':etag}:{}),cache:'no-store'});
-    if(r.status===304)return{same:true};
-    if(r.status===404){etag=null;sha=null;return{doc:[]}}
-    if(!r.ok)throw fail(r);
-    const j=await r.json();etag=r.headers.get('ETag');sha=j.sha;
-    let t=j.content?b64d(j.content):'';
-    if(!j.content){const r2=await fetch(url(c)+q,{headers:hdr(c,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});if(!r2.ok)throw fail(r2);t=await r2.text()}
-    return{doc:parse(t)};
+    const r=await fetch(dirUrl(c)+q,{headers:hdr(c,etag?{'If-None-Match':etag}:{}),cache:'no-store'});
+    if(r.status===304)return false;
+    let list=[];if(r.status!==404){if(!r.ok)throw fail(r);list=await r.json()}
+    const e=r.headers.get('ETag'),sh=new Map((Array.isArray(list)?list:[]).map(x=>[x.name,x.sha]));
+    const stale=NAMES.filter(n=>(sh.get(n)||null)!==(shas[n]||null));
+    if(!stale.length){etag=e;return false}
+    const got=await Promise.all(stale.map(async n=>{
+      if(!sh.has(n))return[n,null,null];
+      const r2=await fetch(furl(c,n)+q,{headers:hdr(c,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});
+      if(!r2.ok)throw fail(r2);return[n,await r2.text(),sh.get(n)]}));
+    got.forEach(([n,t,s])=>{shas[n]=s;rtext[n]=t==null?undefined:t;rit[n]=t==null?[]:parse(t)});
+    etag=e;return true;
   }
-  async function push(c,list){
-    const body={message:'Revise sync '+new Date().toISOString().slice(0,16).replace('T',' '),content:b64e(ser(list))};
-    if(sha)body.sha=sha;if(c.branch)body.branch=c.branch;
-    const r=await fetch(url(c),{method:'PUT',headers:hdr(c,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
+  async function pushF(c,n,out){
+    const body={message:'Revise sync '+new Date().toISOString().slice(0,16).replace('T',' ')+' '+n,content:b64e(out)};
+    if(shas[n])body.sha=shas[n];if(c.branch)body.branch=c.branch;
+    const r=await fetch(furl(c,n),{method:'PUT',headers:hdr(c,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
     if(r.status===409||r.status===422)return false;
     if(!r.ok)throw fail(r);
-    sha=(await r.json()).content.sha;etag=null;return true;
+    shas[n]=(await r.json()).content.sha;rtext[n]=out;rit[n]=parse(out);etag=null;return true;
   }
   async function run(force){
     const c=cfg();
@@ -128,38 +147,44 @@ const RV=(()=>{
     if(!navigator.onLine){set('err','Offline. Changes are kept on this device and sync later.');return}
     if(force!==true){if(Date.now()<pause)return;if(!c.token&&Date.now()-last<60000)return}
     if(busy){again=true;return}
-    last=Date.now();busy=true;set('busy');let changed=false;
+    last=Date.now();busy=true;if(pend||needFull)set('busy');let changed=false;
     try{
       for(let i=0;i<4;i++){
-        const r0=rev;
-        const f=await pull(c);
-        if(!f.same)remote=f.doc;
+        const r0=rev,ch=await pull(c);
+        if(ch)remote=assemble(rit);
+        if(!pend&&!needFull){   // nothing of ours to send: only take what changed remotely, no full local read
+          if(ch&&remote.length&&await putNewer(remote))changed=true;
+          break}
         const local=await allRaw();
         if(rev!==r0)continue;
         const merged=merge(remote,local);
         if(merged.length&&await putNewer(merged.map(nEnt)))changed=true;
         if(rev!==r0)continue;
-        if(c.token&&ser(merged)!==ser(remote)){
-          if(await push(c,merged)){remote=merged;break}
-          etag=null;continue;
+        if(c.token){
+          const o=split(merged),outs=o.s.map((t,k)=>[shardName(k),t]).filter(([n,t])=>t!==rtext[n]&&!(rtext[n]===undefined&&t.indexOf('"id"')<0));
+          if(o.l!==rtext[LIGHT])outs.push([LIGHT,o.l]);   // heavy shards first, the small index last
+          let bad=null;for(const[n,t]of outs){if(!await pushF(c,n,t)){bad=n;break}}
+          if(bad){delete shas[bad];etag=null;continue}
+          remote=merged;
         }
-        break;
+        pend=false;needFull=false;break;
       }
       set(c.token?'ok':'ro',c.token?'':'Read-only. Add a GitHub token to save from this device.');
-    }catch(e){set('err',e.message||String(e))}
+    }catch(e){set('err',e.message||String(e));pause=Math.max(pause,Date.now()+8000)}
     finally{busy=false;if(changed){dataL.forEach(f=>f());tabsR()}if(again){again=false;run()}}
   }
-  function kick(){rev++;clearTimeout(kt);kt=setTimeout(()=>run(true),2500)}
+  function kick(){rev++;pend=true;clearTimeout(kt);kt=setTimeout(()=>run(true),350)}
   /* re-save every question that has handwriting with a fresh timestamp, so this device's copy wins on every other device */
   async function bumpInk(){const l=(await allRaw()).filter(e=>!e.del&&e.k==='b'&&(e.xi||(e.xs&&e.xs.length)));if(l.length)await putMany(l);return l.length}
   function start(ms){
     try{if(!localStorage.getItem('rv-xfix2')){localStorage.setItem('rv-xfix2','1');bumpInk()}}catch(e){}
-    run(true);clearInterval(pt);pt=setInterval(()=>{if(document.visibilityState==='visible')run()},ms||5000);
-    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run()});
-    addEventListener('online',()=>run(true));
+    run(true);clearInterval(pt);pt=setInterval(()=>{if(document.visibilityState==='visible')run()},2500);   // a poll is one tiny cached request, so every 2.5 s is cheap
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run(true)});
+    addEventListener('focus',()=>run());addEventListener('pageshow',()=>run(true));
+    addEventListener('online',()=>{needFull=true;run(true)});
   }
   if(BCr)BCr.onmessage=()=>dataL.forEach(f=>f());
-  return{version:'13',raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
+  return{version:'14',raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
 })();
 
 /* ===== shared revision logic =====
