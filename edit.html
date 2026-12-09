@@ -118,7 +118,7 @@ async function persist(){
   const firstSol=(rec.x||rec.xi)&&!(cur&&(cur.x||cur.xi));
   await RV.put(rec);
   if(firstSol)await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});   // solution added = practiced, time Nil
-  await syncCount(tid);cur=rec;img='';noImg=false;noXi=false;return true;
+  await syncCount(tid);cur=rec;try{sessionStorage.setItem('rv-focus',JSON.stringify({t:tid,q:rec.id}))}catch(e){}img='';noImg=false;noXi=false;return true;
 }
 const dirty=()=>cur&&($('#bQ').value.trim()!==(cur.text||'')||$('#bAns').value.trim()!==(cur.ans||'')||$('#bX').value.trim()!==(cur.x||'')||img||noImg||noXi||tg.join()!==tgList(cur).join());
 async function openSol(){
