@@ -4755,6 +4755,7 @@
 {"id":"mxfukxgdqgqb7","k":"b","t":"mxalf5m8wjhgv","text":"A number is first increased by 12% and then increased by 23%. The number, so obtained, is now decreased by 34%. What is the net increase or decrease percent in the original number (nearest to an integer)?\n(a) 10% increase (b) 9% decrease (c) 10% decrease (d) 9% increase","o":[],"a":-1,"x":"","xh":1400,"xt":1796810125330,"tg":["time"],"c":1796803784797,"u":1796810130550},
 {"id":"mxfyctuqvu83l","k":"a","t":"mxalf5m8wjhgv","q":"mxfukxgdqgqb7","ms":0,"sel":-1,"ok":0,"ts":1796810125346,"src":"sol","u":1796810125346},
 {"id":"mxfyjro8zt38l","k":"a","t":"mxalf5m8wjhgv","q":"mxfthp1xlpwrj","ms":0,"sel":-1,"ok":0,"ts":1796810449113,"src":"sol","u":1796810449113},
-{"id":"mxfyu5x9zl70o","k":"a","t":"mxalf5m8wjhgv","q":"mxfthp1xsq14l","ms":0,"sel":-1,"ok":0,"ts":1796810934141,"src":"sol","u":1796810934141}
+{"id":"mxfyu5x9zl70o","k":"a","t":"mxalf5m8wjhgv","q":"mxfthp1xsq14l","ms":0,"sel":-1,"ok":0,"ts":1796810934141,"src":"sol","u":1796810934141},
+{"id":"mxg1fathva3xs","k":"a","t":"mxalf5m8wjhgv","q":"mxeefjp6d0x6c","ms":28982,"sel":-1,"ok":0,"ts":1796815279493,"u":1796815279493}
 ]
 }
