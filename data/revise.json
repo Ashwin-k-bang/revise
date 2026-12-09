@@ -4139,7 +4139,7 @@
 {"id":"mxeixh5vclzvg","k":"b","t":"mxalf5m8wjhgv","text":"length of rectangle increased by 14 2/7% then how the breath shall increase such that the area increases by 20%","o":[],"a":-1,"x":"","xh":1400,"xt":1796724316538,"tg":["important"],"c":1796723748643,"u":1796724348994},
 {"id":"mxej9nct8kozc","k":"a","t":"mxalf5m8wjhgv","q":"mxeixh5vclzvg","ms":0,"sel":-1,"ok":0,"ts":1796724316541,"src":"sol","u":1796724316541},
 {"id":"mxejgmh582nzn","k":"a","t":"mxalf5m8wjhgv","q":"mxefwwillfvva","ms":0,"sel":-1,"ok":0,"ts":1796724641993,"src":"sol","u":1796724641993},
-{"id":"mxejl0xhsulkx","k":"b","t":"mxalf5m8wjhgv","text":"If both length and breadth of a cuboid is increased by 12 percent, then by how much percent its height should be reduced so that the volume of the cuboid remains same?\n(a) 14.56 percent (b) 24.72 percent (c) 20.28 percent (d) 28.44 percent","o":[],"a":-1,"x":"","ans":"c","xh":1400,"xt":1796725211875,"c":1796724847349,"u":1796725532028},
+{"id":"mxejl0xhsulkx","k":"b","t":"mxalf5m8wjhgv","text":"If both length and breadth of a cuboid is increased by 12 percent, then by how much percent its height should be reduced so that the volume of the cuboid remains same?\n(a) 14.56 percent (b) 24.72 percent (c) 20.28 percent (d) 28.44 percent","o":[],"a":-1,"x":"","ans":"c","xh":1400,"xt":1796725211875,"tg":["doubt"],"c":1796724847349,"u":1796816288713},
 {"id":"mxejsu7c7izqf","k":"a","t":"mxalf5m8wjhgv","q":"mxejl0xhsulkx","ms":0,"sel":-1,"ok":0,"ts":1796725211880,"src":"sol","u":1796725211880},
 {"id":"mxek77l0v5o3o","k":"n","t":"mxalf5m8wjhgv","h":4900,"c":1796725882404,"u":1796813121185},
 {"id":"mxekirr2hs914","k":"b","t":"mxalf5m8wjhgv","text":"A reduction of 20% in the price of sugar enables a person to buy 5 kg more for ₹200. What is the original price per kg?\n(a) ₹20 (b) ₹10 (c) ₹5 (d) ₹15","o":[],"a":-1,"x":"","ans":"b","xh":2100,"xt":1796726593457,"c":1796726421758,"u":1796727880163},
@@ -4765,6 +4765,7 @@
 {"id":"mxg1ly7pghtk7","k":"a","t":"mxalf5m8wjhgv","q":"mxeiunndaldhh","ms":38662,"sel":-1,"ok":0,"ts":1796815589749,"u":1796815589749},
 {"id":"mxg1ue5h8cbmb","k":"a","t":"mxalf5m8wjhgv","q":"mxeiunndaldhh","ms":12582,"sel":-1,"ok":0,"ts":1796815983653,"u":1796815983653},
 {"id":"mxg1wy3jiadzm","k":"a","t":"mxalf5m8wjhgv","q":"mxeixh5vclzvg","ms":21656,"sel":-1,"ok":0,"ts":1796816102815,"u":1796816102815},
-{"id":"mxg1y3v9ms0h7","k":"a","t":"mxalf5m8wjhgv","q":"mxefwwillfvva","ms":42766,"sel":-1,"ok":0,"ts":1796816156949,"u":1796816156949}
+{"id":"mxg1y3v9ms0h7","k":"a","t":"mxalf5m8wjhgv","q":"mxefwwillfvva","ms":42766,"sel":-1,"ok":0,"ts":1796816156949,"u":1796816156949},
+{"id":"mxg20xj93bhoe","k":"a","t":"mxalf5m8wjhgv","q":"mxejl0xhsulkx","ms":119672,"sel":-1,"ok":0,"ts":1796816288710,"u":1796816288710}
 ]
 }
