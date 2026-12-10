@@ -107,9 +107,11 @@ function showCns(){$('#ctg')&&($('#ctg').innerHTML=tgHtml(cur));const w=$('#cw')
 const doRec=async cns=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
-  /* auto tags: CNS = Doubt; otherwise over 35 s = Time Consuming, under 20 s = Mastered (added, never removed) */
+  /* auto tags: CNS = Doubt; otherwise over 35 s = Time Consuming, under 20 s = Mastered (added). Mastered also removes an earlier Time Consuming tag; no other tag is ever removed */
   const add=cns?'doubt':acc>35000?'time':(acc>0&&acc<20000)?'mastered':'',old=tgList(b);let tagMsg='';
-  if(add&&!old.includes(add)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||old.includes(t))};await RV.put(cur);tagMsg='\n\nTagged: '+TG_NAME[add]}
+  const keep=add==='mastered'?old.filter(t=>t!=='time'):old,dropped=keep.length!==old.length;
+  if(add&&(!old.includes(add)||dropped)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||keep.includes(t))};await RV.put(cur);
+    tagMsg=(old.includes(add)?'':'\n\nTagged: '+TG_NAME[add])+(dropped?(old.includes(add)?'\n\n':'\n')+'Removed: '+TG_NAME.time:'')}
   shown=true;$('#sb').disabled=true;showCns();
   const a=$('#ans');a.hidden=false;
   a.textContent='Attempt recorded.'+tagMsg+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
