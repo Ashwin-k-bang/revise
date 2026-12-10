@@ -15,24 +15,35 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
   history.replaceState(null,'',location.pathname+location.search)})();
 
 
-/* ----- remember scroll position per page; restore it when coming back (works even though content loads late) ----- */
+/* ----- remember scroll position per page; restore it after a refresh or when coming back (works even though content loads late) -----
+   Pages that scroll inside their own #app box (notes, solution) are handled too. Nothing is saved until the restore has finished,
+   so a half-loaded page can never overwrite the remembered position with 0. */
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 (()=>{
   const key='sc:'+location.pathname+location.search;
-  const save=()=>{try{sessionStorage.setItem(key,String(scrollY))}catch(e){}};
+  const pane=()=>{const a=document.getElementById('app');return a&&/auto|scroll/.test(getComputedStyle(a).overflowY)?a:null};
+  const get=()=>{const a=pane();return a?a.scrollTop:scrollY};
+  const set=v=>{const a=pane();if(a)a.scrollTop=v;else scrollTo(0,v)};
+  const max=()=>{const a=pane();return a?a.scrollHeight-a.clientHeight:document.documentElement.scrollHeight-innerHeight};
+  let ready=false,tm=0;
+  const save=()=>{if(!ready)return;try{sessionStorage.setItem(key,String(Math.round(get())))}catch(e){}};
   addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+  document.addEventListener('scroll',()=>{if(ready&&!tm)tm=setTimeout(()=>{tm=0;save()},200)},true);   // also while scrolling, in case the page is closed without a pagehide
   const nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
   let y=0;try{y=+sessionStorage.getItem(key)||0}catch(e){}
   /* remember which question this page is about, so the topic page can put it in the middle of the screen when you come back */
   const qp=new URLSearchParams(location.search);
   if(qp.get('q')&&qp.get('t')&&!/topic\.html$/.test(location.pathname))try{sessionStorage.setItem('rv-focus',JSON.stringify({t:qp.get('t'),q:qp.get('q')}))}catch(e){}
-  if(/topic\.html$/.test(location.pathname)&&sessionStorage.getItem('rv-focus'))return;   // topic page centres the question itself
-  if(!y||!nav||nav.type!=='back_forward')return;
-  let n=0;const iv=setInterval(()=>{
-    n++;if(document.documentElement.scrollHeight-innerHeight>=y-2||n>40){scrollTo(0,y);if(Math.abs(scrollY-y)<3||n>40)clearInterval(iv)}
+  const focusPage=/topic\.html$/.test(location.pathname)&&sessionStorage.getItem('rv-focus');   // topic page centres the question itself
+  if(focusPage||!y||!nav||(nav.type!=='reload'&&nav.type!=='back_forward')){ready=true;return}
+  let n=0,iv=0;
+  const done=()=>{clearInterval(iv);ready=true};
+  iv=setInterval(()=>{   // keep putting the page back for about 4 s, because lists, pictures and formulas appear a little at a time
+    n++;if(max()>=y-2&&Math.abs(get()-y)>2)set(y);
+    if(n>80)done();
   },50);
-  addEventListener('wheel',()=>clearInterval(iv),{passive:true});addEventListener('touchstart',()=>clearInterval(iv),{passive:true});
+  ['wheel','touchstart','pointerdown','keydown'].forEach(v=>addEventListener(v,done,{passive:true,once:true}));   // you started scrolling or tapping: stop interfering
 })();
 
 const RV=(()=>{
