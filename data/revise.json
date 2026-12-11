@@ -4170,7 +4170,7 @@
 {"id":"mxf2905v6mj0c","k":"b","t":"mxf0jgg0ga8xv","text":"The postman / delivers the letters / through hand, / door to door.\n(c) through hand\n(a) delivers the letters\n(b) The postman\n(d) door to door","o":[],"a":-1,"x":"","ans":"(c) through hand","c":1796756199258,"u":1796756199187},
 {"id":"mxf2905v7afd8","k":"b","t":"mxf0jgg0ga8xv","text":"Netaji, a hero of Modern India, is remembered for his contribution in the establishment of Indian Army.\n(b) establishment of Indian Army.\n(a) his contribution in the\n(c) Netaji, a hero of Modern\n(d) India, is remembered for","o":[],"a":-1,"x":"","ans":"(b) establishment of Indian Army.","c":1796756199222,"u":1796756199187},
 {"id":"mxf2905v7mazs","k":"b","t":"mxf0jgg0ga8xv","text":"King Solomon of Israel is said to be one of a wisest man who ruled the earth.\n(c) of a wisest man\n(a) is said to be one\n(b) King Solomon of Israel\n(d) who ruled the earth.","o":[],"a":-1,"x":"","ans":"(c) of a wisest man","c":1796756199213,"u":1796756199187},
-{"id":"mxf2905v7n7v2","k":"b","t":"mxf0jgg0ga8xv","text":"Mrs. Rani / works for / a international / school.\n(d) a international\n(a) school\n(b) Mrs. Rani\n(c) works for","o":[],"a":-1,"x":"","ans":"(d) a international","c":1796756199190,"u":1796756199187},
+{"id":"mxf2905v7n7v2","k":"b","t":"mxf0jgg0ga8xv","text":"Mrs. Rani / works for / a international / school.\n(d) a international\n(a) school\n(b) Mrs. Rani\n(c) works for","o":[],"a":-1,"x":"","ans":"(d) a international","tg":["mastered"],"c":1796756199190,"u":1797005834250},
 {"id":"mxf2905v8bfyd","k":"b","t":"mxf0jgg0ga8xv","text":"Select the most appropriate option that rectifies the error(s) in the following sentence. One must do his/her duty properly.\n(b) One must do one's duty properly.\n(a) One must do ones duty properly.\n(c) One must do once duty properly.\n(d) One must do one's duty properly.","o":[],"a":-1,"x":"","ans":"(b) One must do one's duty properly.","c":1796756199234,"u":1796756199187},
 {"id":"mxf2905v9zyba","k":"b","t":"mxf0jgg0ga8xv","text":"I have three sisters: / Meera is the elder / and Charu is the youngest.\n(d) Meera is the elder\n(a) No error\n(b) and Charu is the youngest\n(c) I have three sisters:","o":[],"a":-1,"x":"","ans":"(d) Meera is the elder","c":1796756199225,"u":1796756199187},
 {"id":"mxf2905vaa00s","k":"b","t":"mxf0jgg0ga8xv","text":"There is a spectrum / of seas around that /land which attracts/tourists of all aging.\n(d) tourists of all aging\n(a) There is a spectrum\n(b) land which attracts\n(c) of seas around that","o":[],"a":-1,"x":"","ans":"(d) tourists of all aging","c":1796756199255,"u":1796756199187},
@@ -4920,6 +4920,7 @@
 {"id":"mxj6ro6pnzdrz","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v6h2kw","ms":61571,"sel":-1,"ok":0,"ts":1797005653297,"u":1797005653297},
 {"id":"mxj6t3chxgiiq","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v6h2kw","ms":4255,"sel":-1,"ok":0,"ts":1797005719601,"u":1797005719601},
 {"id":"mxj6uzug6z7jv","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vl5ij0","ms":18074,"sel":-1,"ok":0,"ts":1797005808376,"u":1797005808376},
-{"id":"mxj6vbtce2hzp","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vgblwg","ms":10266,"sel":-1,"ok":0,"ts":1797005823888,"u":1797005823888}
+{"id":"mxj6vbtce2hzp","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vgblwg","ms":10266,"sel":-1,"ok":0,"ts":1797005823888,"u":1797005823888},
+{"id":"mxj6vjt3myqga","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v7n7v2","ms":7059,"sel":-1,"ok":0,"ts":1797005834247,"u":1797005834247}
 ]
 }
