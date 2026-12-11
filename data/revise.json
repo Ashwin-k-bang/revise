@@ -4874,7 +4874,7 @@
 {"id":"mxhpbhrxnzvug","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz10vot4","ms":0,"sel":-1,"ok":0,"ts":1796915878845,"src":"sol","u":1796915878845},
 {"id":"mxhpdtqmgs558","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz11q2id","ms":0,"sel":-1,"ok":0,"ts":1796915987662,"src":"sol","u":1796915987662},
 {"id":"mxhpkhp2ugo4f","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz138ny6","ms":0,"sel":-1,"ok":0,"ts":1796916298646,"src":"sol","u":1796916298646},
-{"id":"mxhppapuatnk6","k":"b","t":"mxalf5m8wjhgv","text":"Ramu used to spend 72% of his income. His income has increased by 12%, and he increases his expenditure by 5%. If Ramu earlier saved $y$ and after the increases he now saves $x$, then what is the value of\n$$\\left(\\frac{x - y}{y} \\times 100\\right)\\%?$$\n(a) 25%\n(b) 22%\n(c) 27%\n(d) 30%","o":[],"a":-1,"x":"","xh":1400,"xt":1796916860336,"c":1796916522882,"u":1796916885020},
+{"id":"mxhppapuatnk6","k":"b","t":"mxalf5m8wjhgv","text":"Ramu used to spend 72% of his income. His income has increased by 12%, and he increases his expenditure by 5%. If Ramu earlier saved $y$ and after the increases he now saves $x$, then what is the value of\n$$\\left(\\frac{x - y}{y} \\times 100\\right)\\%?$$\n(a) 25%\n(b) 22%\n(c) 27%\n(d) 30%","o":[],"a":-1,"x":"","xh":1400,"xt":1796916860336,"tg":["doubt"],"c":1796916522882,"u":1797002676722},
 {"id":"mxhpwj3qm77ru","k":"a","t":"mxalf5m8wjhgv","q":"mxhppapuatnk6","ms":0,"sel":-1,"ok":0,"ts":1796916860342,"src":"sol","u":1796916860342},
 {"id":"mxhq1nd7xr0am","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz1datm2","ms":0,"sel":-1,"ok":0,"ts":1796917099147,"src":"sol","u":1796917099147},
 {"id":"mxhqjzhoojlb0","k":"a","t":"mxalf5m8wjhgv","q":"mxhfx9y8hp02w","ms":0,"sel":-1,"ok":0,"ts":1796917954668,"src":"sol","u":1796917954668},
@@ -4896,6 +4896,7 @@
 {"id":"mxizhehbtqbb1","k":"a","t":"mxalf5m8wjhgv","q":"mxhfvw6h6ct8e","ms":0,"sel":-1,"ok":0,"ts":1796993416847,"src":"sol","u":1796993416847},
 {"id":"mxj4u9ijwv0b5","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz10vot4","ms":26515,"sel":-1,"ok":0,"ts":1797002415019,"u":1797002415019},
 {"id":"mxj4vddufs2cg","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz11q2id","ms":45457,"sel":-1,"ok":0,"ts":1797002466690,"u":1797002466690},
-{"id":"mxj4x8umyq9ni","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz138ny6","ms":73705,"sel":-1,"ok":0,"ts":1797002554126,"u":1797002554126}
+{"id":"mxj4x8umyq9ni","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz138ny6","ms":73705,"sel":-1,"ok":0,"ts":1797002554126,"u":1797002554126},
+{"id":"mxj4zvfwobfq0","k":"a","t":"mxalf5m8wjhgv","q":"mxhppapuatnk6","ms":109767,"sel":-1,"ok":0,"ts":1797002676716,"u":1797002676716}
 ]
 }
