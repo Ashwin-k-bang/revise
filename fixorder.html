@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fix option order · Revise</title>
+<style>:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px;margin:4px 6px 4px 0}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}a{color:var(--acc)}</style></head><body>
+<p><a href="./">&larr; Back</a></p><h2>Fix option order</h2>
+<p>Puts the options (a) (b) (c) (d) in order in every question of every topic. Answers and everything else stay as they are.</p>
+<button class="pri" id="go" disabled>Fix now</button><button id="rf">Recount</button>
+<pre id="o">Loading...</pre>
+<script src="revise.js?v=13"></script>
+<script>
+const op=/^\s*\(([a-d])\)\s*(.*)$/;
+function fix(text){
+  const lines=String(text||'').split('\n'),idx=[];
+  lines.forEach((l,i)=>{if(op.test(l))idx.push(i)});
+  if(idx.length<4)return null;
+  const seen=new Set(),keep=[];
+  for(const i of idx){const m=lines[i].match(op),k=m[1]+'\u0001'+m[2].trim();if(seen.has(k))continue;seen.add(k);keep.push(i)}
+  const L=keep.map(i=>lines[i].match(op)[1]);
+  if(L.join('')===[...L].sort().join('')||[...L].sort().join('')!=='abcd')return null;
+  for(let k=1;k<idx.length;k++)if(idx[k]!==idx[k-1]+1)return null;
+  if(idx[idx.length-1]!==lines.length-1)return null;
+  const blk=keep.map(i=>lines[i]).sort((a,b)=>a.match(op)[1]<b.match(op)[1]?-1:1);
+  return lines.slice(0,idx[0]).concat(blk).join('\n');
+}
+let todo=[];
+async function scan(){
+  const d=await RV.all();todo=[];
+  for(const b of d.bank){const n=fix(b.text);if(n!==null&&n!==b.text)todo.push({...b,text:n})}
+  $('#o').textContent=d.bank.length+' questions checked.\n'+todo.length+' have options out of order.'+(todo.length?'':'\nNothing to fix.');
+  $('#go').disabled=!todo.length;
+}
+$('#rf').onclick=scan;
+$('#go').onclick=async()=>{$('#go').disabled=true;const n=todo.length;await RV.putMany(todo);RV.run();$('#o').textContent='Fixed '+n+' questions. Syncing to your other devices...';setTimeout(scan,5000)};
+RV.open().then(()=>{scan();RV.start(15000)});
+</script></body></html>
