@@ -58,7 +58,7 @@ dialog h3{margin:0 0 6px}
 <script src="math.js?v=2"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
-let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1';
+let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1',auto=P.get('auto')==='1';
 /* tags: a question can carry several. Order = hierarchy, outermost line first */
 const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt',important:'Important',mastered:'Mastered'};
 const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
@@ -81,7 +81,7 @@ function view(){
   $('#qt').textContent=b.text||'';window.RVMath&&RVMath.render($('#qt'));
   $('#sb').onclick=toggle;
   $('#cns2').onclick=async()=>{const old=tgList(cur);if(old.includes('doubt'))return;cur={...cur,tg:TG_ORDER.filter(t=>t==='doubt'||old.includes(t))};await RV.put(cur);showCns()};
-  $('#pv').onclick=()=>go(prevI());$('#nx').onclick=()=>go(nextI());
+  $('#pv').onclick=()=>go(prevI());$('#nx').onclick=()=>go(nextI(),1);
   $('#pv').disabled=prevI()<0;$('#nx').disabled=nextI()<0;
   let lp=null;const qa=$('#qa');
   qa.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{navigator.vibrate&&navigator.vibrate(30);padOn=!padOn;showPad()},550)});
@@ -89,7 +89,7 @@ function view(){
   qa.addEventListener('contextmenu',e=>e.preventDefault());
   initPad();showPad();tick();
 }
-function go(i){if(i<0||i>=B.length)return;savePad();location.replace('solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[i].id)+(padOn?'&pad=1':'')+(prac?'&prac=1':''))}
+function go(i,a){if(i<0||i>=B.length)return;savePad();location.replace('solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[i].id)+(padOn?'&pad=1':'')+(prac?'&prac=1':'')+(a?'&auto=1':''))}
 
 /* stopwatch */
 function tick(){$('#time').textContent=fmt(elapsed())}
@@ -179,7 +179,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 RV.open().then(async()=>{
   const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&a.src!=='sol').map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
-  view();RV.start(15000);
+  view();if(auto)toggle();   // arrived via Practice or Next: the stopwatch starts by itself
+  RV.start(15000);
 });
 </script>
 </body>

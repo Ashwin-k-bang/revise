@@ -143,8 +143,8 @@ function build(){
   const syncN=()=>syncCount(tid);
   const edit=id=>location.href='edit.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id);
   let lp=null,fired=false;
-  const go=(id,pad,prac)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'')+(prac?'&prac=1':'');
-  $('#prac').onclick=()=>{const q=B.find(b=>!A.some(a=>a.q===b.id&&a.src!=='sol'));if(q)go(q.id,0,1)};
+  const go=(id,pad,prac,auto)=>location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(id)+(pad?'&pad=1':'')+(prac?'&prac=1':'')+(auto?'&auto=1':'');
+  $('#prac').onclick=()=>{const q=B.find(b=>!A.some(a=>a.q===b.id&&a.src!=='sol'));if(q)go(q.id,0,1,1)};
   const bl=$('#bList');
   bl.addEventListener('pointerdown',e=>{const r=e.target.closest('.qi');if(selMode||!r||e.target.closest('button,.gh'))return;fired=false;
     lp=setTimeout(()=>{fired=true;navigator.vibrate&&navigator.vibrate(30);go(r.dataset.id,1)},550)});
@@ -156,7 +156,7 @@ function build(){
     const m=e.target.closest('button[data-m]');
     if(m){const b=B.find(x=>x.id===m.dataset.id);if(!b)return;
       if(m.dataset.m==='ed')edit(b.id);
-      else if(m.dataset.m==='pr')go(b.id,0);
+      else if(m.dataset.m==='pr')go(b.id,0,0,1);
       else if(confirm('Delete this question and its attempts?')){await RV.del([b.id,...A.filter(a=>a.q===b.id).map(a=>a.id)]);await syncN();load()}
       return}
     const r=e.target.closest('.qi');if(!r)return;if(fired){fired=false;return}edit(r.dataset.id);
