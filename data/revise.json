@@ -4194,7 +4194,7 @@
 {"id":"mxf2905vjtx9l","k":"b","t":"mxf0jgg0ga8xv","text":"My friends / and their family members / have gone to the beach / two days ago.\n(a) have gone to the beach\n(b) My friends\n(c) two days ago\n(d) and their family members","o":[],"a":-1,"x":"","ans":"(a) have gone to the beach","c":1796756199209,"u":1796756199187},
 {"id":"mxf2905vkchrd","k":"b","t":"mxf0jgg0ga8xv","text":"None than you deserve credit for the success of this project.\n(c) None than you\n(a) deserve credit\n(b) for the success\n(d) of this project","o":[],"a":-1,"x":"","ans":"(c) None than you","c":1796756199237,"u":1796756199187},
 {"id":"mxf2905vl09nc","k":"b","t":"mxf0jgg0ga8xv","text":"This is the book whom I wanted to buy.\n(c) whom I\n(a) the book\n(b) wanted to buy.\n(d) This is","o":[],"a":-1,"x":"","ans":"(c) whom I","c":1796756199241,"u":1796756199187},
-{"id":"mxf2905vl5ij0","k":"b","t":"mxf0jgg0ga8xv","text":"The following sentence has been divided into four segments. Identify the segment that contains an adverbial usage error. Mr. Sukesh and / his family / ate the / food greedy.\n(b) food greedy\n(a) his family\n(c) ate the\n(d) Mr. Sukesh and","o":[],"a":-1,"x":"","ans":"(b) food greedy","c":1796756199188,"u":1796756199187},
+{"id":"mxf2905vl5ij0","k":"b","t":"mxf0jgg0ga8xv","text":"The following sentence has been divided into four segments. Identify the segment that contains an adverbial usage error. Mr. Sukesh and / his family / ate the / food greedy.\n(b) food greedy\n(a) his family\n(c) ate the\n(d) Mr. Sukesh and","o":[],"a":-1,"x":"","ans":"(b) food greedy","tg":["mastered"],"c":1796756199188,"u":1797005808380},
 {"id":"mxf2905vleqw6","k":"b","t":"mxf0jgg0ga8xv","text":"Rohit Sharma's century was very acclaimed in the media.\n(a) very acclaimed\n(b) No error\n(c) Rohit Sharma's century\n(d) in the media.","o":[],"a":-1,"x":"","ans":"(a) very acclaimed","c":1796756199232,"u":1796756199187},
 {"id":"mxf2905vlmcsb","k":"b","t":"mxf0jgg0ga8xv","text":"I wanted to buy a candle holder, / but the store didn't have one. / So, I got a cake.\n(a) No error\n(b) I wanted to buy a candle holder\n(c) but the store didn't have one\n(d) So, I got a cake","o":[],"a":-1,"x":"","ans":"(a) No error","c":1796756199252,"u":1796756199187},
 {"id":"mxf2905vmao1d","k":"b","t":"mxf0jgg0ga8xv","text":"We feed the horse oats for a week because it had eaten all the hay.\n(d) We feed the horse oats\n(a) No error\n(b) it had eaten all the hay\n(c) for a week because","o":[],"a":-1,"x":"","ans":"(d) We feed the horse oats","c":1796756199249,"u":1796756199187},
@@ -4918,6 +4918,7 @@
 {"id":"mxj6bd55xe5ff","k":"a","t":"mxalf5m8wjhgv","q":"mxhfw4sw58or2","ms":77241,"sel":-1,"ok":0,"ts":1797004892489,"u":1797004892489},
 {"id":"mxj6d2t3lmu1u","k":"a","t":"mxalf5m8wjhgv","q":"mxhfvw6hz0tz4","ms":55994,"sel":-1,"ok":0,"ts":1797004972407,"u":1797004972407},
 {"id":"mxj6ro6pnzdrz","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v6h2kw","ms":61571,"sel":-1,"ok":0,"ts":1797005653297,"u":1797005653297},
-{"id":"mxj6t3chxgiiq","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v6h2kw","ms":4255,"sel":-1,"ok":0,"ts":1797005719601,"u":1797005719601}
+{"id":"mxj6t3chxgiiq","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v6h2kw","ms":4255,"sel":-1,"ok":0,"ts":1797005719601,"u":1797005719601},
+{"id":"mxj6uzug6z7jv","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vl5ij0","ms":18074,"sel":-1,"ok":0,"ts":1797005808376,"u":1797005808376}
 ]
 }
