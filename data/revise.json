@@ -4065,7 +4065,7 @@
 {"id":"mxdc9x9v7qk74","k":"b","t":"mxalf5m8wjhgv","text":"0.002 is what percent of 0.12?\n(a) 6% (b) $\\frac{5}{3}\\%$ (c) $\\frac{3}{5}\\%$ (d) 5%","o":[],"a":-1,"x":"","ans":"b","xh":1400,"xt":1796652196407,"tg":["mastered"],"c":1796652105906,"u":1797057410957},
 {"id":"mxdc9x9v96z8b","k":"b","t":"mxalf5m8wjhgv","text":"The cost price of an item increased from ₹2,500 to ₹3,000. Find the increase percentage.\n(a) 15% (b) 20% (c) 30% (d) 25%","o":[],"a":-1,"x":"","xh":1400,"xt":1796652276692,"tg":["mastered"],"c":1796652105907,"u":1796709961734},
 {"id":"mxdc9x9vah5oz","k":"b","t":"mxalf5m8wjhgv","text":"A man multiplied a number by $\\frac{8}{5}$ instead of $\\frac{5}{8}$, what is the percentage error in the calculation?\n(a) 124% (b) 162% (c) 156% (d) 100%","o":[],"a":-1,"x":"","xh":1400,"xt":1796654135186,"tg":["time","doubt"],"c":1796652105910,"u":1796710399871},
-{"id":"mxdc9x9vbin72","k":"b","t":"mxalf5m8wjhgv","text":"If 25% of k is 10 less than 1800% of 10, then k is:\n(a) 640 (b) 680 (c) 660 (d) 720","o":[],"a":-1,"x":"","xh":1400,"xt":1796652676713,"c":1796652105908,"u":1796652680681},
+{"id":"mxdc9x9vbin72","k":"b","t":"mxalf5m8wjhgv","text":"If 25% of k is 10 less than 1800% of 10, then k is:\n(a) 640 (b) 680 (c) 660 (d) 720","o":[],"a":-1,"x":"","xh":1400,"xt":1796652676713,"tg":["time"],"c":1796652105908,"u":1797057473713},
 {"id":"mxdc9x9vhg6ix","k":"b","t":"mxalf5m8wjhgv","text":"A fraction $\\frac{4}{5}$ is changed to $\\frac{5}{6}$. How much percentage change is done in the fraction?\n(a) 4.73% (b) 4.71% (c) 4.17% (d) 4.37%","o":[],"a":-1,"x":"","xh":2100,"xt":1796653405016,"c":1796652105909,"u":1796653940986},
 {"id":"mxdcbv3v8umkl","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9v7qk74","ms":0,"sel":-1,"ok":0,"ts":1796652196411,"src":"sol","u":1796652196411},
 {"id":"mxdcdl1zz7f05","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9v96z8b","ms":0,"sel":-1,"ok":0,"ts":1796652276695,"src":"sol","u":1796652276695},
@@ -4939,6 +4939,7 @@
 {"id":"mxk1jtflacq7n","k":"a","t":"mxalf5m8wjhgv","q":"mxdaiv9l618v5","ms":52693,"sel":-1,"ok":0,"ts":1797057354945,"u":1797057354945},
 {"id":"mxk1kixasoe3e","k":"a","t":"mxalf5m8wjhgv","q":"mxdaiv9lccj2o","ms":11450,"sel":-1,"ok":0,"ts":1797057387982,"u":1797057387982},
 {"id":"mxk1l0ndiek6o","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9v7qk74","ms":18621,"sel":-1,"ok":0,"ts":1797057410953,"u":1797057410953},
-{"id":"mxk1ld1srjnrs","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9v96z8b","ms":10126,"sel":-1,"ok":0,"ts":1797057427024,"u":1797057427024}
+{"id":"mxk1ld1srjnrs","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9v96z8b","ms":10126,"sel":-1,"ok":0,"ts":1797057427024,"u":1797057427024},
+{"id":"mxk1md2n2wmxf","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9vbin72","ms":43934,"sel":-1,"ok":0,"ts":1797057473711,"u":1797057473711}
 ]
 }
