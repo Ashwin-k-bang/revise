@@ -44,7 +44,7 @@ dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{margin:0 0 6px}
 .tgrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}.tgc{border:2px solid;border-radius:999px;padding:2px 10px;font-weight:700;background:var(--card)}
-.ed textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:60px;resize:vertical}.ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}.ed .tgs{display:flex;gap:8px;flex-wrap:wrap}.ed .tgs button{border:2px solid;border-radius:999px;font-weight:600;padding:6px 14px}
+#qt textarea,.ed textarea{-webkit-user-select:text;user-select:text}#qt textarea{font-size:19px;min-height:40px}.ed textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:60px;resize:vertical}.ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}.ed .tgs{display:flex;gap:8px;flex-wrap:wrap}.ed .tgs button{border:2px solid;border-radius:999px;font-weight:600;padding:6px 14px}
 .dr{display:flex;gap:10px;margin-top:14px}.dr button{flex:1;padding:12px}
 #mi{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;pointer-events:none;padding:6px 12px;border-radius:999px;background:rgba(23,48,45,.4);color:#fff;font-size:13px;font-weight:600;opacity:.7}
 </style>
@@ -77,12 +77,11 @@ function view(){
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
   <div id="pad" hidden><div class="tools"><button id="pen" class="on" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button id="era" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
   <div id="ans" hidden></div>
-  <div id="edw" hidden><button id="edb" style="width:100%">✎ Edit question, solution &amp; tags</button><div id="edp" class="ed" hidden></div></div>
-  <div id="cw" hidden><div class="tgrow" id="ctg" style="margin-bottom:8px"></div><button id="cns2">CNS (tag as Doubt)</button></div>
+  <div id="cw" hidden><div class="tgrow" id="ctg" style="margin-bottom:8px"></div><button id="cns2">CNS (tag as Doubt)</button><button id="sv2" class="pri" hidden style="width:100%;margin-top:8px">Save changes</button></div>
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
   $('#qt').textContent=b.text||'';window.RVMath&&RVMath.render($('#qt'));
-  $('#sb').onclick=toggle;$('#edb').onclick=openEd;
-  $('#cns2').onclick=async()=>{const old=tgList(cur);if(old.includes('doubt'))return;cur={...cur,tg:TG_ORDER.filter(t=>t==='doubt'||old.includes(t))};await RV.put(cur);showCns()};
+  $('#sb').onclick=toggle;
+  $('#cns2').onclick=async()=>{const old=tgList(cur);if(old.includes('doubt'))return;cur={...cur,tg:TG_ORDER.filter(t=>t==='doubt'||old.includes(t))};edTg=TG_ORDER.filter(t=>t==='doubt'||edTg.includes(t));await RV.put(cur);showCns();chk()};
   $('#pv').onclick=()=>go(prevI());$('#nx').onclick=()=>go(nextI(),1);
   $('#pv').disabled=prevI()<0;$('#nx').disabled=nextI()<0;
   let lp=null;const qa=$('#qa');
@@ -105,27 +104,27 @@ function toggle(){
 $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
 /* after recording: CNS button under the solution adds the Doubt tag later */
 const tgHtml=b=>{const l=tgList(b);return'<span>Tags:</span>'+(l.length?l.map(t=>`<span class="tgc" style="color:${TG_COL[t]};border-color:${TG_COL[t]}">${TG_NAME[t]}</span>`).join(''):'<span>none yet</span>')};
-function showCns(){$('#ctg')&&($('#ctg').innerHTML=tgHtml(cur));const w=$('#cw'),b=$('#cns2');if(!w)return;w.hidden=false;const has=tgList(cur).includes('doubt');b.disabled=has;b.textContent=has?'Tagged Doubt \u2713':'CNS (tag as Doubt)'}
-let recMsg='';
-function paintAns(){const b=cur,a=$('#ans');a.hidden=false;
-  a.textContent='Attempt recorded.'+recMsg+(b.ans?'\n\nAnswer: '+b.ans:'')+(b.x?'\n\nSolution:\n'+b.x:'');
-  if(prac&&nextI()<0)a.textContent+='\n\nThat was the last unattempted question.';
-  window.RVMath&&RVMath.render(a);
-  if(b.xi){const i=new Image();i.src=b.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';a.appendChild(i)}}
-function openEd(){const p=$('#edp');let tg=tgList(cur);
-  p.innerHTML='<label>Question</label><textarea id="eQ"></textarea><label>Answer</label><textarea id="eA"></textarea><label>Solution</label><textarea id="eX" style="min-height:120px"></textarea><label>Tags</label><div class="tgs" id="eT"></div><div class="dr"><button id="eC">Cancel</button><button id="eS" class="pri">Save</button></div>';
+function showCns(){renderTg();const w=$('#cw'),b=$('#cns2');if(!w)return;w.hidden=false;const has=tgList(cur).includes('doubt');b.disabled=has;b.textContent=has?'Tagged Doubt \u2713':'CNS (tag as Doubt)'}
+let recMsg='',edTg=[];
+const fitT=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+function renderTg(){const c=$('#ctg');if(!c)return;c.innerHTML='<span>Tags:</span>'+TG_ORDER.map(t=>{const on=edTg.includes(t);return `<button type="button" class="tgc" data-t="${t}" style="color:${on?'#fff':TG_COL[t]};border-color:${TG_COL[t]};background:${on?TG_COL[t]:'var(--card)'}">${TG_NAME[t]}</button>`}).join('')}
+function edDirty(){return $('#eQ').value.trim()!==(cur.text||'')||$('#eA').value.trim()!==(cur.ans||'')||$('#eX').value.trim()!==(cur.x||'')||edTg.join()!==tgList(cur).join()}
+const chk=()=>{const b=$('#sv2');if(b)b.hidden=!edDirty()};
+function buildEd(){const a=$('#ans');a.hidden=false;
+  a.innerHTML='<div id="rm"></div><div class="ed"><label>Answer</label><textarea id="eA"></textarea><label>Solution</label><textarea id="eX" style="min-height:70px"></textarea></div><div id="xim"></div>';
+  $('#rm').textContent='Attempt recorded.'+recMsg+((prac&&nextI()<0)?'\n\nThat was the last unattempted question.':'');
+  $('#qt').innerHTML='<textarea id="eQ"></textarea>';
   $('#eQ').value=cur.text||'';$('#eA').value=cur.ans||'';$('#eX').value=cur.x||'';
-  const paint=()=>{$('#eT').innerHTML=TG_ORDER.map(t=>`<button type="button" data-t="${t}" style="color:${tg.includes(t)?'#fff':TG_COL[t]};border-color:${TG_COL[t]};background:${tg.includes(t)?TG_COL[t]:'var(--card)'}">${TG_NAME[t]}</button>`).join('')};
-  paint();
-  $('#eT').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t;tg=tg.includes(t)?tg.filter(x=>x!==t):TG_ORDER.filter(x=>tg.includes(x)||x===t);paint()};
-  $('#eC').onclick=()=>{p.hidden=true;$('#edb').hidden=false};
-  $('#eS').onclick=async()=>{const text=$('#eQ').value.trim();if(!text&&!cur.img){alert('The question cannot be empty.');return}
+  if(cur.xi){const i=new Image();i.src=cur.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#xim').appendChild(i)}
+  ['eQ','eA','eX'].forEach(id=>{const t=$('#'+id);fitT(t);t.addEventListener('input',()=>{fitT(t);chk()});t.addEventListener('pointerdown',e=>e.stopPropagation())});
+  renderTg();$('#ctg').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;const t=b.dataset.t;edTg=edTg.includes(t)?edTg.filter(x=>x!==t):TG_ORDER.filter(x=>edTg.includes(x)||x===t);renderTg();chk()};
+  $('#sv2').onclick=async()=>{const text=$('#eQ').value.trim();if(!text&&!cur.img){alert('The question cannot be empty.');return}
     const had=cur.x||cur.xi,rec={...cur,text:text.slice(0,4000),ans:$('#eA').value.trim().slice(0,2000),x:$('#eX').value.trim().slice(0,4000)};
-    if(tg.length)rec.tg=TG_ORDER.filter(t=>tg.includes(t));else delete rec.tg;
+    if(edTg.length)rec.tg=[...edTg];else delete rec.tg;
     if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
     await RV.put(rec);if((rec.x||rec.xi)&&!had)await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});
-    cur=rec;B[idx]=rec;$('#qt').textContent=cur.text||'';window.RVMath&&RVMath.render($('#qt'));paintAns();showCns();p.hidden=true;$('#edb').hidden=false};
-  p.hidden=false;$('#edb').hidden=true;p.scrollIntoView({behavior:'smooth',block:'nearest'})}
+    cur=rec;B[idx]=rec;showCns();chk()};
+  chk()}
 const doRec=async cns=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
   await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
@@ -134,8 +133,8 @@ const doRec=async cns=>{
   const keep=add==='mastered'?old.filter(t=>t!=='time'):old,dropped=keep.length!==old.length;
   if(add&&(!old.includes(add)||dropped)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||keep.includes(t))};await RV.put(cur);
     tagMsg=(old.includes(add)?'':'\n\nTagged: '+TG_NAME[add])+(dropped?(old.includes(add)?'\n\n':'\n')+'Removed: '+TG_NAME.time:'')}
-  shown=true;$('#sb').disabled=true;showCns();
-  recMsg=tagMsg;paintAns();$('#edw').hidden=false;
+  shown=true;$('#sb').disabled=true;edTg=tgList(cur);showCns();
+  recMsg=tagMsg;buildEd();
 };
 $('#rec').onclick=()=>doRec(false);$('#cns').onclick=()=>doRec(true);
 /* writing pad */
