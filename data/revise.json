@@ -4074,7 +4074,7 @@
 {"id":"mxddhf2tnc6n4","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9vah5oz","ms":0,"sel":-1,"ok":0,"ts":1796654135189,"src":"sol","u":1796654135189},
 {"id":"mxddqavy2ln9j","k":"b","t":"mxalf5m8wjhgv","text":"A number when increased by $57\\frac{1}{2}\\%$, gives 378. The number is:\n(a) 240 (b) 200 (c) 400 (d) 100","o":[],"a":-1,"x":"","xh":1400,"xt":1796655834602,"tg":["time"],"c":1796654549665,"u":1796711587085},
 {"id":"mxddqavyj288m","k":"b","t":"mxalf5m8wjhgv","text":"A number increased by $12\\frac{1}{2}\\%$ given 99 as result. The number is?\n(a) 88 (b) 70 (c) 90 (d) 100","o":[],"a":-1,"x":"","xh":1400,"xt":1796655684510,"tg":["mastered"],"c":1796654549664,"u":1796711527142},
-{"id":"mxddqavys36p7","k":"b","t":"mxalf5m8wjhgv","text":"P's salary is 30% of Q's salary and Q's salary is 20% of R's salary. What percentage of R's salary is P's salary?\n(a) 5% (b) 6% (c) 8% (d) 10%","o":[],"a":-1,"x":"","xh":1400,"xt":1796654912571,"tg":["time"],"c":1796654549662,"u":1796710515667},
+{"id":"mxddqavys36p7","k":"b","t":"mxalf5m8wjhgv","text":"P's salary is 30% of Q's salary and Q's salary is 20% of R's salary. What percentage of R's salary is P's salary?\n(a) 5% (b) 6% (c) 8% (d) 10%","o":[],"a":-1,"x":"","xh":1400,"xt":1796654912571,"tg":["time","doubt"],"c":1796654549662,"u":1797057685850},
 {"id":"mxddqavytgqvq","k":"b","t":"mxalf5m8wjhgv","text":"A number was mistakenly increased by 25% instead of decreased by 20%. By what percent is the final result more than the CORRECT value?\n(a) 56.25% (b) 50.5% (c) 45% (d) 60.25%","o":[],"a":-1,"x":"","xh":1400,"xt":1796654676601,"tg":["time"],"c":1796654549661,"u":1796710453897},
 {"id":"mxddqavyya4xn","k":"b","t":"mxalf5m8wjhgv","text":"A is 20% more than B. B is 30% more than C. C is 10% less than D. D is 30% less than E. By how much percentage is A more/less than E?\n(a) 1.72% less (b) 1.72% more (c) 1.86% less (d) 1.86% more","o":[],"a":-1,"x":"","xh":1400,"xt":1796655406895,"tg":["time"],"c":1796654549663,"u":1796710611145},
 {"id":"mxddt0u7s0u0b","k":"a","t":"mxalf5m8wjhgv","q":"mxddqavytgqvq","ms":0,"sel":-1,"ok":0,"ts":1796654676607,"src":"sol","u":1796654676607},
@@ -4943,6 +4943,7 @@
 {"id":"mxk1md2n2wmxf","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9vbin72","ms":43934,"sel":-1,"ok":0,"ts":1797057473711,"u":1797057473711},
 {"id":"mxk1mzgmqgf4n","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9vhg6ix","ms":25413,"sel":-1,"ok":0,"ts":1797057502726,"u":1797057502726},
 {"id":"mxk1nqdp79izd","k":"a","t":"mxalf5m8wjhgv","q":"mxdc9x9vah5oz","ms":30608,"sel":-1,"ok":0,"ts":1797057537613,"u":1797057537613},
-{"id":"mxk1pmkp4n473","k":"a","t":"mxalf5m8wjhgv","q":"mxddqavytgqvq","ms":58998,"sel":-1,"ok":0,"ts":1797057625993,"u":1797057625993}
+{"id":"mxk1pmkp4n473","k":"a","t":"mxalf5m8wjhgv","q":"mxddqavytgqvq","ms":58998,"sel":-1,"ok":0,"ts":1797057625993,"u":1797057625993},
+{"id":"mxk1qwrcpxi67","k":"a","t":"mxalf5m8wjhgv","q":"mxddqavys36p7","ms":42157,"sel":-1,"ok":0,"ts":1797057685848,"u":1797057685848}
 ]
 }
