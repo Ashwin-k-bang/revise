@@ -4041,7 +4041,7 @@
 {"id":"mxd8yf172vi7o","k":"b","t":"mxalf5m8wjhgv","text":"Which of the following is the least?\n(a) 18% of 450 (b) 20% of 380 (c) 25% of 360 (d) 30% of 240","o":[],"a":-1,"x":"","ans":"d","xh":1400,"xt":1796646634033,"tg":["time"],"c":1796646530204,"u":1797056843603},
 {"id":"mxd90n5hh0men","k":"a","t":"mxalf5m8wjhgv","q":"mxd8yf172vi7o","ms":0,"sel":-1,"ok":0,"ts":1796646634037,"src":"sol","u":1796646634037},
 {"id":"mxd920dlkrm14","k":"b","t":"mxalf5m8wjhgv","text":"If 60% of a number is 48, what is the number?\n\n(a) 70 (b) 75 (c) 80 (d) 85","o":[],"a":-1,"x":"","ans":"3","xh":1400,"xt":1796647335465,"tg":["mastered"],"c":1796646697833,"u":1797056865354},
-{"id":"mxd94l6zcu9nv","k":"b","t":"mxalf5m8wjhgv","text":"3. Evaluate: $80\\%$ of $350 - 37\\left(\\frac{1}{2}\\right)\\%$ of $160 + 11\\%$ of $500$ \n(a) 225 (b) 250 (c) 275 (d) 300","o":[],"a":-1,"x":"","xh":2100,"xt":1796647660679,"c":1796646818123,"u":1796648137811},
+{"id":"mxd94l6zcu9nv","k":"b","t":"mxalf5m8wjhgv","text":"3. Evaluate: $80\\%$ of $350 - 37\\left(\\frac{1}{2}\\right)\\%$ of $160 + 11\\%$ of $500$ \n(a) 225 (b) 250 (c) 275 (d) 300","o":[],"a":-1,"x":"","xh":2100,"xt":1796647660679,"tg":["time"],"c":1796646818123,"u":1797056938673},
 {"id":"mxd968krw0vdh","k":"b","t":"mxalf5m8wjhgv","text":"4. $62\\frac{1}{2}\\%$ of a number exceeds $25\\%$ of the same number by 15. What is the number?\n(a) 40 (b) 50 (c) 60 (d) 70","o":[],"a":-1,"x":"","ans":"a","xh":1400,"xt":1796648381184,"c":1796646895083,"u":1796648516100},
 {"id":"mxd9756s9p7p7","k":"b","t":"mxalf5m8wjhgv","text":"The value of $17\\frac{1}{2}\\%$ of $3\\frac{1}{4}\\%$ of $33\\frac{1}{3}\\%$ of 7200 is:\n(a) 7.65 (b) 11.68 (c) 13.65 (d) 9.65","o":[],"a":-1,"x":"","ans":"b","xh":1400,"xt":1796648747732,"tg":["time"],"c":1796646937348,"u":1796709626224},
 {"id":"mxd999u88p4g3","k":"b","t":"mxalf5m8wjhgv","text":"The sum of 25% of a number and 40% of the same number is 325. What is 120% of that number?\n(a) 500 (b) 550 (c) 600 (d) 650","o":[],"a":-1,"x":"","ans":"c","xh":1400,"xt":1796648866284,"c":1796647036688,"u":1796648895473},
@@ -4928,6 +4928,7 @@
 {"id":"mxk17kupr3c3s","k":"a","t":"mxalf5m8wjhgv","q":"mxd8tgsp5dc73","ms":8278,"sel":-1,"ok":0,"ts":1797056783953,"u":1797056783953},
 {"id":"mxk17unvjaq52","k":"a","t":"mxalf5m8wjhgv","q":"mxd8t74j1two1","ms":9985,"sel":-1,"ok":0,"ts":1797056796667,"u":1797056796667},
 {"id":"mxk18uvkvckg3","k":"a","t":"mxalf5m8wjhgv","q":"mxd8yf172vi7o","ms":43063,"sel":-1,"ok":0,"ts":1797056843600,"u":1797056843600},
-{"id":"mxk19bnsgyqei","k":"a","t":"mxalf5m8wjhgv","q":"mxd920dlkrm14","ms":15271,"sel":-1,"ok":0,"ts":1797056865352,"u":1797056865352}
+{"id":"mxk19bnsgyqei","k":"a","t":"mxalf5m8wjhgv","q":"mxd920dlkrm14","ms":15271,"sel":-1,"ok":0,"ts":1797056865352,"u":1797056865352},
+{"id":"mxk1aw8eureu0","k":"a","t":"mxalf5m8wjhgv","q":"mxd94l6zcu9nv","ms":70613,"sel":-1,"ok":0,"ts":1797056938670,"u":1797056938670}
 ]
 }
