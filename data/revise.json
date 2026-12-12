@@ -4221,7 +4221,7 @@
 {"id":"mxf2905vx95p3","k":"b","t":"mxf0jgg0ga8xv","text":"Generally, a cycle has an seat and handle along with two pedals and a bell, sometimes a carrier too.\n(a) a bell, sometimes a carrier too.\n(b) with two pedals and\n(c) seat and handle along\n(d) Generally, a cycle has an","o":[],"a":-1,"x":"","ans":"(d) Generally, a cycle has an","c":1796756199221,"u":1797007398050},
 {"id":"mxf2905vxmmww","k":"b","t":"mxf0jgg0ga8xv","text":"She will have participate / in the dance competition / by the time her father / returns from the tour.\n(a) in the dance competition\n(b) by the time her father\n(c) She will have participate\n(d) returns from the tour","o":[],"a":-1,"x":"","ans":"(c) She will have participate","c":1796756199250,"u":1797007398050},
 {"id":"mxf2905vxnbq1","k":"b","t":"mxf0jgg0ga8xv","text":"Identify the INCORRECT section of the given sentence. Four people / were / witnesses of / that event.\n(a) witnesses of\n(b) that event.\n(c) were\n(d) Four people","o":[],"a":-1,"x":"","ans":"(a) witnesses of","c":1796756199217,"u":1796756199187},
-{"id":"mxf2905vyhom3","k":"b","t":"mxf0jgg0ga8xv","text":"When Ramu was working / as a clerk, / he asked me money.\n(a) No error\n(b) he asked me money\n(c) as a clerk\n(d) When Ramu was working","o":[],"a":-1,"x":"","ans":"(b) he asked me money","tg":["mastered"],"c":1796756199193,"u":1797074713415},
+{"id":"mxf2905vyhom3","k":"b","t":"mxf0jgg0ga8xv","text":"When Ramu was working / as a clerk, / he asked me money.\n(a) No error\n(b) he asked me money\n(c) as a clerk\n(d) When Ramu was working","o":[],"a":-1,"x":"","ans":"(b) he asked me money","tg":["doubt","mastered"],"c":1796756199193,"u":1797075022635},
 {"id":"mxf2905vyskkp","k":"b","t":"mxf0jgg0ga8xv","text":"For the past / three years, / my uncle is / away from home\n(a) three years,\n(b) away from home.\n(c) For the past\n(d) my uncle is","o":[],"a":-1,"x":"","ans":"(d) my uncle is","c":1796756199200,"u":1797007398050},
 {"id":"mxf2905vzf1q2","k":"b","t":"mxf0jgg0ga8xv","text":"The sons of the old farmer / fell off after their father / breathed his last / in the village.\n(a) breathed his last\n(b) fell off after their father\n(c) The sons of the old farmer\n(d) in the village.","o":[],"a":-1,"x":"","ans":"(b) fell off after their father","c":1796756199196,"u":1797007398050},
 {"id":"mxf29abl0acok","k":"b","t":"mxf0jgg0ga8xv","text":"Since childhood, Monty / ate his food / fast and he / will not change.\n(a) ate his food\n(b) will not change\n(c) Since childhood, Monty\n(d) fast and he","o":[],"a":-1,"x":"","ans":"(a) ate his food","c":1796756212373,"u":1796756212354},
@@ -5004,6 +5004,8 @@
 {"id":"mxkbo1ac0lldv","k":"a","t":"mxalf5m8wjhgv","q":"mxalndtls5eth","ms":8519,"sel":-1,"ok":0,"ts":1797074347908,"u":1797074347908},
 {"id":"mxkbownntm624","k":"a","t":"mxalf5m8wjhgv","q":"mxhfx269esalw","ms":33189,"sel":-1,"ok":0,"ts":1797074388563,"u":1797074388563},
 {"id":"mxkbtk7ttvxov","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v54skh","ms":12898,"sel":-1,"ok":0,"ts":1797074605721,"u":1797074605721},
-{"id":"mxkbvvb8o1mah","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vyhom3","ms":11829,"sel":-1,"ok":0,"ts":1797074713412,"u":1797074713412}
+{"id":"mxkbvvb8o1mah","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vyhom3","ms":11829,"sel":-1,"ok":0,"ts":1797074713412,"u":1797074713412},
+{"id":"mxkc1vzrc1r3s","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vyhom3","ms":5389,"sel":-1,"ok":0,"ts":1797074994231,"u":1797074994231},
+{"id":"mxkc2hwnhgprp","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vyhom3","ms":1236,"sel":-1,"ok":0,"ts":1797075022631,"u":1797075022631}
 ]
 }
