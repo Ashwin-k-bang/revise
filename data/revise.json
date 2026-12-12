@@ -4032,10 +4032,10 @@
 {"id":"mxbj1bjvwab1t","k":"b","t":"mxbfdgd8k0ufo","text":"AB is a chord of a circle with centre O. C is a point on the circle in the minor sector. If $\\angle ABO = 50^\\circ$, then what is the degree measure of $\\angle ACB$?\n(1) 100° (2) 130° (3) 110° (4) 140°","o":[],"a":-1,"x":"","ans":"(4) 140°","c":1796542529501,"u":1796542529467},
 {"id":"mxbj1bjvwvnxn","k":"b","t":"mxbfdgd8k0ufo","text":"If triangles ABC and PQR are both isosceles with AB = AC and PQ = PR, respectively. If also AB = PQ and BC = QR and angle B = 50°, then what is the measure of angle R?\n(1) 50° (2) 80° (3) 90° (4) 60°","o":[],"a":-1,"x":"","ans":"(1) 50°","c":1796542529533,"u":1796542529467},
 {"id":"mxd7lifpzyj82","k":"n","t":"mxalf5m8wjhgv","h":7000,"c":1796644248469,"u":1796892837047},
-{"id":"mxd8ni4n2m4mf","k":"b","t":"mxalf5m8wjhgv","text":"60% of 400","o":[],"a":-1,"x":"","xh":1400,"xt":1796646251850,"c":1796646020999,"u":1796646255801},
+{"id":"mxd8ni4n2m4mf","k":"b","t":"mxalf5m8wjhgv","text":"60% of 400","o":[],"a":-1,"x":"","xh":1400,"xt":1796646251850,"tg":["mastered"],"c":1796646020999,"u":1797056772592},
 {"id":"mxd8sg9e3ylfk","k":"a","t":"mxalf5m8wjhgv","q":"mxd8ni4n2m4mf","ms":0,"sel":-1,"ok":0,"ts":1796646251858,"src":"sol","u":1796646251858},
 {"id":"mxd8t74j1two1","k":"b","t":"mxalf5m8wjhgv","text":"35% of 320","o":[],"a":-1,"x":"","xh":1400,"xt":1796646420533,"c":1796646286675,"u":1796646425020},
-{"id":"mxd8tgsp5dc73","k":"b","t":"mxalf5m8wjhgv","text":"2.5% of 600","o":[],"a":-1,"x":"","xh":1400,"xt":1796646357090,"c":1796646299209,"u":1796646359161},
+{"id":"mxd8tgsp5dc73","k":"b","t":"mxalf5m8wjhgv","text":"2.5% of 600","o":[],"a":-1,"x":"","xh":1400,"xt":1796646357090,"tg":["mastered"],"c":1796646299209,"u":1797056783955},
 {"id":"mxd8upgl2yx02","k":"a","t":"mxalf5m8wjhgv","q":"mxd8tgsp5dc73","ms":0,"sel":-1,"ok":0,"ts":1796646357093,"src":"sol","u":1796646357093},
 {"id":"mxd8w2exufttk","k":"a","t":"mxalf5m8wjhgv","q":"mxd8t74j1two1","ms":0,"sel":-1,"ok":0,"ts":1796646420537,"src":"sol","u":1796646420537},
 {"id":"mxd8yf172vi7o","k":"b","t":"mxalf5m8wjhgv","text":"Which of the following is the least?\n(a) 18% of 450 (b) 20% of 380 (c) 25% of 360 (d) 30% of 240","o":[],"a":-1,"x":"","ans":"d","xh":1400,"xt":1796646634033,"c":1796646530204,"u":1796646644782},
@@ -4923,6 +4923,8 @@
 {"id":"mxj6vbtce2hzp","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vgblwg","ms":10266,"sel":-1,"ok":0,"ts":1797005823888,"u":1797005823888},
 {"id":"mxj6vjt3myqga","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v7n7v2","ms":7059,"sel":-1,"ok":0,"ts":1797005834247,"u":1797005834247},
 {"id":"mxj6vu2i9zzjz","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vfh0ln","ms":10042,"sel":-1,"ok":0,"ts":1797005847546,"u":1797005847546},
-{"id":"mxj6xiz5f4usd","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v54skh","ms":20623,"sel":-1,"ok":0,"ts":1797005926481,"u":1797005926481}
+{"id":"mxj6xiz5f4usd","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v54skh","ms":20623,"sel":-1,"ok":0,"ts":1797005926481,"u":1797005926481},
+{"id":"mxk17c2scc2h6","k":"a","t":"mxalf5m8wjhgv","q":"mxd8ni4n2m4mf","ms":5507,"sel":-1,"ok":0,"ts":1797056772580,"u":1797056772580},
+{"id":"mxk17kupr3c3s","k":"a","t":"mxalf5m8wjhgv","q":"mxd8tgsp5dc73","ms":8278,"sel":-1,"ok":0,"ts":1797056783953,"u":1797056783953}
 ]
 }
