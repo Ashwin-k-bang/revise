@@ -4741,7 +4741,7 @@
 {"id":"mxfsyqe2go8l2","k":"b","t":"mxalf5m8wjhgv","text":"When the price of an item was reduced by 20%, its sale increased by x%. If there is an increase of 25% in receipt of the revenue, then the value of x is:\n(a) 55.35 (b) 57.75 (c) 56.25 (d) 54.35","o":[],"a":-1,"x":"","xh":1400,"xt":1796802429708,"tg":["time","doubt"],"c":1796801069595,"u":1797065717644},
 {"id":"mxfsyqe2z2t0s","del":true,"u":1796801821030},
 {"id":"mxfsyqe2zayrb","del":true,"u":1796801825977},
-{"id":"mxfsyqe2zy3d8","k":"b","t":"mxalf5m8wjhgv","text":"The price of oil is increased successively by 50% and then by 40%. What is the equivalent single percentage increase?\n(a) 90% (b) 110% (c) 75% (d) 100%","o":[],"a":-1,"x":"","xh":1400,"xt":1796803679032,"c":1796801069596,"u":1796803679032},
+{"id":"mxfsyqe2zy3d8","k":"b","t":"mxalf5m8wjhgv","text":"The price of oil is increased successively by 50% and then by 40%. What is the equivalent single percentage increase?\n(a) 90% (b) 110% (c) 75% (d) 100%","o":[],"a":-1,"x":"","xh":1400,"xt":1796803679032,"tg":["mastered"],"c":1796801069596,"u":1797065872747},
 {"id":"mxft01395zqyv","del":true,"u":1796801337389},
 {"id":"mxft0139bcngu","del":true,"u":1796801334520},
 {"id":"mxft0139ory40","del":true,"u":1796801332687},
@@ -4968,6 +4968,7 @@
 {"id":"mxk6ddapprwcw","k":"a","t":"mxalf5m8wjhgv","q":"mxeljxp3wy7fs","ms":38235,"sel":-1,"ok":0,"ts":1797065452177,"u":1797065452177},
 {"id":"mxk6fxtf5wsvr","k":"a","t":"mxalf5m8wjhgv","q":"mxeljxp4ft9oz","ms":93419,"sel":-1,"ok":0,"ts":1797065572083,"u":1797065572083},
 {"id":"mxk6idvzfzjay","k":"a","t":"mxalf5m8wjhgv","q":"mxfsyqe2go8l2","ms":81576,"sel":-1,"ok":0,"ts":1797065686223,"u":1797065686223},
-{"id":"mxk6klmxtmpnq","k":"a","t":"mxalf5m8wjhgv","q":"mxftrqc1edh29","ms":68613,"sel":-1,"ok":0,"ts":1797065789578,"u":1797065789578}
+{"id":"mxk6klmxtmpnq","k":"a","t":"mxalf5m8wjhgv","q":"mxftrqc1edh29","ms":68613,"sel":-1,"ok":0,"ts":1797065789578,"u":1797065789578},
+{"id":"mxk6mdt4d0r0i","k":"a","t":"mxalf5m8wjhgv","q":"mxfsyqe2zy3d8","ms":16198,"sel":-1,"ok":0,"ts":1797065872744,"u":1797065872744}
 ]
 }
