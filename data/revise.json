@@ -4152,7 +4152,7 @@
 {"id":"mxeltmf95ytj6","k":"a","t":"mxalf5m8wjhgv","q":"mxeljxp4ft9oz","ms":0,"sel":-1,"ok":0,"ts":1796728607685,"src":"sol","u":1796728607685},
 {"id":"mxf0jb0he9vq0","k":"s","name":"English","c":1796753320577,"u":1796753320577},
 {"id":"mxf0jgg0ga8xv","k":"t","name":"Spot the error","n":586,"s":"mxf0jb0he9vq0","c":1796753327616,"u":1796758185786},
-{"id":"mxf2905v0fm73","k":"b","t":"mxf0jgg0ga8xv","text":"Mr. Prabhakar was first man to arrive at the venue.\n(a) to arrive\n(b) at the venue\n(c) was first man\n(d) Mr. Prabhakar","o":[],"a":-1,"x":"","ans":"(c) was first man","c":1796756199202,"u":1797007398050},
+{"id":"mxf2905v0fm73","k":"b","t":"mxf0jgg0ga8xv","text":"Mr. Prabhakar was first man to arrive at the venue.\n(a) to arrive\n(b) at the venue\n(c) was first man\n(d) Mr. Prabhakar","o":[],"a":-1,"x":"","ans":"(c) was first man\n\nCorrection: Was the first man.","c":1796756199202,"u":1797076320489},
 {"id":"mxf2905v0vvxz","k":"b","t":"mxf0jgg0ga8xv","text":"Everyone should respect those parents, teachers, and elders.\n(a) and elders.\n(b) parents, teachers,\n(c) respect those\n(d) Everyone should","o":[],"a":-1,"x":"","ans":"(c) respect those","c":1796756199242,"u":1797007398050},
 {"id":"mxf2905v1ixge","k":"b","t":"mxf0jgg0ga8xv","text":"Let us work out the details of our endeavour, shouldn't we?\n(a) the details of\n(b) shouldn't we\n(c) our endeavour\n(d) Let us work out","o":[],"a":-1,"x":"","ans":"(b) shouldn't we","c":1796756199240,"u":1797007398050},
 {"id":"mxf2905v20yq8","k":"b","t":"mxf0jgg0ga8xv","text":"Raveena has made / up her mind to / carried minimum / luggage with her.\n(a) luggage with her\n(b) carried minimum\n(c) Raveena has made\n(d) up her mind to","o":[],"a":-1,"x":"","ans":"(b) carried minimum","tg":["mastered"],"c":1796756199199,"u":1797075991082},
@@ -5017,6 +5017,7 @@
 {"id":"mxkcn95tivslj","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v20yq8","ms":13344,"sel":-1,"ok":0,"ts":1797075991073,"u":1797075991073},
 {"id":"mxkcp14bhzwvm","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vyskkp","ms":16573,"sel":-1,"ok":0,"ts":1797076073963,"u":1797076073963},
 {"id":"mxkcsp924ookd","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v466jx","ms":15042,"sel":-1,"ok":0,"ts":1797076245206,"u":1797076245206},
-{"id":"mxkctiq6z8qvj","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v0fm73","ms":22501,"sel":-1,"ok":0,"ts":1797076283406,"u":1797076283406}
+{"id":"mxkctiq6z8qvj","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v0fm73","ms":22501,"sel":-1,"ok":0,"ts":1797076283406,"u":1797076283406},
+{"id":"mxkcux7peq1v2","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vtqd0n","ms":24913,"sel":-1,"ok":0,"ts":1797076348837,"u":1797076348837}
 ]
 }
