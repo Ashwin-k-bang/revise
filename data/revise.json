@@ -28,7 +28,7 @@
 {"id":"mvy54y0kv8qek","del":true,"u":1796356792712},
 {"id":"mvy5510crmh7f","del":true,"u":1796356797342},
 {"id":"mvy5570j0upa6","del":true,"u":1796356806985},
-{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":276,"c":1793556360428,"u":1796297683828},
+{"id":"mvy55crw4rjuf","k":"t","name":"Average","n":277,"c":1793556360428,"u":1797152523212},
 {"id":"mvy55lo9jlj9t","del":true,"u":1796356820056},
 {"id":"mvy560cffw05l","del":true,"u":1796356824334},
 {"id":"mvy56b5q4kwpu","del":true,"u":1796356889636},
@@ -5023,6 +5023,7 @@
 {"id":"mxkcy190i3jo3","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v52h45","ms":8901,"sel":-1,"ok":0,"ts":1797076494036,"u":1797076494036},
 {"id":"mxkcz7rpgmdoy","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vqau8f","ms":29693,"sel":-1,"ok":0,"ts":1797076549141,"u":1797076549141},
 {"id":"mxkd0aeo5f9jh","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vnixk6","ms":24917,"sel":-1,"ok":0,"ts":1797076599216,"u":1797076599216},
-{"id":"mxkd18mt0vkql","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v3vr6i","ms":21884,"sel":-1,"ok":0,"ts":1797076643573,"u":1797076643573}
+{"id":"mxkd18mt0vkql","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v3vr6i","ms":21884,"sel":-1,"ok":0,"ts":1797076643573,"u":1797076643573},
+{"id":"mxlm7ll7f9oyu","k":"b","t":"mvy55crw4rjuf","text":"A student's marks were incorrectly entered as 94 instead of 69. Due to this error, the average marks of the class got increased by 1.25. What is the number of students in the class?\n(1) 15\n(2) 25\n(3) 20\n(4) 22","o":[],"a":-1,"x":"","ans":"3","c":1797152523019,"u":1797152523019}
 ]
 }
