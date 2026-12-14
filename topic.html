@@ -21,8 +21,9 @@ header .back{font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-d
 #syncb.ok{color:var(--acc)}#syncb.err{color:var(--rec)}
 main{max-width:none;margin:0;padding:16px;display:flex;flex-direction:column;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.hero{color:#fff;border:0;text-align:center;background:var(--c,#64748B);padding:22px 16px;transition:background .3s}
+.hero{position:relative;color:#fff;border:0;text-align:center;background:var(--c,#64748B);padding:22px 16px;transition:background .3s}
 .hero h1{margin:0;font-size:26px;letter-spacing:-.02em;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.hkpi{position:absolute;left:14px;top:14px;text-align:center;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.18);line-height:1.1;text-shadow:none}.hkpi b{display:block;font-size:30px;letter-spacing:-.02em}.hkpi small{font-size:11px;opacity:.95}.hero.lite .hkpi{background:rgba(255,255,255,.35)}
 .hero.lite{color:#0B1F1C}.hero.lite h1,.hero.lite p{text-shadow:none}
 .hero p{margin:4px 0 0;opacity:.95;text-shadow:0 1px 2px rgba(0,0,0,.25)}
 h3{margin:0 0 10px;font-size:16px}
@@ -110,7 +111,7 @@ let T=null,L=[],Q=[],BA=[],B=[],A=[],N=[],synced=false,built=false,editB=null,im
 
 function build(){
   $('#main').innerHTML=`
-  <section class="card hero" id="hero"><h1 id="hN"></h1><button id="prac" type="button" style="width:auto;margin:12px 0 4px;padding:10px 24px;background:rgba(255,255,255,.92);color:#0B1F1C;border:0;font-weight:700;border-radius:999px;text-shadow:none">Practice</button><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
+  <section class="card hero" id="hero"><div class="hkpi" id="hK" title="Questions practiced today, including solutions added with time Nil"><b id="hKn">0</b><small>practiced today</small></div><h1 id="hN"></h1><button id="prac" type="button" style="width:auto;margin:12px 0 4px;padding:10px 24px;background:rgba(255,255,255,.92);color:#0B1F1C;border:0;font-weight:700;border-radius:999px;text-shadow:none">Practice</button><p id="hS"></p><p id="hB" style="font-size:13px"></p></section>
 
   <section class="card">
     <h3>Notes <span class="note">· handwritten</span></h3>
@@ -203,6 +204,7 @@ function render(){
   document.title=T.name+' · Revise';
   $('#hero').style.setProperty('--c',colourOf(s.S));$('#hero').classList.toggle('lite',s.S>75);
   $('#hB').textContent='Score '+s.S+' · Recency '+Math.round(s.R)+' · Completion '+s.pct+'% · '+s.covered+' of '+(T.n||0)+' practiced in 30 days';
+  $('#hKn').textContent=new Set(A.filter(a=>daysSince(a.ts)===0&&B.some(b=>b.id===a.q)).map(a=>a.q)).size;   // distinct questions practiced today, attempts and solution-added (time Nil) both count
   $('#hN').textContent=T.name;
   $('#hS').textContent=last?'Last practiced: '+s.label+' ('+new Date(last).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+')':'Not practiced yet';
   const act=document.activeElement;
