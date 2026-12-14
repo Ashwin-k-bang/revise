@@ -5029,7 +5029,8 @@
 {"id":"mxn2gabzjiyr3","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper bought an article for ₹2500 and sold it at a profit of 12%. What is the selling price?\n(a) ₹2700 (b) ₹2805 (c) ₹2800 (d) ₹2850","o":[],"a":-1,"x":"","ans":"(c) ₹2800","c":1797240268370,"u":1797240268367},
 {"id":"mxn2gabzldv9e","k":"b","t":"mvz81ljwnvk6i","text":"Sandeep made a profit of 22% when he sold an overcoat for Rs.8540. Find the cost price of the overcoat.\n(a) Rs.6500 (b) Rs.6000 (c) Rs.7000 (d) Rs.7500","o":[],"a":-1,"x":"","ans":"(c) Rs.7000","c":1797240268371,"u":1797240268367},
 {"id":"mxn2gabzmix4s","k":"b","t":"mvz81ljwnvk6i","text":"Ram buys an old scooter for Rs.45,000 and spends Rs.7,500 on repairs before selling it. If he sells the scooter for Rs.58,000 what is his gain percentage?\n(a) 12.45% (b) 11.33% (c) 9.23% (d) 10.48%","o":[],"a":-1,"x":"","ans":"(d) 10.48%","c":1797240268369,"u":1797240268367},
-{"id":"mxn2gabzsjefq","k":"b","t":"mvz81ljwnvk6i","text":"An article bought for ₹150 is sold for ₹135. Find loss percent.\n(a) 8% (b) 12% (c) 15% (d) 10%","o":[],"a":-1,"x":"","ans":"(d) 10%","c":1797240268368,"u":1797240268367},
-{"id":"mxn30hp5vaxuc","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabz7zqs7","ms":0,"sel":-1,"ok":0,"ts":1797241211033,"src":"sol","u":1797241211033}
+{"id":"mxn2gabzsjefq","k":"b","t":"mvz81ljwnvk6i","text":"An article bought for ₹150 is sold for ₹135. Find loss percent.\n(a) 8% (b) 12% (c) 15% (d) 10%","o":[],"a":-1,"x":"","ans":"(d) 10%","xh":1400,"xt":1797241300721,"c":1797240268368,"u":1797241300721},
+{"id":"mxn30hp5vaxuc","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabz7zqs7","ms":0,"sel":-1,"ok":0,"ts":1797241211033,"src":"sol","u":1797241211033},
+{"id":"mxn32ewm8fe3d","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabzsjefq","ms":0,"sel":-1,"ok":0,"ts":1797241300726,"src":"sol","u":1797241300726}
 ]
 }
