@@ -5032,7 +5032,7 @@
 {"id":"mxn2gabzsjefq","k":"b","t":"mvz81ljwnvk6i","text":"An article bought for ₹150 is sold for ₹135. Find loss percent.\n(a) 8% (b) 12% (c) 15% (d) 10%","o":[],"a":-1,"x":"","ans":"(d) 10%","xh":1400,"xt":1797241300721,"c":1797240268368,"u":1797241300721},
 {"id":"mxn2imwrm986h","k":"b","t":"mvz81ljwnvk6i","text":"By selling a hair oil product for ₹336, the gain is 12%. If the gain is reduced to 9%, find the resultant selling price (in ₹).\n(a) 330 (b) 300 (c) 327 (d) 339","o":[],"a":-1,"x":"","ans":"(c) 327","c":1797240377982,"u":1797240377979},
 {"id":"mxn2imwrnzyf1","k":"b","t":"mvz81ljwnvk6i","text":"A man bought a watch for ₹1500 and sold it at a loss of 8%. What is the selling price?\n(a) ₹1380 (b) ₹1400 (c) ₹1420 (d) ₹1440","o":[],"a":-1,"x":"","c":1797240377979,"u":1797240377979},
-{"id":"mxn2imwrouqnn","k":"b","t":"mvz81ljwnvk6i","text":"A man sells his goods at $8\\frac{1}{3}\\%$ profit. Find the cost price of article if it is sold at Rs.65780.\n(a) 62730 (b) 58220 (c) 52730 (d) 60720","o":[],"a":-1,"x":"","ans":"(d) 60720","c":1797240377980,"u":1797240377979},
+{"id":"mxn2imwrouqnn","k":"b","t":"mvz81ljwnvk6i","text":"A man sells his goods at $8\\frac{1}{3}\\%$ profit. Find the cost price of article if it is sold at Rs.65780.\n(a) 62730 (b) 58220 (c) 52730 (d) 60720","o":[],"a":-1,"x":"","ans":"(d) 60720","xh":1400,"xt":1797244940356,"c":1797240377980,"u":1797244940356},
 {"id":"mxn2imwrqzyxy","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper sold an article at $6\\frac{2}{3}\\%$ profit. If the selling price is ₹1600. Find the cost price.\n(a) ₹1,200 (b) ₹1,400 (c) ₹1,500 (d) None of these","o":[],"a":-1,"x":"","ans":"(a) ₹1,200","c":1797240377981,"u":1797240377979},
 {"id":"mxn2imwrt94e5","k":"b","t":"mvz81ljwnvk6i","text":"A man sells a cow for ₹22,000 and gains 10%. At what price should he sell the same cow, in order to gain 14%?\n(a) ₹23,000 (b) ₹23,800 (c) ₹22,800 (d) ₹ 22,900","o":[],"a":-1,"x":"","ans":"(c) ₹22,800","c":1797240377983,"u":1797240377979},
 {"id":"mxn2ki0u44eks","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for ₹480, there is a loss of $16\\frac{2}{3}\\%$. To gain $8\\frac{1}{3}\\%$, it should be sold at which price?\n(a) ₹620 (b) ₹624 (c) ₹605 (d) ₹750","o":[],"a":-1,"x":"","ans":"(b) ₹624","c":1797240464958,"u":1797240464958},
@@ -5056,6 +5056,7 @@
 {"id":"mxn400w3z4lqs","k":"a","t":"mvz81ljwnvk6i","q":"mx7o354248x7d","ms":0,"sel":-1,"ok":0,"ts":1797242868868,"src":"sol","u":1797242868868},
 {"id":"mxn43zqn3olx7","k":"a","t":"mvz81ljwnvk6i","q":"mx7o35426wee3","ms":0,"sel":-1,"ok":0,"ts":1797243053999,"src":"sol","u":1797243053999},
 {"id":"mxn45yok2feng","k":"a","t":"mvz81ljwnvk6i","q":"mx7o3542c1n36","ms":0,"sel":-1,"ok":0,"ts":1797243145940,"src":"sol","u":1797243145940},
-{"id":"mxn48drx2b8oe","k":"a","t":"mvz81ljwnvk6i","q":"mx7o35424d3n2","ms":0,"sel":-1,"ok":0,"ts":1797243258813,"src":"sol","u":1797243258813}
+{"id":"mxn48drx2b8oe","k":"a","t":"mvz81ljwnvk6i","q":"mx7o35424d3n2","ms":0,"sel":-1,"ok":0,"ts":1797243258813,"src":"sol","u":1797243258813},
+{"id":"mxn58f9p0e1iz","k":"a","t":"mvz81ljwnvk6i","q":"mxn2imwrouqnn","ms":0,"sel":-1,"ok":0,"ts":1797244940365,"src":"sol","u":1797244940365}
 ]
 }
