@@ -732,7 +732,7 @@
 {"id":"mx7jwwbsem1mg","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f01hxh","ms":428,"sel":-1,"ok":0,"ts":1796302138024,"src":"solve","u":1796302138024},
 {"id":"mx7jwzg3itjyl","k":"a","t":"mvy55crw4rjuf","q":"mx6c052f6nd7p","ms":649,"sel":-1,"ok":0,"ts":1796302142067,"src":"solve","u":1796302142067},
 {"id":"mx7ntzbv8jtig","k":"b","t":"mvz81ljwnvk6i","text":"cp = 1123.1             sp = 2246.2\n\nP/L = ?","o":[],"a":-1,"x":"","xh":1400,"xt":1797241680458,"c":1796308720411,"u":1797241683222},
-{"id":"mx7nuxey5mhrj","k":"b","t":"mvz81ljwnvk6i","text":"CP = 500,             SP = 700\nP/L = ?","o":[],"a":-1,"x":"","c":1796308764586,"u":1796308764586},
+{"id":"mx7nuxey5mhrj","k":"b","t":"mvz81ljwnvk6i","text":"CP = 500,             SP = 700\nP/L = ?","o":[],"a":-1,"x":"","xh":1400,"xt":1797242330096,"c":1796308764586,"u":1797242330096},
 {"id":"mx7nw5vrh2vxy","k":"b","t":"mvz81ljwnvk6i","text":"SP = 120           P = 20%              CP = ?","o":[],"a":-1,"x":"","c":1796308822215,"u":1796308822215},
 {"id":"mx7o354248x7d","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for ₹ 355, there is a loss of 29%. To gain 21%, it should be sold for : (a) ₹ 629.20 (b) ₹ 580.80 (c) ₹ 605 (d) ₹ 635","o":[],"a":-1,"x":"","c":1796309147815,"u":1796309147810},
 {"id":"mx7o35424d3n2","k":"b","t":"mvz81ljwnvk6i","text":"By selling an article for Rs.2,200, a profit of 10% is earned. If the same article is sold for Rs.2,600, then what will be the gain percentage? (a) 20% (b) 15% (c) 37% (d) 30%","o":[],"a":-1,"x":"","c":1796309147818,"u":1796309147810},
@@ -5033,6 +5033,7 @@
 {"id":"mxn30hp5vaxuc","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabz7zqs7","ms":0,"sel":-1,"ok":0,"ts":1797241211033,"src":"sol","u":1797241211033},
 {"id":"mxn32ewm8fe3d","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabzsjefq","ms":0,"sel":-1,"ok":0,"ts":1797241300726,"src":"sol","u":1797241300726},
 {"id":"mxn3619rdyyww","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabzmix4s","ms":0,"sel":-1,"ok":0,"ts":1797241469679,"src":"sol","u":1797241469679},
-{"id":"mxn3ajy45cmy6","k":"a","t":"mvz81ljwnvk6i","q":"mx7ntzbv8jtig","ms":0,"sel":-1,"ok":0,"ts":1797241680508,"src":"sol","u":1797241680508}
+{"id":"mxn3ajy45cmy6","k":"a","t":"mvz81ljwnvk6i","q":"mx7ntzbv8jtig","ms":0,"sel":-1,"ok":0,"ts":1797241680508,"src":"sol","u":1797241680508},
+{"id":"mxn3oh6dnz9xw","k":"a","t":"mvz81ljwnvk6i","q":"mx7nuxey5mhrj","ms":0,"sel":-1,"ok":0,"ts":1797242330101,"src":"sol","u":1797242330101}
 ]
 }
