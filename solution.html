@@ -162,7 +162,7 @@ $('#sv').onclick=async()=>{
       if(xi.length<100)throw new Error('Could not render the picture (page too tall for this device)');
     }
     const firstSol=!(cur.x||cur.xi)&&!!xi;
-    const rec={...cur,xi,xs:xs,xh:xh};if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
+    const rec={...cur,xi,xs:xs,xh:xh};if(!cur.xi&&xi)rec.xit=Date.now();   // when the handwriting was first added (counts toward 'practiced today')if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
     await Promise.race([RV.put(rec),new Promise((_,j)=>setTimeout(()=>j(new Error('Saving timed out')),15000))]);
     if(firstSol)await RV.put({id:RV.uid(),k:'a',t:tid,q:cur.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});   // solution added = practiced, time Nil
     dirty=false;location.replace(editUrl);
