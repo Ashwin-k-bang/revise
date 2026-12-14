@@ -204,7 +204,8 @@ function render(){
   document.title=T.name+' · Revise';
   $('#hero').style.setProperty('--c',colourOf(s.S));$('#hero').classList.toggle('lite',s.S>75);
   $('#hB').textContent='Score '+s.S+' · Recency '+Math.round(s.R)+' · Completion '+s.pct+'% · '+s.covered+' of '+(T.n||0)+' practiced in 30 days';
-  $('#hKn').textContent=new Set([...A.filter(a=>daysSince(a.ts)===0).map(a=>a.q),...B.filter(b=>b.xi&&daysSince(b.xit||b.xt||0)===0).map(b=>b.id)].filter(id=>B.some(b=>b.id===id))).size;   // distinct questions practiced today, attempts, solution-added (time Nil) and first-time handwriting all count
+  const kd=ts=>{const d=new Date(ts-72e5);return d.getFullYear()*400+d.getMonth()*32+d.getDate()};   // KPI day runs 2:00 am to 2:00 am
+  $('#hKn').textContent=new Set([...A.filter(a=>kd(a.ts)===kd(Date.now())).map(a=>a.q),...B.filter(b=>b.xi&&kd(b.xit||b.xt||0)===kd(Date.now())).map(b=>b.id)].filter(id=>B.some(b=>b.id===id))).size;   // distinct questions practiced today, attempts, solution-added (time Nil) and first-time handwriting all count
   $('#hN').textContent=T.name;
   $('#hS').textContent=last?'Last practiced: '+s.label+' ('+new Date(last).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+')':'Not practiced yet';
   const act=document.activeElement;
