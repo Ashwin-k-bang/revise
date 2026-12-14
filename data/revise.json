@@ -749,7 +749,7 @@
 {"id":"mx7ob6a2o7wlk","k":"b","t":"mvz81ljwnvk6i","text":"A person sold an article at a loss of 8%. Had he sold it a gain of 10.5%, he would have received ₹ 37 more. What is the cost price of the article?","o":[],"a":-1,"x":"","c":1796309522574,"u":1796309522570},
 {"id":"mx7ob6a2qxtl3","k":"b","t":"mvz81ljwnvk6i","text":"The difference between the Cost price and selling price of an article is ₹ 360. If the profit is 20%. The selling price is :","o":[],"a":-1,"x":"","c":1796309522571,"u":1796309522570},
 {"id":"mx7ob6a2v1dxq","k":"b","t":"mvz81ljwnvk6i","text":"The difference in selling prices of an article when sold at 15% profit and 17% loss is ₹ 96. If it is sold at 10% profit, then what is the selling price?","o":[],"a":-1,"x":"","c":1796309522573,"u":1796309522570},
-{"id":"mx7ob6a2vpva6","k":"b","t":"mvz81ljwnvk6i","text":"An article is sold for ₹ 2070 at a profit of 15%. If the article is sold for ₹ 1890, then what will be gain or loss percent?","o":[],"a":-1,"x":"","c":1796309522570,"u":1796309522570},
+{"id":"mx7ob6a2vpva6","k":"b","t":"mvz81ljwnvk6i","text":"An article is sold for ₹ 2070 at a profit of 15%. If the article is sold for ₹ 1890, then what will be gain or loss percent?","o":[],"a":-1,"x":"","xh":1400,"xt":1797250273877,"c":1796309522570,"u":1797250302238},
 {"id":"mx7ob6a2wlq95","k":"b","t":"mvz81ljwnvk6i","text":"An article is sold at a profit of 13 1/4%. Had it been sold for Rs. 76.70 more, the profit would have been 16 1/6%. Then 50% of the cost price of the article (in Rs.) is: \n(1) 1,250 (2) 2,500 (3) 1,300 (4) 1,500","o":[],"a":-1,"x":"","c":1796309522575,"u":1796396460614},
 {"id":"mx7ob6a2xrpt6","k":"b","t":"mvz81ljwnvk6i","text":"When an article is sold for Rs 768, the profit percentage is x%. When the same article is sold for Rs 896, the profit percentage is (x + 20)%. What is the value of x?","o":[],"a":-1,"x":"","c":1796309522578,"u":1796309522570},
 {"id":"mx7oew6t2t6aj","k":"b","t":"mvz81ljwnvk6i","text":"By selling 33 metres cloth radhe gains the cost price of 11 metres. What is his gain percent ?","o":[],"a":-1,"x":"","c":1796309696118,"u":1796309696117},
@@ -5067,6 +5067,7 @@
 {"id":"mxn7u70ffcg19","k":"a","t":"mvz81ljwnvk6i","q":"mxn2ki0uglp0v","ms":0,"sel":-1,"ok":0,"ts":1797249315327,"src":"sol","u":1797249315327},
 {"id":"mxn83oufjxpkp","k":"a","t":"mvz81ljwnvk6i","q":"mxn2ki0u5r55g","ms":0,"sel":-1,"ok":0,"ts":1797249758343,"src":"sol","u":1797249758343},
 {"id":"mxn88ovc75r3x","k":"a","t":"mvz81ljwnvk6i","q":"mxn2lrrddelya","ms":0,"sel":-1,"ok":0,"ts":1797249991656,"src":"sol","u":1797249991656},
-{"id":"mxn8d3hklmxqv","k":"a","t":"mvz81ljwnvk6i","q":"mxn2lrrdd42eh","ms":0,"sel":-1,"ok":0,"ts":1797250197224,"src":"sol","u":1797250197224}
+{"id":"mxn8d3hklmxqv","k":"a","t":"mvz81ljwnvk6i","q":"mxn2lrrdd42eh","ms":0,"sel":-1,"ok":0,"ts":1797250197224,"src":"sol","u":1797250197224},
+{"id":"mxn8eqmyywk76","k":"a","t":"mvz81ljwnvk6i","q":"mx7ob6a2vpva6","ms":0,"sel":-1,"ok":0,"ts":1797250273882,"src":"sol","u":1797250273882}
 ]
 }
