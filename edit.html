@@ -45,7 +45,7 @@ const goBack=()=>{if(history.length>1&&document.referrer&&new URL(document.refer
 $('#back').href=topicUrl;$('#back').addEventListener('click',e=>{e.preventDefault();goBack()});
 
 /* tags: a question can carry several. Order = hierarchy, outermost line first */
-const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt',important:'Important',mastered:'Mastered'};
+const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt/CNS',important:'Important',mastered:'Mastered'};
 const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
 let B=[],AL=[],cur=null,img='',noImg=false,noXi=false,tg=[];
 function build(){
@@ -59,8 +59,8 @@ function build(){
   <div class="mv" id="mvQ" hidden></div>
   <div class="note">Maths: write LaTeX between dollar signs, e.g. $\\dfrac{a}{b}$, $\\sin\\theta$, $x^2$, $\\sqrt{x}$. A preview appears under the box.</div>
   <div id="pvw"></div>
-  <div class="lr"><label>Tags (each one adds a coloured line in the list, outermost first: Time Consuming, Doubt, Important, Mastered)</label></div>
-  <div class="tgs" id="tgs"><button type="button" data-t="time">Time Consuming</button><button type="button" data-t="doubt">Doubt</button><button type="button" data-t="important">Important</button><button type="button" data-t="mastered">Mastered</button></div>
+  <div class="lr"><label>Tags (each one adds a coloured line in the list, outermost first: Time Consuming, Doubt/CNS, Important, Mastered)</label></div>
+  <div class="tgs" id="tgs"><button type="button" data-t="time">Time Consuming</button><button type="button" data-t="doubt">Doubt/CNS</button><button type="button" data-t="important">Important</button><button type="button" data-t="mastered">Mastered</button></div>
   <label for="bAns">Answer</label><textarea id="bAns" rows="1"></textarea>
   <div class="mv" id="mvA" hidden></div>
   <div class="lr"><label for="bX">Solution (optional, shown after you record an attempt)</label><button type="button" class="sm" id="xT">&#9998; Handwrite</button></div>

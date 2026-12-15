@@ -247,7 +247,7 @@ const hl=s=>{s=String(s||'');if(!S)return esc(s);const re=new RegExp(S.replace(/
 const has=(s,q)=>String(s||'').toLowerCase().includes(q);
 /* questions with a formula ($ $) are drawn first and the search words are highlighted afterwards, outside the formulas */
 /* tags: a question can carry several. Order = hierarchy, outermost line first */
-const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt',important:'Important',mastered:'Mastered'};
+const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt/CNS',important:'Important',mastered:'Mastered'};
 const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
 const tgStyle=b=>{const l=tgList(b);if(!l.length)return'';const n=l.length,e=2*(n-1),c=l.map(t=>TG_COL[t]);
   return` style="border:2px solid ${c[0]};padding:${9+e}px ${11+e}px${n>1?';box-shadow:'+c.slice(1).map((x,k)=>'inset 0 0 0 '+2*(k+1)+'px '+x).join(','):''}"`};
