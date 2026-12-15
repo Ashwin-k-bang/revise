@@ -87,6 +87,7 @@ mark{background:#FACC15;color:#17302D;border-radius:3px;padding:0 1px}
 #selbar button.dl{background:var(--rec);border-color:var(--rec);color:#fff;font-weight:700}
 #selbar button:disabled{opacity:.5}
 .nt{display:flex;gap:8px;align-items:center;margin-top:8px}.nt .lnk{text-align:left}
+.tgf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tgf button{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}.tgf button.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .dh{font-size:13px;font-weight:700;color:var(--acc);margin:10px 0 -2px;letter-spacing:.02em}.dh:first-child{margin-top:0}#selbar{flex-wrap:wrap}
 </style>
 </head>
@@ -116,13 +117,14 @@ function build(){
   <section class="card">
     <h3>Notes <span class="note">· handwritten</span></h3>
     <a class="lnk pri2" href="notes.html?t=${encodeURIComponent(tid)}">✎ New handwritten note</a>
-    <div id="nList"></div>
+    <button id="nT" type="button" class="lnk" aria-expanded="false" aria-controls="nList" style="width:100%;margin-top:8px;cursor:pointer;font:inherit;font-weight:600"></button>
+    <div id="nList" hidden></div>
   </section>
 
   <section class="card">
     <h3>Questions <span class="note" id="bc"></span></h3>
-    <p class="note" style="margin:0">Tap a question to open its edit page. Press Practice beside a question to solve it, or use the Practice button at the top to go through your unattempted questions in order. A practiced question counts toward completion for 30 days, fading a little each day. Adding a solution also logs it as practiced (time Nil). Drag the ⠿ handle to put questions in your own order (clear the search first).</p>
-    <div class="row" style="margin-top:12px"><a class="lnk pri2" href="edit.html?t=${encodeURIComponent(tid)}">+ Add a question</a><a class="lnk" href="batch.html?t=${encodeURIComponent(tid)}">Batch upload</a><button id="selT" type="button" class="lnk" style="cursor:pointer;font:inherit;font-weight:600">Select</button><button id="dupT" type="button" class="lnk" style="cursor:pointer;font:inherit;font-weight:600">Duplicates</button></div>
+    <div class="row"><a class="lnk pri2" href="edit.html?t=${encodeURIComponent(tid)}">+ Add a question</a><a class="lnk" href="batch.html?t=${encodeURIComponent(tid)}">Batch upload</a><button id="selT" type="button" class="lnk" style="cursor:pointer;font:inherit;font-weight:600">Select</button><button id="dupT" type="button" class="lnk" style="cursor:pointer;font:inherit;font-weight:600">Duplicates</button></div>
+    <div class="tgf" id="tgBar" role="group" aria-label="Filter by tag"></div>
     <div class="qb2" id="bList"></div>
   </section>
   <section class="card">
@@ -138,7 +140,8 @@ function build(){
   <section class="card"><h3 style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span>Practice log <span class="note" id="hc"></span></span><button type="button" id="hT" aria-expanded="false" aria-controls="hist" style="padding:4px 12px;font-size:14px;font-weight:600">Show &#9662;</button></h3><div id="hist" hidden></div></section>
   <button class="danger" id="delT">Delete this topic</button>
   <div id="selbar" hidden><span class="sc" id="selc"></span><button type="button" id="selAll">Select all</button><button type="button" id="selDup">Select duplicates</button><button type="button" class="dl" id="selDel">Delete</button><button type="button" id="selX">Cancel</button></div>`;
-  built=true;initLog();
+  built=true;initLog();initNotes();
+  $('#tgBar').onclick=e=>{const b=e.target.closest('button[data-tf]');if(!b)return;const t=b.dataset.tf;TF=!t?[]:TG_ORDER.filter(x=>TF.includes(x)!==(x===t));listR()};
 
   /* ----- question list ----- */
   const syncN=()=>syncCount(tid);
@@ -225,7 +228,7 @@ function initLog(){const k='revise-plog-open';let o=false;try{o=localStorage.get
   const set=v=>{o=v;$('#hist').hidden=!o;$('#hT').innerHTML=o?'Hide &#9652;':'Show &#9662;';$('#hT').setAttribute('aria-expanded',o);try{localStorage.setItem(k,o?'1':'0')}catch(e){}};
   set(o);$('#hT').onclick=()=>set(!o)}
 /* ----- search ----- */
-let S='',onlyM=true,selMode=false,picked=new Set(),shownIds=[],dupMode=false,dupSig='',dupG=[];
+let TF=[],S='',onlyM=true,selMode=false,picked=new Set(),shownIds=[],dupMode=false,dupSig='',dupG=[];
 /* duplicates: questions whose words overlap 50% or more (Dice score on words and numbers) are grouped; formulas count as words */
 const STOP=/^(what|is|the|of|a|an|in|to|and|or|for|if|then|by|as|at|on|are|be|was|which|following|find|given|from|that|this|with|it|its|how|many|much|correct|option|answer|does|do|will|can|when|where|who|following)$/;
 function dupGroups(){
@@ -258,11 +261,13 @@ function listR(){
   if(!$('#bList')||dg)return;
   const q=S.toLowerCase();
   const hit=b=>!q||has(b.text,q)||has(b.ans,q)||has(b.x,q);
+  const tagOk=b=>TF.every(t=>tgList(b).includes(t));
+  tagBarR();
   const G=dupGroups();
-  let shown=B.map((b,i)=>({b,i})).filter(o=>!(q&&onlyM)||hit(o.b));
-  if(dupMode){shown=[];G.forEach((g,gi)=>{let first=true;g.forEach(m=>{if(q&&onlyM&&!hit(m.b))return;shown.push({b:m.b,i:m.i,s:m.s,h:first?{gi,n:g.length,top:g.top}:null});first=false})})}
-  const n=q?B.filter(hit).length:0;
-  $('#bc').textContent=dupMode?'· '+G.length+' duplicate group'+(G.length===1?'':'s'):'· '+(q?n+' of '+B.length+' match':B.length);
+  let shown=B.map((b,i)=>({b,i})).filter(o=>tagOk(o.b)&&(!(q&&onlyM)||hit(o.b)));
+  if(dupMode){shown=[];G.forEach((g,gi)=>{let first=true;g.forEach(m=>{if((q&&onlyM&&!hit(m.b))||!tagOk(m.b))return;shown.push({b:m.b,i:m.i,s:m.s,h:first?{gi,n:g.length,top:g.top}:null});first=false})})}
+  const n=(q||TF.length)?B.filter(b=>tagOk(b)&&hit(b)).length:0;
+  $('#bc').textContent=dupMode?'· '+G.length+' duplicate group'+(G.length===1?'':'s'):'· '+(q?n+' of '+B.length+' match':TF.length?n+' of '+B.length:B.length);
   $('#dupT').textContent=dupMode?'Show all':'Duplicates'+(G.length?' ('+G.length+')':'');
   const live=new Set(B.map(b=>b.id));picked.forEach(id=>{if(!live.has(id))picked.delete(id)});
   shownIds=shown.map(o=>o.b.id);
@@ -272,8 +277,8 @@ function listR(){
   $('#bList').innerHTML=shown.map(({b,i,h,s})=>{const at=A.filter(a=>a.q===b.id),l=at[0];
     const st=l?`<small>${at.length} attempt${at.length===1?'':'s'} · last ${fmtT(l.ms)} · ${daysSince(l.ts)===0?'today':daysSince(l.ts)+' d ago'}</small>`:'<small>Not attempted</small>';
     const where=q&&!has(b.text,q)?`<small class="m">Match in ${has(b.ans,q)?'answer':'solution'}</small>`:'';
-    return (h?`<div class="dh">Group ${h.gi+1} · ${h.n} similar questions · up to ${h.top}% match</div>`:'')+`<div class="qi${(b.x||b.xi)?' sol':''}${selMode&&picked.has(b.id)?' picked':''}" data-id="${esc(b.id)}"${tgStyle(b)}>${selMode?`<input type="checkbox" class="ck" tabindex="-1" aria-label="Select question ${i+1}"${picked.has(b.id)?' checked':''}>`:S||dupMode?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${tgList(b).includes('important')?'<span class="st" role="img" aria-label="Important">\u2605</span>':''}${i+1}</span><div class="tx">${mq(b.text)}${where}${s!=null?`<small class="m">${s}% similar to another question in this group</small>`:''}${st}</div>${selMode?'':`<button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button>`}</div>`}).join('')
-    ||(dupMode?'<p class="note">No similar questions found (50% or more match).</p>':q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
+    return (h?`<div class="dh">Group ${h.gi+1} · ${h.n} similar questions · up to ${h.top}% match</div>`:'')+`<div class="qi${(b.x||b.xi)?' sol':''}${selMode&&picked.has(b.id)?' picked':''}" data-id="${esc(b.id)}"${tgStyle(b)}>${selMode?`<input type="checkbox" class="ck" tabindex="-1" aria-label="Select question ${i+1}"${picked.has(b.id)?' checked':''}>`:S||dupMode||TF.length?'':(b.x||b.xi)?'<span class="gh" style="visibility:hidden" role="presentation">⠿</span>':'<span class="gh" role="presentation" title="Drag to reorder">⠿</span>'}<span class="no">${tgList(b).includes('important')?'<span class="st" role="img" aria-label="Important">\u2605</span>':''}${i+1}</span><div class="tx">${mq(b.text)}${where}${s!=null?`<small class="m">${s}% similar to another question in this group</small>`:''}${st}</div>${selMode?'':`<button class="mb" type="button" data-m="pr" data-id="${esc(b.id)}" style="color:var(--acc);border-color:var(--acc)">Practice</button><button class="mb" type="button" data-m="ed" data-id="${esc(b.id)}">Edit</button><button class="mb" type="button" data-m="rm" data-id="${esc(b.id)}" aria-label="Delete">×</button>`}</div>`}).join('')
+    ||(dupMode?'<p class="note">No similar questions found (50% or more match).</p>':TF.length&&!q?'<p class="note">No questions carry '+(TF.length>1?'all of these tags.':'this tag.')+'</p>':q?'<p class="note">No question contains “'+esc(S)+'”.</p>':'<p class="note">No questions yet. Add the first one above.</p>');
   if(window.RVMath)document.querySelectorAll('#bList .qm').forEach(el=>RVMath.render(el).then(()=>{if(S)markIn(el,S);centerQ()}));   // formulas between $ $
   startFocus();
 }
@@ -293,8 +298,15 @@ $('#qs').addEventListener('keydown',e=>{if(e.key==='Escape')clearS()});
 $('#qx').onclick=clearS;
 $('#qf').onclick=()=>{onlyM=!onlyM;$('#qf').setAttribute('aria-pressed',onlyM);$('#qf').textContent='Only matches: '+(onlyM?'On':'Off');listR()};
 
+function tagBarR(){const el=$('#tgBar');if(!el)return;
+  el.innerHTML=`<button type="button" data-tf="" class="${TF.length?'':'on'}">All tags</button>`+TG_ORDER.map(t=>{const on=TF.includes(t),n=B.filter(b=>tgList(b).includes(t)).length;
+    return `<button type="button" data-tf="${t}" aria-pressed="${on}" style="color:${on?'#fff':TG_COL[t]};border-color:${TG_COL[t]};background:${on?TG_COL[t]:'var(--card)'}">${TG_NAME[t]} · ${n}</button>`}).join('')}
+/* notes: collapsed by default, remembered per device */
+let nOpen=false;try{nOpen=localStorage.getItem('revise-notes-open')==='1'}catch(e){}
+function noteBtn(){const b=$('#nT');if(!b)return;$('#nList').hidden=!nOpen;b.setAttribute('aria-expanded',nOpen);b.innerHTML=(nOpen?'Hide notes':'Show notes')+' ('+N.length+') '+(nOpen?'&#9652;':'&#9662;')}
+function initNotes(){$('#nT').onclick=()=>{nOpen=!nOpen;try{localStorage.setItem('revise-notes-open',nOpen?'1':'0')}catch(e){}noteBtn()};noteBtn()}
 /* ----- notes list ----- */
-function notesR(){const nl=$('#nList');if(!nl)return;
+function notesR(){const nl=$('#nList');if(!nl)return;noteBtn();
   nl.innerHTML=N.length?N.map((n,i)=>`<div class="nt"><a class="lnk" href="notes.html?t=${encodeURIComponent(tid)}&n=${encodeURIComponent(n.id)}">✎ Note ${i+1}<small class="note" style="display:block;font-weight:400">${new Date(n.u||n.c).toLocaleDateString(undefined,{day:'numeric',month:'short'})} · ${n.s.length} strokes</small></a><button type="button" data-n="${esc(n.id)}" aria-label="Delete note">×</button></div>`).join(''):'<p class="note">No notes yet. Tap the button and write with your Apple Pencil.</p>';
   if(!nl._b){nl._b=1;nl.addEventListener('click',async e=>{const b=e.target.closest('button[data-n]');if(b&&confirm('Delete this note?')){await RV.del(b.dataset.n);load()}})}}
 /* ----- drag to reorder (uses the question's c value; only the moved question is rewritten) ----- */
