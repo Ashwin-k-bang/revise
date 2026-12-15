@@ -34,7 +34,7 @@
 {"id":"mvy56b5q4kwpu","del":true,"u":1796356889636},
 {"id":"mvz80kyymxo7e","del":true,"u":1796356894291},
 {"id":"mvz81cvimq6sk","del":true,"u":1796356898572},
-{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":404,"c":1793621690204,"u":1797272180832},
+{"id":"mvz81ljwnvk6i","k":"t","name":"Profit and Loss","n":421,"c":1793621690204,"u":1797312512809},
 {"id":"mvz81t230vbul","del":true,"u":1796356906672},
 {"id":"mvz822o611hhz","del":true,"u":1796356910610},
 {"id":"mvz82cn70mht3","del":true,"u":1796356913823},
@@ -5123,6 +5123,11 @@
 {"id":"mxnmewf5t5b8r","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zv9weco","ms":0,"sel":-1,"ok":0,"ts":1797273796001,"src":"sol","u":1797273796001},
 {"id":"mxnmhx5egv1jf","k":"n","t":"mvz81ljwnvk6i","h":1400,"c":1797273936914,"u":1797274033572},
 {"id":"mxnmoa8y5m9f3","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zv5mscq","ms":0,"sel":-1,"ok":0,"ts":1797274233826,"src":"sol","u":1797274233826},
-{"id":"mxnmpzs3893fp","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v3vr6i","ms":15925,"sel":-1,"ok":0,"ts":1797274313571,"u":1797274313571}
+{"id":"mxnmpzs3893fp","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v3vr6i","ms":15925,"sel":-1,"ok":0,"ts":1797274313571,"u":1797274313571},
+{"id":"mxo9gqgjali9o","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper sold $\\frac{5}{8}$ of his articles at a gain of 20% and the remaining at the cost price. What is his gain percentage in the whole transaction?\n(a) $16\\frac{1}{2}\\%$ (b) $14\\frac{1}{2}\\%$ (c) $13\\frac{1}{2}\\%$ (d) $12\\frac{1}{2}\\%$","o":[],"a":-1,"x":"","ans":"(d) $12\\frac{1}{2}\\%$","c":1797312512755,"u":1797312512755},
+{"id":"mxo9gqgjaselp","k":"b","t":"mvz81ljwnvk6i","text":"During a sale 50% of the goods are sold at 40% profit, 40% of the remaining goods are sold at 13% profit and the still remaining goods are sold at a loss of 32%. If there is an overall profit of x%, then what is the value of x?\n(a) 13.5 (b) 14 (c) 12.5 (d) 13","o":[],"a":-1,"x":"","ans":"(d) 13","c":1797312512757,"u":1797312512755},
+{"id":"mxo9gqgjc3wi2","k":"b","t":"mvz81ljwnvk6i","text":"Mukesh sells 80% part of a commodity at a profit of 20% and rest of the part at a loss of 5% and in this way he earns a profit of ₹9,300. What was the cost price of the commodity for Mukesh?\n(a) ₹61,000 (b) ₹58,000 (c) ₹62,000 (d) ₹60,000","o":[],"a":-1,"x":"","ans":"(c) ₹62,000","c":1797312512759,"u":1797312512755},
+{"id":"mxo9gqgjir02d","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper bought 100 pens at ₹10 each. He sold 60 pens at 20% profit and the rest at 10% loss. What is the overall profit or loss percentage?\n(a) 2% profit (b) 1% profit (c) 3% profit (d) 8% profit","o":[],"a":-1,"x":"","ans":"(d) 8% profit","c":1797312512756,"u":1797312512755},
+{"id":"mxo9gqgjso24i","k":"b","t":"mvz81ljwnvk6i","text":"A merchant buys 250 items, each at the same price. He sells 60% of them at a 40% profit, 50 at a 25% loss and the remaining items at a loss equal to the purchase price of the 5 items. What is his profit/loss percentage on the entire transaction?\n(a) Profit/लाभ, 17% (b) Loss/हानि, 18% (c) Profit/लाभ, 20% (d) Loss/हानि, 15%","o":[],"a":-1,"x":"","ans":"(a) Profit/लाभ, 17%","c":1797312512758,"u":1797312512755}
 ]
 }
