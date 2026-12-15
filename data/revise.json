@@ -5025,11 +5025,11 @@
 {"id":"mxkd0aeo5f9jh","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905vnixk6","ms":24917,"sel":-1,"ok":0,"ts":1797076599216,"u":1797076599216},
 {"id":"mxkd18mt0vkql","k":"a","t":"mxf0jgg0ga8xv","q":"mxf2905v3vr6i","ms":21884,"sel":-1,"ok":0,"ts":1797076643573,"u":1797076643573},
 {"id":"mxlm7ll7f9oyu","k":"b","t":"mvy55crw4rjuf","text":"A student's marks were incorrectly entered as 94 instead of 69. Due to this error, the average marks of the class got increased by 1.25. What is the number of students in the class?\n(1) 15\n(2) 25\n(3) 20\n(4) 22","o":[],"a":-1,"x":"","ans":"3","c":1797152523019,"u":1797152523019},
-{"id":"mxn2gabz7zqs7","k":"b","t":"mvz81ljwnvk6i","text":"An item bought for ₹250 is sold at ₹300. Find the profit percentage.\n(a) 15% (b) 18% (c) 20% (d) 25%","o":[],"a":-1,"x":"","ans":"(c) 20%","xh":1400,"xt":1797241211026,"c":1797240268367,"u":1797241211026},
+{"id":"mxn2gabz7zqs7","k":"b","t":"mvz81ljwnvk6i","text":"An item bought for ₹250 is sold at ₹300. Find the profit percentage.\n(a) 15% (b) 18% (c) 20% (d) 25%","o":[],"a":-1,"x":"","ans":"(c) 20%","xh":1400,"xt":1797241211026,"tg":["mastered"],"c":1797240268367,"u":1797329933679},
 {"id":"mxn2gabzjiyr3","k":"b","t":"mvz81ljwnvk6i","text":"A shopkeeper bought an article for ₹2500 and sold it at a profit of 12%. What is the selling price?\n(a) ₹2700 (b) ₹2805 (c) ₹2800 (d) ₹2850","o":[],"a":-1,"x":"","ans":"(c) ₹2800","c":1797240268370,"u":1797240268367},
 {"id":"mxn2gabzldv9e","k":"b","t":"mvz81ljwnvk6i","text":"Sandeep made a profit of 22% when he sold an overcoat for Rs.8540. Find the cost price of the overcoat.\n(a) Rs.6500 (b) Rs.6000 (c) Rs.7000 (d) Rs.7500","o":[],"a":-1,"x":"","ans":"(c) Rs.7000","c":1797240268371,"u":1797240268367},
 {"id":"mxn2gabzmix4s","k":"b","t":"mvz81ljwnvk6i","text":"Ram buys an old scooter for Rs.45,000 and spends Rs.7,500 on repairs before selling it. If he sells the scooter for Rs.58,000 what is his gain percentage?\n(a) 12.45% (b) 11.33% (c) 9.23% (d) 10.48%","o":[],"a":-1,"x":"","ans":"(d) 10.48%","xh":1400,"xt":1797241469671,"c":1797240268369,"u":1797241469671},
-{"id":"mxn2gabzsjefq","k":"b","t":"mvz81ljwnvk6i","text":"An article bought for ₹150 is sold for ₹135. Find loss percent.\n(a) 8% (b) 12% (c) 15% (d) 10%","o":[],"a":-1,"x":"","ans":"(d) 10%","xh":1400,"xt":1797241300721,"c":1797240268368,"u":1797241300721},
+{"id":"mxn2gabzsjefq","k":"b","t":"mvz81ljwnvk6i","text":"An article bought for ₹150 is sold for ₹135. Find loss percent.\n(a) 8% (b) 12% (c) 15% (d) 10%","o":[],"a":-1,"x":"","ans":"(d) 10%","xh":1400,"xt":1797241300721,"tg":["mastered"],"c":1797240268368,"u":1797329946090},
 {"id":"mxn2imwrm986h","k":"b","t":"mvz81ljwnvk6i","text":"By selling a hair oil product for ₹336, the gain is 12%. If the gain is reduced to 9%, find the resultant selling price (in ₹).\n(a) 330 (b) 300 (c) 327 (d) 339","o":[],"a":-1,"x":"","ans":"(c) 327","xh":1400,"xt":1797245330563,"c":1797240377982,"u":1797245334237},
 {"id":"mxn2imwrnzyf1","k":"b","t":"mvz81ljwnvk6i","text":"A man bought a watch for ₹1500 and sold it at a loss of 8%. What is the selling price?\n(a) ₹1380 (b) ₹1400 (c) ₹1420 (d) ₹1440","o":[],"a":-1,"x":"","c":1797240377979,"u":1797240377979},
 {"id":"mxn2imwrouqnn","k":"b","t":"mvz81ljwnvk6i","text":"A man sells his goods at $8\\frac{1}{3}\\%$ profit. Find the cost price of article if it is sold at Rs.65780.\n(a) 62730 (b) 58220 (c) 52730 (d) 60720","o":[],"a":-1,"x":"","ans":"(d) 60720","xh":1400,"xt":1797244940356,"c":1797240377980,"u":1797244940356},
@@ -5147,6 +5147,8 @@
 {"id":"mxobrigkqmqq7","k":"a","t":"mvz81ljwnvk6i","q":"mxo9gzlr63h4g","ms":0,"sel":-1,"ok":0,"ts":1797316374836,"src":"sol","u":1797316374836},
 {"id":"mxocdh8n51fvu","k":"a","t":"mvz81ljwnvk6i","q":"mxo9h6ks0v8ys","ms":0,"sel":-1,"ok":0,"ts":1797317399687,"src":"sol","u":1797317399687},
 {"id":"mxocoakh60mg9","k":"a","t":"mvz81ljwnvk6i","q":"mxo9h6ksf708j","ms":0,"sel":-1,"ok":0,"ts":1797317904257,"src":"sol","u":1797317904257},
-{"id":"mxojsfmwl90v9","k":"a","t":"mvz81ljwnvk6i","q":"mxo9h6kspq5n3","ms":0,"sel":-1,"ok":0,"ts":1797329854760,"src":"sol","u":1797329854760}
+{"id":"mxojsfmwl90v9","k":"a","t":"mvz81ljwnvk6i","q":"mxo9h6kspq5n3","ms":0,"sel":-1,"ok":0,"ts":1797329854760,"src":"sol","u":1797329854760},
+{"id":"mxoju4iza3tis","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabz7zqs7","ms":15482,"sel":-1,"ok":0,"ts":1797329933676,"u":1797329933676},
+{"id":"mxojue3sucsfm","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabzsjefq","ms":7971,"sel":-1,"ok":0,"ts":1797329946088,"u":1797329946088}
 ]
 }
