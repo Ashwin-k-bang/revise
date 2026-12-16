@@ -5324,7 +5324,7 @@
 {"id":"mxoy4tgnv1nye","k":"b","t":"mxoxvdqafvj2q","text":"If 10 → 1000, 11 → 1331, then 12 → ?\nSSC CGL 26/09/2025 (Shift 2)\n(a) 1796 (b) 1782 (c) 1728 (d) 1748","o":[],"a":-1,"x":"","ans":"(c) 1728","c":1797353947183,"u":1797353947175},
 {"id":"mxoy4tgnxdejo","k":"b","t":"mxoxvdqafvj2q","text":"Solve:\nJP : MK :: EX : ?\nSSC CGL 14/10/2025 (Shift 1)\n(a) VP (b) HN (c) VQ (d) UW","o":[],"a":-1,"x":"","ans":"(b) HN","c":1797353947189,"u":1797353947175},
 {"id":"mxoy4tgnxv7py","k":"b","t":"mxoxvdqafvj2q","text":"In the following question, find the pair that best expresses a similar relationship.\nHertz : Frequency :: Newton : ?\nSSC CGL 14/10/2025 (Shift 2)\n(a) Power (b) Temperature (c) Pressure (d) Force","o":[],"a":-1,"x":"","ans":"(d) Force","c":1797353947197,"u":1797353947175},
-{"id":"mxoy5dtmp6q49","k":"t","name":"Analogy Non Verbal","n":25,"s":"mxoxuwbp1rdff","c":1797353973562,"u":1797443327865},
+{"id":"mxoy5dtmp6q49","k":"t","name":"Analogy Non Verbal","n":31,"s":"mxoxuwbp1rdff","c":1797353973562,"u":1797443578335},
 {"id":"mxppuen40qwpa","k":"b","t":"mvz81ljwnvk6i","text":"A vendor sold 15 toys for ₹3000 and gained a profit of 25%. How many toys should he sell for ₹2816 to make a profit of 10%?\n(a) 15 (b) 16 (c) 17 (d) 18","o":[],"a":-1,"x":"","ans":"(b) 16","xh":1400,"tg":["time"],"c":1797400490659,"u":1797431657398},
 {"id":"mxppuen4j46jh","k":"b","t":"mvz81ljwnvk6i","text":"A person sells a product at a profit of 15%. If he had bought it for 10% less and sold it for ₹18 less, he would have gained 25%. Find the cost price of the product.\n(a) ₹600 (b) ₹650 (c) ₹700 (d) ₹720","o":[],"a":-1,"x":"","ans":"(d) ₹720","xh":1400,"xt":1797401195481,"tg":["time","important"],"c":1797400490656,"u":1797435765901},
 {"id":"mxppuen4lnlv6","k":"b","t":"mvz81ljwnvk6i","text":"An item is sold at a profit of 54%. If the purchase price is increased by ₹75 and the selling price is decreased by ₹66, the profit is 40.8%. What is the original purchase price (in ₹) of the item?\n(a) 1,300 (b) 1,000 (c) 1,500 (d) 1,400","o":[],"a":-1,"x":"","ans":"(a) 1,300","xh":2100,"xt":1797403334012,"tg":["doubt","important"],"c":1797400490657,"u":1797436968974},
@@ -5409,6 +5409,12 @@
 {"id":"mxqfcjzducwa6","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443327788,"u":1797443327785},
 {"id":"mxqfcjzdwx2n8","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443327804,"u":1797443327785},
 {"id":"mxqfcjzdy2fg1","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443327795,"u":1797443327785},
-{"id":"mxqfcjzdz4scx","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443327805,"u":1797443327785}
+{"id":"mxqfcjzdz4scx","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443327805,"u":1797443327785},
+{"id":"mxqfhx949pzho","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443578264,"u":1797443578264},
+{"id":"mxqfhx94dwhbj","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443578267,"u":1797443578264},
+{"id":"mxqfhx94gq7qn","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443578269,"u":1797443578264},
+{"id":"mxqfhx94hens1","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443578265,"u":1797443578264},
+{"id":"mxqfhx94os0u2","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443578266,"u":1797443578264},
+{"id":"mxqfhx94sv7sa","k":"b","t":"mxoy5dtmp6q49","text":"","o":[],"a":-1,"x":"","c":1797443578268,"u":1797443578264}
 ]
 }
