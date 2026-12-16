@@ -5136,7 +5136,7 @@
 {"id":"mxo9gzlrrbbd4","k":"b","t":"mvz81ljwnvk6i","text":"A trader sold two items for ₹5,000 each. He gained 20% on one and lost 20% on the other. Find his overall profit or loss.\n(a) ₹216.67 loss (b) ₹250 loss (c) ₹316.67 loss (d) ₹416.67 loss","o":[],"a":-1,"x":"","ans":"(d) ₹416.67 loss","c":1797312524610,"u":1797312524607},
 {"id":"mxo9h6ks0v8ys","k":"b","t":"mvz81ljwnvk6i","text":"A person bought two buffaloes for ₹11,520. One is sold at a loss of 15% and the other is sold at a gain of 19%. If the selling price of both buffaloes is equal, find the cost price of the first one.\n(a) ₹6,700 (b) ₹6,715 (c) ₹6,720 (d) ₹6,710","o":[],"a":-1,"x":"","ans":"(c) ₹6,720","xh":1400,"xt":1797317403704,"c":1797312533644,"u":1797317403704},
 {"id":"mxo9h6ksf708j","k":"b","t":"mvz81ljwnvk6i","text":"The selling prices of articles A and B are the same. A is sold at a profit of 28 percent and B is sold at a loss of 24 percent. If the total selling price of the both articles is Rs. 48640, then what is the cost price of A and B, respectively?\n(a) Rs.26000, Rs.40000 (b) Rs.17000, Rs.28000 (c) Rs.19000, Rs.32000 (d) Rs.24000, Rs.38000","o":[],"a":-1,"x":"","ans":"(c) Rs.19000, Rs.32000","xh":1400,"xt":1797317906748,"tg":["doubt","important"],"c":1797312533645,"u":1797317991357},
-{"id":"mxo9h6kspq5n3","k":"b","t":"mvz81ljwnvk6i","text":"Two articles were sold for ₹3,000 each, with no loss and profit in the entire transaction. If one was sold at a profit of 25%, then the loss incurred on the second article is ___.\n(a) 10% (b) $18\\frac{2}{3}\\%$ (c) $16\\frac{2}{3}\\%$ (d) $15\\frac{2}{3}\\%$","o":[],"a":-1,"x":"","ans":"(c) $16\\frac{2}{3}\\%$","xh":1400,"c":1797312533646,"u":1797329854752},
+{"id":"mxo9h6kspq5n3","k":"b","t":"mvz81ljwnvk6i","text":"Two articles were sold for ₹3,000 each, with no loss and profit in the entire transaction. If one was sold at a profit of 25%, then the loss incurred on the second article is ___.\n(a) 10% (b) $18\\frac{2}{3}\\%$ (c) $16\\frac{2}{3}\\%$ (d) $15\\frac{2}{3}\\%$","o":[],"a":-1,"x":"","ans":"(c) $16\\frac{2}{3}\\%$","xh":1400,"tg":["mastered"],"c":1797312533646,"u":1797429610140},
 {"id":"mxoa1x8mn7hf3","k":"a","t":"mvz81ljwnvk6i","q":"mxo9gqgjali9o","ms":0,"sel":-1,"ok":0,"ts":1797313501318,"src":"sol","u":1797313501318},
 {"id":"mxoa3spht7z38","k":"a","t":"mvz81ljwnvk6i","q":"mxo9gqgjir02d","ms":0,"sel":-1,"ok":0,"ts":1797313588757,"src":"sol","u":1797313588757},
 {"id":"mxoabsg4qbjbd","k":"a","t":"mvz81ljwnvk6i","q":"mxo9gqgjaselp","ms":0,"sel":-1,"ok":0,"ts":1797313961668,"src":"sol","u":1797313961668},
@@ -5358,6 +5358,7 @@
 {"id":"mxq6ljx19c6lu","k":"a","t":"mvz81ljwnvk6i","q":"mxnisvcyeinqt","ms":49175,"sel":-1,"ok":0,"ts":1797428631061,"u":1797428631061},
 {"id":"mxq6nn3dxr3an","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zv9weco","ms":68503,"sel":-1,"ok":0,"ts":1797428728489,"u":1797428728489},
 {"id":"mxq6oh75ir57e","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zv5mscq","ms":30056,"sel":-1,"ok":0,"ts":1797428767505,"u":1797428767505},
-{"id":"mxq6z4fyvjnsr","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zv5mscq","ms":29153,"sel":-1,"ok":0,"ts":1797429264190,"u":1797429264191}
+{"id":"mxq6z4fyvjnsr","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zv5mscq","ms":29153,"sel":-1,"ok":0,"ts":1797429264190,"u":1797429264191},
+{"id":"mxq76jdguqijt","k":"a","t":"mvz81ljwnvk6i","q":"mxo9h6kspq5n3","ms":19630,"sel":-1,"ok":0,"ts":1797429610132,"u":1797429610132}
 ]
 }
