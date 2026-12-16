@@ -193,6 +193,24 @@ async function savePad(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')savePad()});
 
+/* keyboard: Space stops a running stopwatch; once the solution is shown, Right / Left = Next / Previous */
+const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test((e.target&&e.target.tagName)||'')||(e.target&&e.target.isContentEditable);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||typing(e)||$('#dlg').open)return;
+  if(e.code==='Space'||e.key===' '){
+    if(!t0)return;                       // only while the timer is running
+    e.preventDefault();if(e.repeat)return;
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    $('#sb').click();return;
+  }
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    if(!shown)return;                    // only while the solution is being viewed
+    const b=$(e.key==='ArrowRight'?'#nx':'#pv');
+    if(b&&!b.disabled){e.preventDefault();b.click()}
+  }
+});
+document.addEventListener('keyup',e=>{if((e.code==='Space'||e.key===' ')&&!typing(e)&&($('#dlg').open||t0))e.preventDefault()});   // stops a focused button from also firing on key release
+
 RV.open().then(async()=>{
   const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&a.src!=='sol').map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
