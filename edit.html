@@ -54,7 +54,7 @@ function build(){
   const i=cur?B.findIndex(x=>x.id===cur.id):-1;
   $('#main').innerHTML=`
   ${cur?`<div class="btns" style="margin:0 0 4px"><button id="pv" ${i<=0?'disabled':''}>&larr; Previous (#${i})</button><button id="nx" ${i>=B.length-1?'disabled':''}>Next (#${i+2}) &rarr;</button></div>`:''}
-  <div class="lr"><label for="bQ">Question (include the options in the text if it has any)</label><label class="sm" for="bI">&#128247; Picture</label><input id="bI" type="file" accept="image/*" hidden></div>
+  <div class="lr"><label for="bQ">Question (include the options in the text if it has any; you can paste a picture here)</label><label class="sm" for="bI">&#128247; Picture</label><input id="bI" type="file" accept="image/*" hidden></div>
   <textarea id="bQ" rows="2"></textarea>
   <div class="mv" id="mvQ" hidden></div>
   <div class="note">Maths: write LaTeX between dollar signs, e.g. $\\dfrac{a}{b}$, $\\sin\\theta$, $x^2$, $\\sqrt{x}$. A preview appears under the box.</div>
@@ -75,9 +75,7 @@ function build(){
   showXi();fitTa();mathPv();
   $('#xT').onclick=openSol;
   $('#xpv').onclick=e=>{if(e.target.id==='rmX'){noXi=true;showXi()}};
-  $('#bI').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
-    r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
-      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.55);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)};
+  $('#bI').onchange=e=>{const f=e.target.files[0];if(f)addImg(f);e.target.value=''};
   if(cur){$('#pv').onclick=()=>step(i-1);$('#nx').onclick=()=>step(i+1)}
   if(cur)logR();
   $('#bSave').onclick=()=>save(false);
@@ -100,6 +98,16 @@ $('#main').addEventListener('input',mathPv);
 function fitTa(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
 $('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}});
 addEventListener('resize',fitTa);
+/* picture from the file picker or the clipboard: shrunk and saved as JPEG (white behind transparent areas) */
+function addImg(f){const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.55);noImg=false;showPv()};im.src=r.result};r.readAsDataURL(f)}
+/* paste (Ctrl/Cmd+V, or Paste from the touch menu) while in the question box, or with no box selected */
+document.addEventListener('paste',e=>{
+  const t=e.target;if(!$('#bQ')||(t.id!=='bQ'&&/^(TEXTAREA|INPUT)$/.test(t.tagName)))return;
+  const it=[...(e.clipboardData?.items||[])].find(i=>i.kind==='file'&&i.type.startsWith('image/')),f=it&&it.getAsFile();
+  if(f){e.preventDefault();addImg(f)}
+});
 function showPv(){const s=img||(!noImg&&cur&&cur.img)||'';
   $('#pvw').innerHTML=s?`<img class="pv" src="${s}" alt="Question picture"><button type="button" id="rmI" style="margin-top:8px;padding:6px 12px">Remove picture</button>`:''}
 function showTg(){document.querySelectorAll('#tgs button').forEach(b=>b.classList.toggle('on',tg.includes(b.dataset.t)))}
