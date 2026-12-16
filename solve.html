@@ -102,6 +102,13 @@ function toggle(){
   $('#dmsg').textContent='Time '+fmt(acc);$('#dtg').innerHTML=tgHtml(cur);
   $('#dlg').showModal();$('#rec').focus();   // Record is the default choice
 }
+/* Space = Start / Stop from anywhere on the page (not while typing, not while the dialog is open) */
+const spaceOk=e=>{const t=e.target,d=$('#dlg');
+  if(e.code!=='Space'||e.repeat||d.open||e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||(t.tagName==='BUTTON'&&t.id!=='sb')))return false;
+  return !$('#sb').disabled};
+addEventListener('keydown',e=>{if(!spaceOk(e))return;e.preventDefault();toggle()});
+addEventListener('keyup',e=>{if(e.code==='Space'&&e.target&&e.target.id==='sb')e.preventDefault()});   // stops the focused button from clicking a second time
 /* dialog keyboard: left / right arrows move between Discard, CNS and Record; Enter presses the focused one (Record by default) */
 $('#dlg').addEventListener('keydown',e=>{
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
