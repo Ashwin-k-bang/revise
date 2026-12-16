@@ -19,10 +19,19 @@ textarea{resize:vertical;min-height:120px}
 #bV{max-height:45vh;overflow-y:auto}.mv small{color:var(--mute)}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
+button:disabled{opacity:.5;cursor:default}
 button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
 .btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.btns button{flex:1}
 .err{color:var(--rec);font-size:13px;min-height:18px}.note{font-size:13px;color:var(--mute)}
 .danger{color:var(--rec)}
+.sm{padding:8px 14px;font-size:14px;white-space:nowrap;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;display:inline-block;margin:0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--mute);font-size:14px;background:var(--card)}
+.drop.over{border-color:var(--acc);color:var(--ink)}
+#pH{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:8px}
+.ph{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.ph img{display:block;width:100%;height:100px;object-fit:cover}
+.ph .n{position:absolute;left:4px;top:4px;background:rgba(23,48,45,.75);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.ph button{position:absolute;right:4px;top:4px;padding:0;width:26px;height:26px;border-radius:50%;line-height:1;font-size:16px;background:rgba(255,255,255,.92);color:#17302D;border:1px solid var(--line)}
 img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-top:8px}
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
@@ -50,22 +59,101 @@ function parseBatch(s){
     return{text,ans};
   }).filter(q=>q.text);
 }
+
+/* photos: every picture becomes its own question. Same compression as the edit page (640 px, JPEG .55) */
+let PH=[],pending=0,pvT=0;
+const MAX_PH=60;
+function compress(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.55))};
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('unreadable'))};
+    im.src=url;
+  });
+}
+async function addFiles(files){
+  const l=[...files].filter(f=>f&&/^image\//.test(f.type)||/\.(heic|heif)$/i.test(f&&f.name||''));
+  if(!l.length)return;
+  let bad=0,skipped=0;
+  pending+=l.length;refresh();
+  for(const f of l){
+    if(PH.length>=MAX_PH){skipped++;pending--;continue}
+    try{PH.push({id:RV.uid(),src:await compress(f)})}catch(e){bad++}
+    pending--;renderPh();refresh();
+  }
+  const msgs=[];
+  if(bad)msgs.push(bad+' picture'+(bad===1?'':'s')+' could not be read (HEIC may not be supported in this browser).');
+  if(skipped)msgs.push(skipped+' skipped: limit is '+MAX_PH+' pictures per batch.');
+  $('#bErr').textContent=msgs.join(' ');
+}
+function renderPh(){
+  $('#pH').innerHTML=PH.map((p,i)=>`<div class="ph"><img src="${p.src}" alt="Question picture ${i+1}"><span class="n">${i+1}</span><button type="button" data-rm="${p.id}" aria-label="Remove picture ${i+1}">&times;</button></div>`).join('');
+  $('#phHead').textContent=PH.length?PH.length+' picture'+(PH.length===1?'':'s')+' ready, each will be one question (in this order, after any typed questions).':'No pictures added.';
+  $('#phClr').hidden=!PH.length;
+}
+function refresh(){
+  const l=parseBatch($('#bT').value);
+  const parts=[];
+  if(l.length)parts.push(l.length+' typed question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer');
+  if(PH.length)parts.push(PH.length+' picture question'+(PH.length===1?'':'s'));
+  if(pending)parts.push('processing '+pending+' picture'+(pending===1?'':'s')+'...');
+  $('#bP').textContent=parts.length?parts.join(' · ')+'.':'';
+  $('#bGo').disabled=pending>0;
+  return l;
+}
 $('#ttl').textContent='Batch upload';
 $('#main').innerHTML=`
   <p class="note" style="margin:0">Paste a numbered list (1. 2. 3. ...) with the options under each question. Put the correct option between <b>&lt; &gt;</b>, for example <code>&lt;(b) 12&gt;</code>. The brackets are removed from the question and the text inside is saved as its answer.</p>
   <textarea id="bT" style="min-height:320px" placeholder="1. What is 2+2?&#10;(a) 3&#10;&lt;(b) 4&gt;&#10;(c) 5&#10;2. Next question..."></textarea>
   <div class="note" id="bP" role="status"></div>
   <div id="bV" aria-label="Preview"></div>
+
+  <label style="margin-top:18px">Pictures: each picture becomes one question</label>
+  <div class="drop" id="drop">Paste pictures here (Ctrl/Cmd+V), drag them in, or choose several at once.<br><br>
+    <label class="sm" for="bF">&#128247; Choose pictures</label>
+    <input id="bF" type="file" accept="image/*" multiple hidden>
+  </div>
+  <div class="note" id="phHead" role="status">No pictures added.</div>
+  <div id="pH"></div>
+  <div class="btns" style="margin-top:6px"><button type="button" id="phClr" hidden>Remove all pictures</button></div>
+  <div class="err" id="bErr" role="alert"></div>
+
   <div class="btns"><button class="pri" id="bGo">Import questions</button></div>`;
-let pvT=0;
-$('#bT').oninput=()=>{const l=parseBatch($('#bT').value);$('#bP').textContent=l.length?l.length+' question'+(l.length===1?'':'s')+' found, '+l.filter(q=>q.ans).length+' with an answer.':'';
+
+$('#bT').oninput=()=>{const l=refresh();
   clearTimeout(pvT);pvT=setTimeout(()=>{   // preview with formulas ($ $) drawn
     $('#bV').innerHTML=l.map((q,i)=>`<div class="mv"><b>${i+1}.</b> ${esc(q.text)}${q.ans?'<br><small>Answer: </small>'+esc(q.ans):'<br><small>No answer marked</small>'}</div>`).join('');
     if(window.RVMath)document.querySelectorAll('#bV .mv').forEach(RVMath.render)},300)};
+
+$('#bF').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('#pH').onclick=e=>{const b=e.target.closest('button[data-rm]');if(!b)return;PH=PH.filter(p=>p.id!==b.dataset.rm);renderPh();refresh()};
+$('#phClr').onclick=()=>{PH=[];renderPh();refresh()};
+
+/* paste: pictures from the clipboard are taken, plain text pastes into the box as usual */
+document.addEventListener('paste',e=>{
+  const cd=e.clipboardData;if(!cd)return;
+  const fs=[];
+  for(const it of cd.items||[])if(it.kind==='file'&&/^image\//.test(it.type)){const f=it.getAsFile();if(f)fs.push(f)}
+  if(!fs.length&&cd.files)for(const f of cd.files)if(/^image\//.test(f.type))fs.push(f);
+  if(fs.length){e.preventDefault();addFiles(fs)}
+});
+/* drag and drop */
+const dz=$('#drop');
+['dragenter','dragover'].forEach(v=>document.addEventListener(v,e=>{if(e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files')){e.preventDefault();dz.classList.add('over')}}));
+['dragleave','drop'].forEach(v=>document.addEventListener(v,e=>{if(v==='dragleave'&&e.relatedTarget)return;dz.classList.remove('over')}));
+document.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length){e.preventDefault();addFiles(e.dataTransfer.files)}});
+
 $('#bGo').onclick=async()=>{
-  const l=parseBatch($('#bT').value);if(!l.length){$('#bP').textContent='No numbered questions found. Start each one with 1. 2. 3. ...';return}
+  const l=parseBatch($('#bT').value);
+  if(!l.length&&!PH.length){$('#bP').textContent='Nothing to import. Type a numbered list (1. 2. 3. ...) or add pictures.';return}
+  $('#bGo').disabled=true;
   const d=await RV.all(),n=Math.max(Date.now(),Math.max(0,...d.bank.filter(b=>b.t===tid).map(b=>b.c||0))+1);
-  await RV.putMany(l.map((q,i)=>({id:RV.uid(),k:'b',t:tid,c:n+i,text:q.text.slice(0,4000),o:[],a:-1,ans:q.ans.slice(0,2000),x:''})));
+  const recs=l.map((q,i)=>({id:RV.uid(),k:'b',t:tid,c:n+i,text:q.text.slice(0,4000),o:[],a:-1,ans:q.ans.slice(0,2000),x:''}));
+  PH.forEach((p,i)=>recs.push({id:RV.uid(),k:'b',t:tid,c:n+l.length+i,text:'',o:[],a:-1,ans:'',x:'',img:p.src}));   // one question per picture
+  await RV.putMany(recs);
   await syncCount(tid);goBack();
 };
 RV.open().then(()=>RV.start(15000));
