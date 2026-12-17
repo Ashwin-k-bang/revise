@@ -5555,7 +5555,7 @@
 {"id":"mxqh1abawayvg","k":"b","t":"mxqgrfd8zbbxq","text":"","o":[],"a":-1,"x":"","c":1797446161276,"u":1797446161270},
 {"id":"mxqh1abaxxg8c","k":"b","t":"mxqgrfd8zbbxq","text":"","o":[],"a":-1,"x":"","c":1797446161281,"u":1797446161270},
 {"id":"mxqh1abaz97ry","k":"b","t":"mxqgrfd8zbbxq","text":"","o":[],"a":-1,"x":"","c":1797446161286,"u":1797446161270},
-{"id":"mxr5txbn8x90f","k":"t","name":"Speed = Distance / Time","n":29,"c":1797487808243,"u":1797491230438},
+{"id":"mxr5txbn8x90f","k":"t","name":"Speed = Distance / Time","n":148,"c":1797487808243,"u":1797491460051},
 {"id":"mxr5y86g3gbj8","k":"b","t":"mxr5txbn8x90f","text":"30 m/sec is equal to:\n(a) 90 km/hr (b) 100 km/hr (c) 108 km/hr (d) 120 km/hr","o":[],"a":-1,"x":"","ans":"(c) 108 km/hr","xh":1400,"c":1797488008939,"u":1797490993796},
 {"id":"mxr5y86g56odm","k":"b","t":"mxr5txbn8x90f","text":"A speed of 72 km/hr is the same as:\n(a) 15 m/s (b) 20 m/s (c) 25 m/s (d) 30 m/s","o":[],"a":-1,"x":"","ans":"(b) 20 m/s","xh":1400,"c":1797488008936,"u":1797490860165},
 {"id":"mxr5y86g97vjl","k":"b","t":"mxr5txbn8x90f","text":"7.5 m/sec is the same as:\n(a) 25 km/hr (b) 27 km/hr (c) 30 km/hr (d) 36 km/hr","o":[],"a":-1,"x":"","ans":"(b) 27 km/hr","xh":1400,"c":1797488008940,"u":1797491071942},
@@ -5706,6 +5706,11 @@
 {"id":"mxr7obuwyk23f","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86gfzqm9","ms":0,"sel":-1,"ok":0,"ts":1797490906376,"src":"sol","u":1797490906376},
 {"id":"mxr7q7bcyvuxb","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86g3gbj8","ms":0,"sel":-1,"ok":0,"ts":1797490993801,"src":"sol","u":1797490993801},
 {"id":"mxr7rvm3li1q6","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86g97vjl","ms":0,"sel":-1,"ok":0,"ts":1797491071947,"src":"sol","u":1797491071947},
-{"id":"mxr7ugtc7uxel","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynzcukf","ms":0,"sel":-1,"ok":0,"ts":1797491192736,"src":"sol","u":1797491192736}
+{"id":"mxr7ugtc7uxel","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynzcukf","ms":0,"sel":-1,"ok":0,"ts":1797491192736,"src":"sol","u":1797491192736},
+{"id":"mxr8070p9d7tl","k":"b","t":"mxr5txbn8x90f","text":"If Rohan runs at a speed of 15 km/hr, in how much time will he take to cover a distance of 500 meter?\n(a) 1 min (b) 1.5 min (c) 2 min (d) 2.5 min","o":[],"a":-1,"x":"","ans":"(c) 2 min","c":1797491459981,"u":1797491459977},
+{"id":"mxr8070p9yoaa","k":"b","t":"mxr5txbn8x90f","text":"17.5 m/sec is equal to:\n(a) 54 km/hr (b) 63 km/hr (c) 72 km/hr (d) 81 km/hr","o":[],"a":-1,"x":"","ans":"(b) 63 km/hr","c":1797491459977,"u":1797491459977},
+{"id":"mxr8070pk8gf5","k":"b","t":"mxr5txbn8x90f","text":"Which is smaller: a speed of 25 m/sec or a speed of 80 km/hr?\n(a) 25 m/sec (b) 80 km/hr (c) Both are equal / दोनों बराबर हैं (d) Cannot be determined / तय नहीं किया जा सकता","o":[],"a":-1,"x":"","ans":"(b) 80 km/hr","c":1797491459979,"u":1797491459977},
+{"id":"mxr8070pty12j","k":"b","t":"mxr5txbn8x90f","text":"Which is greater: a speed of 36 km/hr or a speed of 11.5 m/sec?\n(a) 36 km/hr (b) 11.5 m/sec (c) Both are equal / दोनों बराबर हैं (d) Cannot be determined / तय नहीं किया जा सकता","o":[],"a":-1,"x":"","ans":"(b) 11.5 m/sec","c":1797491459978,"u":1797491459977},
+{"id":"mxr8070pvpou4","k":"b","t":"mxr5txbn8x90f","text":"The speed of a cyclist is 5 m/sec. Find the speed in km/hr.\n(a) 15 km/hr (b) 18 km/hr (c) 20 km/hr (d) 24 km/hr","o":[],"a":-1,"x":"","ans":"(b) 18 km/hr","c":1797491459980,"u":1797491459977}
 ]
 }
