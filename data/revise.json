@@ -5558,7 +5558,7 @@
 {"id":"mxr5txbn8x90f","k":"t","name":"Speed = Distance / Time","n":147,"c":1797487808243,"u":1797521541898},
 {"id":"mxr5y86g3gbj8","k":"b","t":"mxr5txbn8x90f","text":"30 m/sec is equal to:\n(a) 90 km/hr (b) 100 km/hr (c) 108 km/hr (d) 120 km/hr","o":[],"a":-1,"x":"","ans":"(c) 108 km/hr","xh":1400,"tg":["mastered"],"c":1797488008939,"u":1797523816163},
 {"id":"mxr5y86g56odm","k":"b","t":"mxr5txbn8x90f","text":"A speed of 72 km/hr is the same as:\n(a) 15 m/s (b) 20 m/s (c) 25 m/s (d) 30 m/s","o":[],"a":-1,"x":"","ans":"(b) 20 m/s","xh":1400,"xt":1797491861688,"tg":["important"],"c":1797488008936,"u":1797522351475},
-{"id":"mxr5y86g97vjl","k":"b","t":"mxr5txbn8x90f","text":"7.5 m/sec is the same as:\n(a) 25 km/hr (b) 27 km/hr (c) 30 km/hr (d) 36 km/hr","o":[],"a":-1,"x":"","ans":"(b) 27 km/hr","xh":1400,"xt":1797491527325,"c":1797488008940,"u":1797491527325},
+{"id":"mxr5y86g97vjl","k":"b","t":"mxr5txbn8x90f","text":"7.5 m/sec is the same as:\n(a) 25 km/hr (b) 27 km/hr (c) 30 km/hr (d) 36 km/hr","o":[],"a":-1,"x":"","ans":"(b) 27 km/hr","xh":1400,"xt":1797491527325,"tg":["mastered"],"c":1797488008940,"u":1797528585521},
 {"id":"mxr5y86gch7c7","k":"b","t":"mxr5txbn8x90f","text":"108 km/hr is equal to:\n(a) 25 m/sec (b) 30 m/sec (c) 35 m/sec (d) 40 m/sec","o":[],"a":-1,"x":"","ans":"(b) 30 m/sec","xh":1400,"tg":["mastered"],"c":1797488008937,"u":1797523775850},
 {"id":"mxr5y86gfzqm9","k":"b","t":"mxr5txbn8x90f","text":"A speed of 90 km per hour is the same as:\n(a) 20 m/sec (b) 25 m/sec (c) 30 m/sec (d) 35 m/sec","o":[],"a":-1,"x":"","ans":"(b) 25 m/sec","xh":1400,"tg":["mastered"],"c":1797488008938,"u":1797523793765},
 {"id":"mxr5z7yn2ukqc","k":"b","t":"mxr5txbn8x90f","text":"A bus is to cover a distance of 216 km. If the speed of this bus is 20 m/s, then what will be the time taken?\n(a) 2 hrs (b) 3 hrs (c) 4 hrs (d) 5 hrs","o":[],"a":-1,"x":"","ans":"(b) 3 hrs","xh":1400,"xt":1797493354787,"c":1797488055314,"u":1797493354787},
@@ -5753,6 +5753,7 @@
 {"id":"mxrraqdm7gn7j","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafiujrci","ms":41923,"sel":-1,"ok":0,"ts":1797523864330,"u":1797523864330},
 {"id":"mxrtvj5a7fs4s","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafirfz03","ms":54858,"sel":-1,"ok":0,"ts":1797528193966,"u":1797528193966},
 {"id":"mxru2u3dzytth","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafirfz03","ms":37573,"sel":-1,"ok":0,"ts":1797528534745,"u":1797528534745},
-{"id":"mxru3ichvhnup","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafirm8sj","ms":28312,"sel":-1,"ok":0,"ts":1797528566177,"u":1797528566177}
+{"id":"mxru3ichvhnup","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafirm8sj","ms":28312,"sel":-1,"ok":0,"ts":1797528566177,"u":1797528566177},
+{"id":"mxru3x9mle24t","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86g97vjl","ms":15158,"sel":-1,"ok":0,"ts":1797528585514,"u":1797528585514}
 ]
 }
