@@ -18,6 +18,9 @@ button.on,button.pri{background:var(--acc);border-color:var(--acc);color:var(--b
 #qc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 #qh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:4px}
 #qh button{padding:3px 10px;font-size:13px}
+#qh .ba{display:flex;gap:6px}
+#qh #imp{font-weight:600;color:#D97706;border:2px solid #F59E0B;background:var(--card)}
+#qh #imp.on{background:#F59E0B;color:#17302D}
 #qt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
 #qc img{max-width:100%;max-height:22vh;border-radius:8px;display:block;margin-top:8px}
 #wrap{max-width:1000px;margin:10px auto 16px;padding:0 8px}
@@ -45,7 +48,7 @@ button:disabled{opacity:.35;cursor:default}
 </header>
 <div id="mi">Write mode</div>
 <div id="app">
-<div id="q"><div id="qc"><div id="qh"><span>Question</span><button id="qtg">Hide</button></div><div id="qb"><div id="qt"></div><div id="qi"></div></div></div></div>
+<div id="q"><div id="qc"><div id="qh"><span>Question</span><span class="ba"><button id="imp" type="button" aria-pressed="false"></button><button id="qtg">Hide</button></span></div><div id="qb"><div id="qt"></div><div id="qi"></div></div></div></div>
 <div id="wrap"><canvas id="cv"></canvas></div>
 </div>
 <script>
@@ -143,8 +146,15 @@ function undo(){if(draw||!U.length)return;const h=U.pop();R.push(h);S=h.b.slice(
 function redo(){if(draw||!R.length)return;const h=R.pop();U.push(h);S=h.a.slice();bg=h.ga;paint(cx,true);dirty=true;hb()}
 $('#un').onclick=undo;$('#re').onclick=redo;hb();
 $('#cl').onclick=()=>{if((S.length||bg)&&confirm('Clear everything you wrote?')){hp(S,[],bg,null);S=[];bg=null;paint(cx,true);dirty=true}};
+/* Important tag: shows whether this question has it; tap to switch it on or off (applied when you press Save, dropped on Cancel) */
+const TG_ORDER=['time','doubt','important','mastered'];
+let tg=[],tgDirty=false;
+const tgOf=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
+function showImp(){const on=tg.includes('important'),b=$('#imp');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'\u2605 Important: ON':'\u2606 Important: OFF'}
+$('#imp').onclick=()=>{tg=tg.includes('important')?tg.filter(t=>t!=='important'):TG_ORDER.filter(t=>tg.includes(t)||t==='important');tgDirty=!sameTg();showImp()};
+const sameTg=()=>tg.join()===tgOf(cur).join();
 $('#qtg').onclick=()=>{const h=!$('#qb').hidden;$('#qb').hidden=h;$('#qtg').textContent=h?'Show':'Hide'};
-$('#back').onclick=()=>{if(dirty&&!confirm('Discard your changes to the solution?'))return;location.replace(editUrl)};
+$('#back').onclick=()=>{if((dirty||tgDirty)&&!confirm('Discard your changes to the solution?'))return;location.replace(editUrl)};
 /* Save: only the written area (bounding box of the ink plus a margin) becomes the solution picture */
 $('#sv').onclick=async()=>{
   const btn=$('#sv');if(btn.disabled)return;
@@ -162,7 +172,7 @@ $('#sv').onclick=async()=>{
       if(xi.length<100)throw new Error('Could not render the picture (page too tall for this device)');
     }
     const firstSol=!(cur.x||cur.xi)&&!!xi;
-    const rec={...cur,xi,xs:xs,xh:xh};if(!cur.xi&&xi)rec.xit=Date.now();   // when the handwriting was first added (counts toward 'practiced today')if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
+    const rec={...cur,xi,xs:xs,xh:xh};if(tg.length)rec.tg=TG_ORDER.filter(t=>tg.includes(t));else delete rec.tg;if(!cur.xi&&xi)rec.xit=Date.now();   // when the handwriting was first added (counts toward 'practiced today')if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
     await Promise.race([RV.put(rec),new Promise((_,j)=>setTimeout(()=>j(new Error('Saving timed out')),15000))]);
     if(firstSol)await RV.put({id:RV.uid(),k:'a',t:tid,q:cur.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});   // solution added = practiced, time Nil
     dirty=false;location.replace(editUrl);
@@ -177,6 +187,7 @@ app.addEventListener('scroll',()=>{if(draw&&Math.abs(app.scrollTop-lockY)>.5)app
 RV.open().then(async()=>{
   const d=await RV.all();cur=d.bank.find(b=>b.id===qid)||null;
   if(!cur){document.body.innerHTML='<p style="padding:16px">Question not found. It may have been deleted.</p>';return}
+  tg=tgOf(cur);showImp();
   $('#qt').textContent=cur.text||'';window.RVMath&&RVMath.render($('#qt'));
   if(cur.img){const i=new Image();i.src=cur.img;i.alt='Question picture';$('#qi').appendChild(i)}
   S=cur.xs||[];H=cur.xh||1400;
