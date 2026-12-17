@@ -209,6 +209,14 @@ async function savePad(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')savePad()});
 
+/* keyboard: right arrow = Next question, left arrow = Previous question (ignored while typing or when a dialog is open) */
+addEventListener('keydown',e=>{
+  if((e.key!=='ArrowLeft'&&e.key!=='ArrowRight')||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  const d=document.getElementById('dlg');if(d&&d.open)return;
+  const b=document.getElementById(e.key==='ArrowRight'?'nx':'pv');
+  if(b&&!b.disabled){e.preventDefault();b.click()}
+});
 RV.open().then(async()=>{
   const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&a.src!=='sol').map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
