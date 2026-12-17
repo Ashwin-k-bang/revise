@@ -5560,7 +5560,7 @@
 {"id":"mxr5y86g56odm","k":"b","t":"mxr5txbn8x90f","text":"A speed of 72 km/hr is the same as:\n(a) 15 m/s (b) 20 m/s (c) 25 m/s (d) 30 m/s","o":[],"a":-1,"x":"","ans":"(b) 20 m/s","xh":1400,"c":1797488008936,"u":1797490860165},
 {"id":"mxr5y86g97vjl","k":"b","t":"mxr5txbn8x90f","text":"7.5 m/sec is the same as:\n(a) 25 km/hr (b) 27 km/hr (c) 30 km/hr (d) 36 km/hr","o":[],"a":-1,"x":"","ans":"(b) 27 km/hr","c":1797488008940,"u":1797488008936},
 {"id":"mxr5y86gch7c7","k":"b","t":"mxr5txbn8x90f","text":"108 km/hr is equal to:\n(a) 25 m/sec (b) 30 m/sec (c) 35 m/sec (d) 40 m/sec","o":[],"a":-1,"x":"","ans":"(b) 30 m/sec","xh":1400,"c":1797488008937,"u":1797490888906},
-{"id":"mxr5y86gfzqm9","k":"b","t":"mxr5txbn8x90f","text":"A speed of 90 km per hour is the same as:\n(a) 20 m/sec (b) 25 m/sec (c) 30 m/sec (d) 35 m/sec","o":[],"a":-1,"x":"","ans":"(b) 25 m/sec","c":1797488008938,"u":1797488008936},
+{"id":"mxr5y86gfzqm9","k":"b","t":"mxr5txbn8x90f","text":"A speed of 90 km per hour is the same as:\n(a) 20 m/sec (b) 25 m/sec (c) 30 m/sec (d) 35 m/sec","o":[],"a":-1,"x":"","ans":"(b) 25 m/sec","xh":1400,"c":1797488008938,"u":1797490906370},
 {"id":"mxr5z7yn2ukqc","k":"b","t":"mxr5txbn8x90f","text":"A bus is to cover a distance of 216 km. If the speed of this bus is 20 m/s, then what will be the time taken?\n(a) 2 hrs (b) 3 hrs (c) 4 hrs (d) 5 hrs","o":[],"a":-1,"x":"","ans":"(b) 3 hrs","c":1797488055314,"u":1797488055311},
 {"id":"mxr5z7ynh827p","k":"b","t":"mxr5txbn8x90f","text":"What distance will be covered by a bus moving at 90 km/h in 30 seconds?\n(a) 600 m (b) 750 m (c) 800 m (d) 900 m","o":[],"a":-1,"x":"","ans":"(b) 750 m","c":1797488055315,"u":1797488055311},
 {"id":"mxr5z7ynirki5","k":"b","t":"mxr5txbn8x90f","text":"A car travels 0.875 km in 1 minute. How far does it travel in 1 hour 45 minutes?\n(a) 91.875km (b) 94.576 km (c) 95.444 km (d) 92.582 km","o":[],"a":-1,"x":"","ans":"(a) 91.875km","c":1797488055312,"u":1797488055311},
@@ -5588,6 +5588,7 @@
 {"id":"mxr6zgxwyb6hp","k":"b","t":"mxr5txbn8x90f","text":"A boy goes to school at 4 km/hr and returns at a speed of 3 km/hr. if he takes 7 hrs in all. Find the distance from his village to school?\n(a) 10 km (b) 12 km (c) 14 km (d) 16 km","o":[],"a":-1,"x":"","ans":"(b) 12 km","c":1797489746567,"u":1797489746564},
 {"id":"mxr7cy7cj7v18","k":"n","t":"mxr5txbn8x90f","h":1400,"c":1797490375464,"u":1797490803349},
 {"id":"mxr7nc7jnuqdp","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86g56odm","ms":0,"sel":-1,"ok":0,"ts":1797490860176,"src":"sol","u":1797490860176},
-{"id":"mxr7nydqgwwxy","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86gch7c7","ms":0,"sel":-1,"ok":0,"ts":1797490888910,"src":"sol","u":1797490888910}
+{"id":"mxr7nydqgwwxy","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86gch7c7","ms":0,"sel":-1,"ok":0,"ts":1797490888910,"src":"sol","u":1797490888910},
+{"id":"mxr7obuwyk23f","k":"a","t":"mxr5txbn8x90f","q":"mxr5y86gfzqm9","ms":0,"sel":-1,"ok":0,"ts":1797490906376,"src":"sol","u":1797490906376}
 ]
 }
