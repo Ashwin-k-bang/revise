@@ -5722,7 +5722,7 @@
 {"id":"mxr96p7rot1tx","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynh827p","ms":0,"sel":-1,"ok":0,"ts":1797493443111,"src":"sol","u":1797493443111},
 {"id":"mxr9apk6elk2a","k":"a","t":"mxr5txbn8x90f","q":"mxr6058mm26gl","ms":0,"sel":-1,"ok":0,"ts":1797493630182,"src":"sol","u":1797493630182},
 {"id":"mxr9fevrtmonx","k":"a","t":"mxr5txbn8x90f","q":"mxr6058mxtytl","ms":0,"sel":-1,"ok":0,"ts":1797493849623,"src":"sol","u":1797493849623},
-{"id":"mxr9h43q2z3ob","k":"b","t":"mxr5txbn8x90f","text":"1. Kabir covers a distance of 324 km in 4 hours. What is his speed in m/sec?\n(a) 20 m/sec <(b) 22.5 m/sec> (c) 25 m/sec (d) 27.5 m/sec","o":[],"a":-1,"x":"","xh":1400,"c":1797493928966,"u":1797493986011},
+{"id":"mxr9h43q2z3ob","k":"b","t":"mxr5txbn8x90f","text":"1. Kabir covers a distance of 324 km in 4 hours. What is his speed in m/sec?\n(a) 20 m/sec (b) 22.5 m/sec (c) 25 m/sec (d) 27.5 m/sec","o":[],"a":-1,"x":"","xh":1400,"xt":1797494007827,"c":1797493928966,"u":1797494007827},
 {"id":"mxr9ic4glw999","k":"a","t":"mxr5txbn8x90f","q":"mxr9h43q2z3ob","ms":0,"sel":-1,"ok":0,"ts":1797493986016,"src":"sol","u":1797493986016}
 ]
 }
