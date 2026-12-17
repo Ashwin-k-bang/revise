@@ -5555,6 +5555,11 @@
 {"id":"mxqh1abawayvg","k":"b","t":"mxqgrfd8zbbxq","text":"","o":[],"a":-1,"x":"","c":1797446161276,"u":1797446161270},
 {"id":"mxqh1abaxxg8c","k":"b","t":"mxqgrfd8zbbxq","text":"","o":[],"a":-1,"x":"","c":1797446161281,"u":1797446161270},
 {"id":"mxqh1abaz97ry","k":"b","t":"mxqgrfd8zbbxq","text":"","o":[],"a":-1,"x":"","c":1797446161286,"u":1797446161270},
-{"id":"mxr5txbn8x90f","k":"t","name":"Speed = Distance / Time","n":0,"c":1797487808243,"u":1797487808243}
+{"id":"mxr5txbn8x90f","k":"t","name":"Speed = Distance / Time","n":5,"c":1797487808243,"u":1797488009004},
+{"id":"mxr5y86g3gbj8","k":"b","t":"mxr5txbn8x90f","text":"30 m/sec is equal to:\n(a) 90 km/hr (b) 100 km/hr (c) 108 km/hr (d) 120 km/hr","o":[],"a":-1,"x":"","ans":"(c) 108 km/hr","c":1797488008939,"u":1797488008936},
+{"id":"mxr5y86g56odm","k":"b","t":"mxr5txbn8x90f","text":"A speed of 72 km/hr is the same as:\n(a) 15 m/s (b) 20 m/s (c) 25 m/s (d) 30 m/s","o":[],"a":-1,"x":"","ans":"(b) 20 m/s","c":1797488008936,"u":1797488008936},
+{"id":"mxr5y86g97vjl","k":"b","t":"mxr5txbn8x90f","text":"7.5 m/sec is the same as:\n(a) 25 km/hr (b) 27 km/hr (c) 30 km/hr (d) 36 km/hr","o":[],"a":-1,"x":"","ans":"(b) 27 km/hr","c":1797488008940,"u":1797488008936},
+{"id":"mxr5y86gch7c7","k":"b","t":"mxr5txbn8x90f","text":"108 km/hr is equal to:\n(a) 25 m/sec (b) 30 m/sec (c) 35 m/sec (d) 40 m/sec","o":[],"a":-1,"x":"","ans":"(b) 30 m/sec","c":1797488008937,"u":1797488008936},
+{"id":"mxr5y86gfzqm9","k":"b","t":"mxr5txbn8x90f","text":"A speed of 90 km per hour is the same as:\n(a) 20 m/sec (b) 25 m/sec (c) 30 m/sec (d) 35 m/sec","o":[],"a":-1,"x":"","ans":"(b) 25 m/sec","c":1797488008938,"u":1797488008936}
 ]
 }
