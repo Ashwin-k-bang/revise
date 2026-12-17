@@ -14,7 +14,9 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button.on,button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
 .sw{width:34px;height:34px;padding:0;border-radius:50%;border:3px solid var(--line)}.sw.on{border-color:var(--acc);outline:2px solid var(--acc)}
 .sp{flex:1}
-#q{max-width:1000px;margin:10px auto 0;padding:0 8px}
+#q{flex:none;width:100%;max-width:1000px;margin:8px auto 0;padding:0 8px}   /* outside #app, so it stays put while the writing scrolls */
+#qb{max-height:34vh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+#qb *{touch-action:pan-y}
 #qc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 #qh{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute);margin-bottom:4px}
 #qh button{padding:3px 10px;font-size:13px}
@@ -47,8 +49,8 @@ button:disabled{opacity:.35;cursor:default}
   <span id="sc"><button id="sUp" aria-label="Scroll up">&#9650;</button><button id="sDn" aria-label="Scroll down">&#9660;</button></span>
 </header>
 <div id="mi">Write mode</div>
-<div id="app">
 <div id="q"><div id="qc"><div id="qh"><span>Question</span><span class="ba"><button id="imp" type="button" aria-pressed="false"></button><button id="qtg">Hide</button></span></div><div id="qb"><div id="qt"></div><div id="qi"></div></div></div></div>
+<div id="app">
 <div id="wrap"><canvas id="cv"></canvas></div>
 </div>
 <script>
