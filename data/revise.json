@@ -5567,7 +5567,7 @@
 {"id":"mxr5z7ynwgww4","k":"b","t":"mxr5txbn8x90f","text":"The speed of a bus is 6 metres/second. The distance (in kilometres) travelled by the bus in 8 hours and 20 minutes is:\n(a) 184 (b) 175 (c) 185 (d) 180","o":[],"a":-1,"x":"","ans":"(d) 180","xh":1400,"xt":1797493214399,"c":1797488055313,"u":1797493214399},
 {"id":"mxr5z7ynzcukf","k":"b","t":"mxr5txbn8x90f","text":"An athlete crosses a distance of 4800 m in 16 minutes. What is his speed (in km/h)?\n(a) 15 (b) 16 (c) 18 (d) 20","o":[],"a":-1,"x":"","ans":"(c) 18","xh":1400,"xt":1797493527822,"c":1797488055311,"u":1797493527822},
 {"id":"mxr6058m55nri","del":true,"u":1797491230322},
-{"id":"mxr6058mm26gl","k":"b","t":"mxr5txbn8x90f","text":"Vikas covers a distance of 1500 mtr in 3 min. Find his speed in km/hr.\n(a) 25 km/hr (b) 28 km/hr (c) 30 km/hr (d) 32 km/hr","o":[],"a":-1,"x":"","ans":"(c) 30 km/hr","c":1797488098437,"u":1797488098438},
+{"id":"mxr6058mm26gl","k":"b","t":"mxr5txbn8x90f","text":"Vikas covers a distance of 1500 mtr in 3 min. Find his speed in km/hr.\n(a) 25 km/hr (b) 28 km/hr (c) 30 km/hr (d) 32 km/hr","o":[],"a":-1,"x":"","ans":"(c) 30 km/hr","xh":1400,"xt":1797493633015,"c":1797488098437,"u":1797493633015},
 {"id":"mxr6058mredsw","k":"b","t":"mxr5txbn8x90f","text":"The speed of a bus is 54 km/hr. The distance covered by the bus in 8 seconds is:\n(a) 100 m (b) 120 m (c) 140 m (d) 150 m","o":[],"a":-1,"x":"","ans":"(b) 120 m","c":1797488098441,"u":1797488098438},
 {"id":"mxr6058mxtytl","k":"b","t":"mxr5txbn8x90f","text":"Sneha is travelling at a speed of 72 km per hour on a highway, while Rahul is travelling at a speed of 90 km per hour. What is the difference in their speeds (in metres per second)?\n(a) 4 (b) 5 (c) 6 (d) 10","o":[],"a":-1,"x":"","ans":"(b) 5","c":1797488098439,"u":1797488098438},
 {"id":"mxr6058myrq3h","k":"b","t":"mxr5txbn8x90f","text":"A gun is fired at a distance of 1.7 km from Kavita. She hears the sound after 5 secs. The speed at which sound travels is:\n(a) 320 m/sec (b) 330 m/sec (c) 340 m/sec (d) 350 m/sec","o":[],"a":-1,"x":"","ans":"(c) 340 m/sec","c":1797488098440,"u":1797488098438},
@@ -5719,6 +5719,7 @@
 {"id":"mxr8nnq4ddyz9","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynirki5","ms":0,"sel":-1,"ok":0,"ts":1797492554716,"src":"sol","u":1797492554716},
 {"id":"mxr91r0th4l06","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynwgww4","ms":0,"sel":-1,"ok":0,"ts":1797493212173,"src":"sol","u":1797493212173},
 {"id":"mxr94el5zzujj","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7yn2ukqc","ms":0,"sel":-1,"ok":0,"ts":1797493336025,"src":"sol","u":1797493336025},
-{"id":"mxr96p7rot1tx","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynh827p","ms":0,"sel":-1,"ok":0,"ts":1797493443111,"src":"sol","u":1797493443111}
+{"id":"mxr96p7rot1tx","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynh827p","ms":0,"sel":-1,"ok":0,"ts":1797493443111,"src":"sol","u":1797493443111},
+{"id":"mxr9apk6elk2a","k":"a","t":"mxr5txbn8x90f","q":"mxr6058mm26gl","ms":0,"sel":-1,"ok":0,"ts":1797493630182,"src":"sol","u":1797493630182}
 ]
 }
