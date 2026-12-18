@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Practice queue · Revise</title>
+<style>:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) 110px env(safe-area-inset-left)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center}
+.back{text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+h1{font-size:18px;margin:0}
+main{padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.note{font-size:13px;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 14px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:2px solid;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.q{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.q:active{background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.q .no{font-weight:800;color:var(--acc);min-width:30px;text-align:center}.q .no small{display:block;font-weight:600;color:var(--mute);font-size:11px}
+.q .tx{flex:1;min-width:0}
+.q .t{white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.q small{display:block;color:var(--mute)}
+.q .b{display:inline-block;border:2px solid;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;margin:0 6px 2px 0}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.15)}
+#bar button{width:100%}
+</style></head><body>
+<header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl">Practice queue</h1></header>
+<main id="main"><p class="note">Loading...</p></main>
+<div id="bar" hidden><button class="pri" id="go">Start practice</button></div>
+<script src="revise.js?v=13"></script>
+<script src="math.js?v=2"></script>
+<script>
+const tid=new URLSearchParams(location.search).get('t')||'',topicUrl='topic.html?t='+encodeURIComponent(tid);
+$('#back').href=topicUrl;
+$('#back').addEventListener('click',e=>{e.preventDefault();if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href=topicUrl});
+
+const DAYS=14;
+const WHY={P:['Important · due','#F59E0B'],M:['Important · mastered','#16A34A'],D:['Doubt / CNS','#E5484D'],U:['Unattempted','#0F766E'],R:['Revision','#667A77'],N:['New','#0F766E']};
+const tgl=b=>Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);
+
+/* Queue rules.
+   1. First block: every Important question with no attempt in the last 14 days (never attempted counts), in topic order.
+   2. After that, by position p (1, 2, 3 ...) a question is owed to: every 4th slot -> Important + Mastered; every 6th slot -> Doubt/CNS;
+      the slot after every 6th -> unsolved, unattempted question in topic-list order. If an owed slot collides, it moves to the next free slot.
+   3. All other slots, and everything left at the end, are filled with the remaining questions: attempted ones that were practiced longest ago first, then new ones in topic order. */
+function buildQueue(B,A,now){
+  const last={},cnt={};
+  A.forEach(a=>{if(a.src==='sol')return;cnt[a.q]=(cnt[a.q]||0)+1;if(a.ts>(last[a.q]||0))last[a.q]=a.ts});
+  const ix=new Map(B.map((b,i)=>[b.id,i])),has=(b,t)=>tgl(b).includes(t);
+  const used=new Set(),out=[],mk=(b,w)=>{used.add(b.id);out.push({b,w})};
+  B.filter(b=>has(b,'important')&&!(last[b.id]>now-DAYS*864e5)).forEach(b=>mk(b,'P'));
+  const rest=B.filter(b=>!used.has(b.id));
+  const old=(x,y)=>(last[x.id]||0)-(last[y.id]||0)||ix.get(x.id)-ix.get(y.id);
+  const M=rest.filter(b=>has(b,'important')&&has(b,'mastered')).sort(old),
+        D=rest.filter(b=>has(b,'doubt')).sort(old),
+        U=rest.filter(b=>!cnt[b.id]),
+        F=[...rest.filter(b=>cnt[b.id]).sort(old),...rest.filter(b=>!cnt[b.id])];
+  const pop=p=>{while(p.length&&used.has(p[0].id))p.shift();return p.length?p.shift():null};
+  const o={M:0,D:0,U:0},take=(k,p)=>{if(!o[k])return null;const x=pop(p);if(x)o[k]--;else o[k]=0;return x};
+  for(let p=1;out.length<B.length;p++){
+    if(p%4===0)o.M++;if(p%6===0)o.D++;if(p%6===1&&p>1)o.U++;
+    let x,w;
+    if(x=take('M',M))w='M';else if(x=take('D',D))w='D';else if(x=take('U',U))w='U';
+    else{x=pop(F);if(!x)break;w=cnt[x.id]?'R':'N'}
+    mk(x,w);
+  }
+  return{out,last,cnt};
+}
+
+let B=[],A=[],T=null,Qd=null;
+const fmtD=ts=>{const d=Math.floor((Date.now()-ts)/864e5);return d<=0?'today':d+' d ago'};
+function render(){
+  if(!T){$('#main').innerHTML='<p class="note">Topic not found.</p>';return}
+  $('#ttl').textContent=T.name;document.title='Practice · '+T.name;
+  Qd=buildQueue(B,A,Date.now());const q=Qd.out;
+  if(!q.length){$('#main').innerHTML='<section class="card"><p class="note" style="margin:0">No questions in this topic yet.</p></section>';$('#bar').hidden=true;return}
+  const n={};q.forEach(x=>n[x.w]=(n[x.w]||0)+1);
+  const chips=Object.keys(WHY).filter(k=>n[k]).map(k=>`<span class="chip" style="color:${WHY[k][1]};border-color:${WHY[k][1]}">${WHY[k][0]} · ${n[k]}</span>`).join('');
+  $('#main').innerHTML=`<section class="card"><b>${q.length} question${q.length===1?'':'s'} in your queue</b>
+    <div class="note" style="margin-top:4px">Important questions not attempted in the last ${DAYS} days come first. After that, mastered-important every 4th, Doubt/CNS every 6th, and an unattempted question after each 6th, in topic order. Tap a question to start from it.</div><div class="chips">${chips}</div></section>
+    <div id="ql" style="display:flex;flex-direction:column;gap:8px"></div>`;
+  $('#ql').innerHTML=q.map(({b,w},i)=>{const l=Qd.last[b.id],c=Qd.cnt[b.id]||0;
+    return `<div class="q" data-i="${i}"><span class="no">${i+1}<small>#${B.indexOf(b)+1}</small></span><div class="tx"><span class="b" style="color:${WHY[w][1]};border-color:${WHY[w][1]}">${WHY[w][0]}</span><div class="t">${esc(b.text||'(picture question)')}</div><small>${c?c+' attempt'+(c===1?'':'s')+' · last '+fmtD(l):'Not attempted'}</small></div></div>`}).join('');
+  $('#bar').hidden=false;
+}
+function start(i){
+  if(!Qd||!Qd.out.length)return;
+  const ids=Qd.out.map(x=>x.b.id),why={};Qd.out.forEach(x=>why[x.b.id]=x.w);
+  try{sessionStorage.setItem('rv-cq',JSON.stringify({t:tid,ids,why}))}catch(e){}   // the queue is frozen for this session so it does not reshuffle while you answer
+  location.href='solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(ids[i])+'&cq=1&auto=1';
+}
+$('#go').onclick=()=>start(0);
+$('#main').addEventListener('click',e=>{const r=e.target.closest('.q');if(r)start(+r.dataset.i)});
+async function load(){const d=await RV.all();T=d.topics.find(t=>t.id===tid)||null;B=d.bank.filter(b=>b.t===tid);A=d.attempts.filter(a=>a.t===tid);render()}
+RV.on(load);
+addEventListener('pageshow',e=>{if(e.persisted)load()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+RV.open().then(async()=>{await load();RV.start(5000)});
+</script></body></html>

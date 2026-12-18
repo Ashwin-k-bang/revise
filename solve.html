@@ -58,19 +58,21 @@ dialog h3{margin:0 0 6px}
 <script src="math.js?v=2"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
-let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1',auto=P.get('auto')==='1';
+let B=[],cur=null,idx=0,sel=-1,acc=0,t0=0,tm=null,shown=false,padOn=P.get('pad')==='1',recorded=false,att=new Set(),prac=P.get('prac')==='1',auto=P.get('auto')==='1',cq=P.get('cq')==='1',cqWhy={};
+const CQ_NAME={P:'Important · due',M:'Important · mastered',D:'Doubt/CNS',U:'Unattempted',R:'Revision',N:'New'};
 /* tags: a question can carry several. Order = hierarchy, outermost line first */
 const TG_ORDER=['time','doubt','important','mastered'],TG_COL={time:'#F97316',doubt:'#E5484D',important:'#F59E0B',mastered:'#16A34A'},TG_NAME={time:'Time Consuming',doubt:'Doubt/CNS',important:'Important',mastered:'Mastered'};
 const tgList=b=>{const a=Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);return TG_ORDER.filter(t=>a.includes(t))};
 const fmt=ms=>{const s=Math.floor(ms/1000);return pad(Math.floor(s/60))+':'+pad(s%60)};
-const nextI=()=>{for(let i=idx+1;i<B.length;i++)if(!prac||!att.has(B[i].id))return i;return -1};
-const prevI=()=>{for(let i=idx-1;i>=0;i--)if(!prac||!att.has(B[i].id))return i;return -1};
+const skipAtt=()=>prac&&!cq;
+const nextI=()=>{for(let i=idx+1;i<B.length;i++)if(!skipAtt()||!att.has(B[i].id))return i;return -1};
+const prevI=()=>{for(let i=idx-1;i>=0;i--)if(!skipAtt()||!att.has(B[i].id))return i;return -1};
 const elapsed=()=>acc+(t0?Date.now()-t0:0);
 $('#back').onclick=()=>{if(history.length>1&&document.referrer&&new URL(document.referrer).origin===location.origin)history.back();else location.href='topic.html?t='+encodeURIComponent(tid)};
 
 function view(){
   const b=cur,L='ABCD';
-  $('#cnt').textContent=(prac?'Practice · ':'')+'Question '+(idx+1)+' of '+B.length;
+  $('#cnt').textContent=(cq?'Queue · ':prac?'Practice · ':'')+'Question '+(idx+1)+' of '+B.length+(cq&&cqWhy[b.id]?' · '+CQ_NAME[cqWhy[b.id]]:'');
   $('#main').innerHTML=`
   <div class="sw"><div id="time">00:00</div><button id="sb" class="pri">▶ Start</button></div>
   <div id="qa"><div id="qt"></div>${b.img?`<img alt="Question picture" src="${b.img}">`:''}<div class="hint">Press and hold the question to show or hide the writing pad.</div></div>
@@ -89,7 +91,7 @@ function view(){
   qa.addEventListener('contextmenu',e=>e.preventDefault());
   initPad();showPad();tick();
 }
-function go(i,a){if(i<0||i>=B.length)return;savePad();location.replace('solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[i].id)+(padOn?'&pad=1':'')+(prac?'&prac=1':'')+(a?'&auto=1':''))}
+function go(i,a){if(i<0||i>=B.length)return;savePad();location.replace('solve.html?t='+encodeURIComponent(tid)+'&q='+encodeURIComponent(B[i].id)+(padOn?'&pad=1':'')+(prac?'&prac=1':'')+(cq?'&cq=1':'')+(a?'&auto=1':''))}
 
 /* stopwatch */
 function tick(){$('#time').textContent=fmt(elapsed())}
@@ -126,7 +128,7 @@ function edDirty(){return $('#eQ').value.trim()!==(cur.text||'')||$('#eA').value
 const chk=()=>{const b=$('#sv2');if(b)b.hidden=!edDirty()};
 function buildEd(){const a=$('#ans');a.hidden=false;
   a.innerHTML='<div id="rm"></div><div class="ed"><label>Answer</label><textarea id="eA"></textarea><label>Solution</label><textarea id="eX" style="min-height:70px"></textarea></div><div id="xim"></div>';
-  $('#rm').textContent='Attempt recorded.'+recMsg+((prac&&nextI()<0)?'\n\nThat was the last unattempted question.':'');
+  $('#rm').textContent='Attempt recorded.'+recMsg+((prac&&!cq&&nextI()<0)?'\n\nThat was the last unattempted question.':'')+((cq&&nextI()<0)?'\n\nThat was the last question in your practice queue.':'');
   $('#qt').innerHTML='<textarea id="eQ"></textarea>';
   $('#eQ').value=cur.text||'';$('#eA').value=cur.ans||'';$('#eX').value=cur.x||'';
   if(cur.xi){const i=new Image();i.src=cur.xi;i.alt='Handwritten solution';i.style.cssText='max-width:100%;display:block;margin-top:10px;border-radius:10px;background:#fff';$('#xim').appendChild(i)}
@@ -208,7 +210,11 @@ addEventListener('keydown',e=>{
   if(b&&!b.disabled){e.preventDefault();b.click()}
 });
 RV.open().then(async()=>{
-  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);att=new Set(d.attempts.filter(a=>a.t===tid&&a.src!=='sol').map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
+  const d=await RV.all();B=d.bank.filter(b=>b.t===tid);
+  if(cq){let o=null;try{o=JSON.parse(sessionStorage.getItem('rv-cq')||'null')}catch(e){}   // curated queue frozen by the practice page
+    const m=new Map(B.map(b=>[b.id,b])),l=o&&o.t===tid?o.ids.map(i=>m.get(i)).filter(Boolean):[];
+    if(l.length&&l.some(b=>b.id===qid)){B=l;cqWhy=o.why||{}}else cq=false}
+  att=new Set(d.attempts.filter(a=>a.t===tid&&a.src!=='sol').map(a=>a.q));idx=Math.max(0,B.findIndex(b=>b.id===qid));cur=B[idx];
   if(!cur){$('#main').innerHTML='<p>Question not found.</p><button onclick="history.back()">Back</button>';return}
   view();if(auto)toggle();   // arrived via Practice or Next: the stopwatch starts by itself
   RV.start(15000);
