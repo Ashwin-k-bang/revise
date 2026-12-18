@@ -5598,7 +5598,7 @@
 {"id":"mxr6zyxqzjy1h","del":true,"u":1797574153520},
 {"id":"mxr705y00ko86","k":"b","t":"mxr5txbn8x90f","text":"A person travels from point P to Q at 40 km/hr and returns from Q to P at 60 km/hr. Find the average speed of the whole journey?\n(a) 45 km/hr (b) 48 km/hr (c) 50 km/hr (d) 52 km/hr","o":[],"a":-1,"x":"","ans":"(b) 48 km/hr","xh":1400,"tg":["important"],"c":1797489778971,"u":1797600036707},
 {"id":"mxr705y02knbk","k":"b","t":"mxr5txbn8x90f","text":"If a boys rides his bicycle to school of 12 km/hr he reaches 5 min. early. If he rides at a speed of 15 km/hr, he reaches 11 min. early. Find the distance from his house to school.\n(a) 4 km (b) 5 km (c) 6 km (d) 8 km","o":[],"a":-1,"x":"","ans":"(c) 6 km","xh":1400,"xt":1797575866154,"c":1797489778970,"u":1797575866154},
-{"id":"mxr705y06qa87","k":"b","t":"mxr5txbn8x90f","text":"A cyclist goes from village A to B at a speed of 15 km/h but returns from B to A at a speed of 10 km/h. Find his average speed.\n(a) 12 km/hr (b) 12.5 km/hr (c) 13 km/hr (d) 11.5 km/hr","o":[],"a":-1,"x":"","ans":"(a) 12 km/hr","c":1797489778972,"u":1797489778968},
+{"id":"mxr705y06qa87","k":"b","t":"mxr5txbn8x90f","text":"A cyclist goes from village A to B at a speed of 15 km/h but returns from B to A at a speed of 10 km/h. Find his average speed.\n(a) 12 km/hr (b) 12.5 km/hr (c) 13 km/hr (d) 11.5 km/hr","o":[],"a":-1,"x":"","ans":"(a) 12 km/hr","xh":1400,"c":1797489778972,"u":1797600120686},
 {"id":"mxr705y0mclib","k":"b","t":"mxr5txbn8x90f","text":"A man covers a certain distance by his car. Had he travelled 5 km/hr faster then he would take 2 hr less time. But if he drives 5 km/hr slower then he takes 3 hrs more. Find the distance.\n(a) 250 km (b) 280 km (c) 300 km (d) 320 km","o":[],"a":-1,"x":"","ans":"(c) 300 km","xh":1400,"xt":1797575249625,"tg":["important"],"c":1797489778968,"u":1797575249625},
 {"id":"mxr705y0pohdd","k":"b","t":"mxr5txbn8x90f","text":"A man travels a certain distance by his car. If he increases his speed by 15 km/hr then he would take 2 hr less time. But if he further increases his speed by 15 km/hr then he takes a further 1 hr lesser time. Find the distance?\n(a) 150 km (b) 160 km (c) 180 km (d) 200 km","o":[],"a":-1,"x":"","ans":"(c) 180 km","xh":1400,"xt":1797575685193,"tg":["important"],"c":1797489778969,"u":1797575685193},
 {"id":"mxr70cp65y4ll","k":"b","t":"mxr5txbn8x90f","text":"A bus covers half of the journey at 30 kmph and the remaining half at 20 kmph. If it completes the entire journey in 5 hours, find the total distance covered by the bus.\n(a) 150 km (b) 100 km (c) 120 km (d) 180 km","o":[],"a":-1,"x":"","ans":"(c) 120 km","c":1797489787722,"u":1797489787722},
@@ -5810,6 +5810,7 @@
 {"id":"mxsm0ym4qudgi","k":"a","t":"mxr5txbn8x90f","q":"mxr705y0pohdd","ms":0,"sel":-1,"ok":0,"ts":1797575476540,"src":"sol","u":1797575476540},
 {"id":"mxsm6zprkw41h","k":"a","t":"mxr5txbn8x90f","q":"mxr705y02knbk","ms":0,"sel":-1,"ok":0,"ts":1797575757903,"src":"sol","u":1797575757903},
 {"id":"mxsm9qv2jucs7","k":"n","t":"mxr5txbn8x90f","h":2100,"c":1797575886398,"u":1797599703238},
-{"id":"mxt0ndd42wvyy","k":"a","t":"mxr5txbn8x90f","q":"mxr705y00ko86","ms":0,"sel":-1,"ok":0,"ts":1797600036712,"src":"sol","u":1797600036712}
+{"id":"mxt0ndd42wvyy","k":"a","t":"mxr5txbn8x90f","q":"mxr705y00ko86","ms":0,"sel":-1,"ok":0,"ts":1797600036712,"src":"sol","u":1797600036712},
+{"id":"mxt0p65v62wgt","k":"a","t":"mxr5txbn8x90f","q":"mxr705y06qa87","ms":0,"sel":-1,"ok":0,"ts":1797600120691,"src":"sol","u":1797600120691}
 ]
 }
