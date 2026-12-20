@@ -1,201 +1,431 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SSC CGL Tracker</title>
-<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#EEF1EF">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F27291">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="SSC Tracker">
-<meta name="claude:search" content="A study tracker for SSC CGL preparation. Log daily hours by subject, questions solved, Anki and error-log checks, then see a weekly green, yellow or red review and mock test scores against the 350 of 390 Mains and 170 of 200 Tier 1 targets. Works like a habit tracker with a mock score chart.">
+<link rel="icon" href="icon-192.png">
+<title>Revise</title>
 <style>
-:root{--bg:#F27291;--card:#F8A5B9;--ink:#2A1A20;--mute:#5A2F3C;--line:#D95C7C;--acc:#FBE6A0;--g:#2A1A20;--y:#FBE6A0;--r:#7A0F2B;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#221A1D;--card:#2E2327;--ink:#F27291;--mute:#C9708A;--line:#4A3A3F;--acc:#FBE6A0;--g:#F27291;--y:#FBE6A0;--r:#FF4D77;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#221A1D;--card:#2E2327;--ink:#F27291;--mute:#C9708A;--line:#4A3A3F;--acc:#FBE6A0;--g:#F27291;--y:#FBE6A0;--r:#FF4D77;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 12px 80px}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px;max-width:760px;margin:auto}
-h1{font-size:19px;margin:0}h3{margin:0 0 8px;font-size:15px}
-main,nav{max-width:760px;margin:auto}
-nav{display:flex;gap:6px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:3}
-nav button{flex:1}
-button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;min-width:0}
-button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button.on,button.pri{background:var(--acc);border-color:var(--acc);color:#2A1A20;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:0 1 auto}.row input[type=number]{width:84px}.sp{flex:1!important}
-.mute{color:var(--mute);font-size:13px}.big{font-size:30px;font-weight:700;text-align:center;margin:6px 0}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc)}
-.chk{display:flex;gap:8px;align-items:center;padding:6px 0}.chk input{width:22px;height:22px;flex:none}
-.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{padding:6px 12px}
-.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--line);vertical-align:middle}
-.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}
-.ok{color:var(--g)}.no{color:var(--r)}.warn{color:var(--r);font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left}
-.sc{overflow-x:auto}textarea{width:100%;min-height:90px;font:12px monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px}
-.tag{font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid var(--line)}
-#syncb[data-s=err]{color:var(--r)}#sdlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(92vw,420px)}#sdlg::backdrop{background:rgba(0,0,0,.45)}#sdlg label{display:block;font-size:13px;color:var(--mute);margin:8px 0 3px}#sdlg input{width:100%}#sMsg{font-size:13px;min-height:18px;margin:8px 0}
-</style></head><body>
-<header><h1 style="display:flex;align-items:center;gap:8px"><img src="logo.svg" width="34" height="34" alt="">SSC CGL Tracker</h1><span style="display:flex;gap:6px"><button id="syncb" aria-label="Sync settings">Set up sync</button><button id="th" aria-label="Switch theme">Theme</button></span></header>
-<nav><button data-tab="today">Today</button><button data-tab="week">Week</button><button data-tab="mocks">Mocks</button><button data-tab="data">Data</button></nav>
-<main id="view"></main>
+:root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
+:root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 env(safe-area-inset-right) 60px env(safe-area-inset-left)}
+a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header .back{text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:600}
+header h1{font-size:20px;margin:0;letter-spacing:-.02em}
+.sp{flex:1}
+#syncb{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+#syncb.ok{color:var(--acc)}#syncb.err{color:var(--rec)}
+main{max-width:900px;margin:auto;padding:16px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.box{position:relative;aspect-ratio:1/1;border-radius:14px;border:1px solid rgba(255,255,255,.18);color:#fff;font:inherit;cursor:pointer;padding:10px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;
+  background:var(--c);box-shadow:0 1px 0 rgba(0,0,0,.08);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .12s,background .3s}
+.box:active{transform:scale(.96)}
+.box .n{font-weight:700;font-size:15px;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.box .d{font-size:12px;opacity:.92;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.box .p{font-size:24px;font-weight:800;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.box.lite{color:#0B1F1C}.box.lite .n,.box.lite .d,.box.lite .p{text-shadow:none}
+.box.holding{transform:scale(.93);filter:brightness(.9)}
+.box .go{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.22);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:13px;opacity:.85}
+.box .go:hover{opacity:1;background:rgba(0,0,0,.4)}
+.add{background:transparent;border:2px dashed var(--line);color:var(--mute);font-size:34px;gap:0}
+.add small{font-size:12px}
+.add:hover{border-color:var(--acc);color:var(--acc)}
+.note{font-size:13px;color:var(--mute)}
+.empty{grid-column:1/-1;color:var(--mute);padding:6px 2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);padding:18px;width:min(92vw,380px)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 10px}
+dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.row{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.row button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px}
+.row .pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.plan{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.plan h3{margin:0 0 4px;font-size:16px}
+.plan label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+.plan input{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+#planOut{margin-top:12px;font-size:15px}
+#planOut .big{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--acc)}
+#planOut .warn{color:var(--rec);font-weight:600}
+#planOut .sub{font-size:13px;color:var(--mute);margin-top:4px}
+.planChart{margin-top:14px}
+.cht{display:block;width:100%;touch-action:pan-y;overflow:visible}
+.cht text{fill:var(--mute);font-size:11px;font-family:inherit}
+.cht .grid-l{stroke:var(--line);stroke-width:1}
+.cht .axis{stroke:var(--mute);stroke-width:1}
+.cht .curve{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cht .imp{fill:var(--rec);opacity:.13}
+.cht .lim{stroke:var(--rec);stroke-width:1.5;stroke-dasharray:5 4}
+.cht text.limt{fill:var(--rec);font-weight:700}
+.cht .me{stroke:var(--acc);stroke-width:1.2;stroke-dasharray:3 3}
+.cht .dot{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.cht .tipl{stroke:var(--ink);stroke-width:1;opacity:.5}
+.cht .tipt{fill:var(--ink);font-weight:700;font-size:12px}
+.cht .ttl{font-size:12px}
+.chtkey{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:4px}
+.chtkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;display:none;gap:14px;align-items:center;z-index:20;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#toast.on{display:flex}
+#toast button{font:inherit;background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+
+.sec{margin-bottom:30px}
+.sechead{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.sechead h2{font-size:18px;margin:0;flex:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.mini{font:inherit;font-size:12px;color:var(--mute);border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;cursor:pointer}
+.newsec{font:inherit;width:100%;cursor:pointer;border:2px dashed var(--line);background:transparent;color:var(--mute);border-radius:var(--r);padding:16px;font-size:16px;margin-top:6px}
+.newsec:hover{border-color:var(--acc);color:var(--acc)}
+.box .q{font-size:11px;opacity:.9;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.box.lite .q{text-shadow:none}
+.box .n{-webkit-line-clamp:2}
+.box.hasq{padding-bottom:30px}
+.box .uq{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;background:rgba(0,0,0,.35);color:#fff;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap;text-shadow:none}
+
+/* history chart: questions done over time */
+[hidden]{display:none!important}
+.hist .ddb{font:inherit;color:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;margin-top:10px}
+.hist .ddb:hover{border-color:var(--acc)}
+.hist .ddp{border:1px solid var(--line);border-radius:10px;margin-top:6px;padding:8px}
+.hist .ddtools{display:flex;gap:8px;margin-bottom:6px}
+.hist .ddlist{max-height:220px;overflow:auto}
+.plan .ddi{display:flex;align-items:center;gap:8px;margin:0;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:15px;color:var(--ink)}
+.plan .ddi:hover{background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.plan .ddi input{width:18px;height:18px;padding:0;margin:0;flex:none;accent-color:var(--acc)}
+.ddi i{width:11px;height:11px;border-radius:3px;flex:none}
+.ddi span{overflow-wrap:anywhere}
+.seg{display:flex;gap:0;margin-top:10px}
+.seg button{flex:1;font:inherit;font-size:13px;color:var(--mute);cursor:pointer;border:1px solid var(--line);background:var(--card);padding:7px 10px}
+.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
+.hsum{margin-top:12px;font-size:14px}
+.histChart{margin-top:6px}
+.cht2{display:block;width:100%;touch-action:pan-y;overflow:visible}
+.cht2 text{fill:var(--mute);font-size:11px;font-family:inherit}
+.cht2 .grid-l{stroke:var(--line);stroke-width:1}
+.cht2 .axis{stroke:var(--mute);stroke-width:1}
+.cht2 .curve{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.cht2 .area{fill:var(--acc);opacity:.12}
+.cht2 .pt{fill:var(--acc)}
+.cht2 .dot{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.cht2 .tipl{stroke:var(--ink);stroke-width:1;opacity:.5}
+.cht2 .tipt{fill:var(--ink);font-weight:700;font-size:12px}
+
+/* desktop / PC layout: heatmap on the left, charts + planner on the right. Phones and tablets are unchanged. */
+@media (min-width:1000px){
+  main{max-width:1440px;padding:20px 28px}
+  .sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);grid-template-areas:"head head" "heat hist" "heat plan";column-gap:22px;row-gap:0;align-items:start}
+  .sec>.sechead{grid-area:head}
+  .sec>.grid{grid-area:heat}
+  .sec>.plan.hist{grid-area:hist;margin-top:0}
+  .sec>.plan:not(.hist){grid-area:plan}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Revise</h1>
+  <span class="sp"></span>
+  <a id="syncb" href="#sync">Sync</a>
+</header>
+<main>
+  <div class="legend" id="legend"></div>
+  <div id="secs"></div>
+  <button class="newsec" id="addsec" type="button">+ New section (separate heatmap &amp; planner)</button>
+  <p class="note" style="margin-top:16px">Tap a box (or press and hold) = open the topic page, where you practice questions. Completion = how fresh your practiced questions are: each counts fully on the day and fades to zero over 30 days. Adding a solution also logs the question as practiced.</p>
+</main>
+
+<dialog id="dlg">
+  <h3 id="dh">New revision topic</h3>
+  <input id="nm" maxlength="80" placeholder="Topic name" aria-label="Name" autocomplete="off">
+  <div class="row"><button type="button" id="cx">Cancel</button><button type="button" class="pri" id="ok">Add</button></div>
+</dialog>
+<div id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
+
+<script src="revise.js?v=13"></script>
+<script src="math.js?v=2"></script>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],KEY='ssc-tracker-v1';
-let D={days:{},mocks:[],timer:null,del:{}};
-try{const s=localStorage.getItem(KEY);if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}
-D.del=D.del||{};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}try{SY.kick()}catch(e){}};
-const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
-const today=()=>iso(new Date());
-const Z={m:0,r:0,e:0,g:0,q:0,eng:0,ca:0,anki:0,elog:0,cl:0,ex:0};
-const gd=k=>D.days[k]||Z,wd=k=>{const d=D.days[k]||(D.days[k]={...Z});d.u=Date.now();return d};
-const mins=d=>d.m+d.r+d.e+d.g,fl=d=>d.ex?120:240,hOK=d=>mins(d)>=fl(d);
-const SUB=[['m','Maths'],['r','Reasoning'],['e','English'],['g','GA']];
-const hm=m=>Math.floor(m/60)+'h '+String(Math.round(m%60)).padStart(2,'0')+'m';
-const fmt=ms=>{const s=Math.floor(ms/1e3);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const pct=(a,b)=>Math.max(0,Math.min(100,b?a/b*100:0));
-let tab='today',cur=today(),wo=0,tsel='m';
+let T=[],L=[],BK=[],AT=[],S=[],Q=[],mode='topic',pendSec='';
+const topicUrl=id=>'topic.html?t='+encodeURIComponent(id);
+const secList=()=>[{id:'',name:'Main'},...S];
+const paceKey=sid=>'rv-pace'+(sid?'-'+sid:'');
+const paceOf=sid=>{try{return localStorage.getItem(paceKey(sid))||''}catch(e){return''}};
 
-function dayChecks(d){return[
- ['Hours',hOK(d),hm(mins(d))+' of '+hm(fl(d))],
- ['40 questions',d.ex||d.q>=40,d.q+' / 40'],
- ['Error log updated',!!d.elog,''],
- ['Anki cleared',!!d.anki,''],
- ['English set',d.ex||!!d.eng,''],
- ['15 min current affairs',d.ex||!!d.ca,'']]}
-function streak(p){const k=new Date();let n=0;if(!p(gd(iso(k))))k.setDate(k.getDate()-1);while(p(gd(iso(k)))){n++;k.setDate(k.getDate()-1)}return n}
-function missedYesterday(){const y=new Date();y.setDate(y.getDate()-1);const yk=iso(y);
- return Object.keys(D.days).some(k=>k<yk&&mins(D.days[k])>0)&&!hOK(gd(yk))&&!hOK(gd(today()))}
+function boxHTML(t){
+  const s=scoreOf(t,BK,AT),uq=Q.filter(q=>q.t===t.id).length;
+  return `<button class="box${s.S>75?' lite':''}${uq?' hasq':''}" data-id="${esc(t.id)}" style="--c:${colourOf(s.S)}" aria-label="${esc(t.name)}, ${s.pct}% complete, ${t.n||0} questions, ${uq} unsolved, ${esc(s.label)}. Tap to open.">
+    <a class="go" href="${topicUrl(t.id)}" aria-label="Open ${esc(t.name)} page">&#8599;</a>${uq?`<span class="uq">${uq} unsolved</span>`:''}
+    <span class="p">${s.pct}%</span><span class="n">${esc(t.name)}</span><span class="d">${esc(s.label)}</span><span class="q">${t.n||0} Q</span></button>`;
+}
+function secHTML(sec,head){
+  const ts=T.filter(t=>(t.s||'')===sec.id);
+  return `<section class="sec" data-sec="${esc(sec.id)}">
+    ${head?`<div class="sechead"><h2>${esc(sec.name)}</h2>${sec.id?`<button class="mini" data-act="ren" type="button">Rename</button><button class="mini" data-act="delsec" type="button">Delete</button>`:''}</div>`:''}
+    <div class="grid">${ts.map(boxHTML).join('')}<button class="box add" aria-label="Add a new revision topic">+<small>New topic</small></button>${ts.length?'':'<p class="empty">No topics yet. Tap + to add your first one.</p>'}</div>
+    ${histHTML(sec,ts)}
+    <section class="plan">
+      <h3>Finish-line planner</h3>
+      <div class="note">How long until every topic${head?' in '+esc(sec.name):''} is fully revised (100%) at the same time?</div>
+      <label>Number of questions per day</label>
+      <input class="qpd" data-sec="${esc(sec.id)}" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 60" value="${esc(paceOf(sec.id))}">
+      <div class="planOut" role="status"></div>
+      <div class="planChart"></div>
+    </section></section>`;
+}
+function render(){
+  const a=document.activeElement,keep=a&&a.classList&&a.classList.contains('qpd')?a.dataset.sec:null;
+  const head=S.length>0,scr={};
+  document.querySelectorAll('.sec').forEach(x=>{const l=x.querySelector('.ddlist');if(l)scr[x.dataset.sec]=l.scrollTop});
+  $('#secs').innerHTML=secList().map(s=>secHTML(s,head)).join('');
+  if(keep!==null){const el=document.querySelector('.qpd[data-sec="'+keep+'"]');if(el)el.focus()}
+  document.querySelectorAll('.sec').forEach(x=>{const l=x.querySelector('.ddlist');if(l&&scr[x.dataset.sec])l.scrollTop=scr[x.dataset.sec]});
+  document.querySelectorAll('.sec').forEach(updateSec);
+  $('#legend').innerHTML=`<span>Revision score</span><span style="flex:1;min-width:140px;height:11px;border-radius:6px;align-self:center;background:linear-gradient(90deg,#000 0%,#DC2626 29%,#EA7A0C 59%,#FACC15 80%,#22E55E 100%);border:1px solid var(--line)"></span><span>1 &rarr; 100 &middot; % on a box = completion</span>`;
+}
+/* ----- finish-line planner (per section) ----- */
+/* Model for one section. qNeed[D] = fewest questions/day that finish every topic exactly on day D.
+   (Everything that needs q is independent of q, so the table is built once and the chart reads from it.) */
+function buildModel(all){
+  const ts=all.filter(t=>t.n>0),skipped=all.length-ts.length;
+  if(!ts.length)return null;
+  const MAXD=WIN,by=ts.map(t=>[...qState(t,BK,AT).values()].map(v=>v.d));
+  const qNeed=[0];let need1=0;
+  for(let D=1;D<=MAXD;D++){
+    /* on day D a question is inside the window if its age then (d+D-1) is under 30; everything else must be practiced within the D days */
+    let need=0;ts.forEach((t,i)=>{const ok=by[i].filter(d=>d+D-1<WIN).length;need+=Math.max(0,t.n-ok)});
+    if(D===1)need1=need;
+    qNeed[D]=need/D;
+  }
+  const qmin=Math.min(...qNeed.slice(1));
+  const daysFor=q=>{for(let D=1;D<=MAXD;D++)if(qNeed[D]<=q+1e-9)return D;return null};
+  return{skipped,need1,qmin,qlim:Math.ceil(qmin-1e-9),daysFor};
+}
+function plan(q,all){
+  const m=buildModel(all);
+  if(!m)return{k:'none'};
+  if(m.need1<=0)return{k:'done',skipped:m.skipped};
+  const D=m.daysFor(q);
+  return D?{k:'ok',D,skipped:m.skipped}:{k:'never',min:m.qlim,skipped:m.skipped};
+}
+function tickStep(max,n){const raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
+const charts={};
+function drawChart(sid,box,all,uq){
+  const m=buildModel(all);
+  if(!m||m.need1<=0){box.innerHTML='';delete charts[sid];return}
+  const W=Math.max(260,box.clientWidth||320),H=250,l=44,r=14,t=26,b=40,pw=W-l-r,ph=H-t-b,qlim=m.qlim;
+  const userD=uq>0?m.daysFor(uq):null;
+  const xs0=Math.max(qlim*2.2,uq>0?uq*1.25:0,qlim+30),xst=tickStep(xs0,5),xmax=Math.ceil(xs0/xst)*xst;
+  const yref=m.daysFor(Math.max(qlim*1.15,qlim+1))||5,ys0=Math.max(yref,userD||0,5),yst=tickStep(ys0,4),ymax=Math.ceil(ys0/yst)*yst;
+  const X=q=>l+q/xmax*pw,Y=d=>t+(1-d/ymax)*ph,N=90,pts=[];
+  for(let i=0;i<=N;i++){const q=qlim+(xmax-qlim)*i/N;const d=m.daysFor(q);if(d)pts.push(X(q).toFixed(1)+','+Y(d).toFixed(1))}
+  let g='';
+  for(let v=0;v<=ymax+1e-9;v+=yst)g+=`<line class="grid-l" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`;
+  for(let v=0;v<=xmax+1e-9;v+=xst)g+=`<text x="${X(v)}" y="${H-b+16}" text-anchor="middle">${Math.round(v)}</text>`;
+  const lx=X(qlim),right=lx>W-90;
+  g+=`<rect class="imp" x="${l}" y="${t}" width="${Math.max(0,lx-l)}" height="${ph}"/>`;
+  g+=`<clipPath id="cp${esc(sid||'main')}"><rect x="${l}" y="${t}" width="${pw}" height="${ph}"/></clipPath>`;
+  g+=`<polyline class="curve" clip-path="url(#cp${esc(sid||'main')})" points="${pts.join(' ')}"/>`;
+  g+=`<line class="lim" x1="${lx}" x2="${lx}" y1="${t}" y2="${t+ph}"/><text class="limt" x="${right?lx-5:lx+5}" y="${t+13}" text-anchor="${right?'end':'start'}">min ${qlim}/day</text>`;
+  if(uq>0&&uq<=xmax){
+    g+=`<line class="me" x1="${X(uq)}" x2="${X(uq)}" y1="${t}" y2="${t+ph}"/>`;
+    if(userD)g+=`<circle class="dot" cx="${X(uq)}" cy="${Y(userD)}" r="5"/>`;
+  }
+  g+=`<line class="axis" x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}"/><line class="axis" x1="${l}" x2="${l}" y1="${t}" y2="${t+ph}"/>`;
+  g+=`<text x="${l+pw/2}" y="${H-6}" text-anchor="middle">Questions per day</text><text x="12" y="${t+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${t+ph/2})">Days to cover all questions</text>`;
+  g+=`<line class="tipl" x1="0" x2="0" y1="${t}" y2="${t+ph}" style="display:none"/><text class="tipt" x="${l}" y="14"></text>`;
+  box.innerHTML=`<svg class="cht" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart: days until every topic is fully revised against questions per day. Not possible below ${qlim} questions per day.">${g}</svg>
+    <div class="chtkey"><span><i style="background:var(--acc)"></i>Days needed</span><span><i style="background:var(--rec);opacity:.35"></i>Not possible (below ${qlim}/day)</span>${uq>0?'<span><i style="background:none;border:1px dashed var(--acc)"></i>Your pace</span>':''}</div>`;
+  charts[sid]={m,l,pw,xmax,qlim,W};
+}
+function updatePlan(sec){
+  const sid=sec.dataset.sec,inp=sec.querySelector('.qpd'),out=sec.querySelector('.planOut'),q=parseFloat(inp.value);
+  try{localStorage.setItem(paceKey(sid),inp.value)}catch(e){}
+  const all=T.filter(t=>(t.s||'')===sid);
+  drawChart(sid,sec.querySelector('.planChart'),all,q>0?q:0);
+  if(!(q>0)){out.innerHTML='<div class="sub">Enter how many questions you can do per day.</div>';return}
+  const r=plan(q,all);
+  if(r.k==='none'){out.innerHTML='<div class="sub">Open a topic and enter its total number of questions first.</div>';return}
+  const skip=r.skipped?`<div class="sub">${r.skipped} topic${r.skipped>1?'s have':' has'} no total questions yet and ${r.skipped>1?'are':'is'} left out.</div>`:'';
+  if(r.k==='done'){out.innerHTML='<div class="big">Already complete</div><div class="sub">Every question has been practiced in the last 30 days.</div>'+skip;return}
+  if(r.k==='never'){out.innerHTML=`<div class="warn">Not reachable at ${q} questions/day.</div><div class="sub">Practice fades over 30 days, so to keep every question inside that window you need at least ${r.min} questions/day.</div>`+skip;return}
+  const d=new Date();d.setDate(d.getDate()+r.D-1);
+  out.innerHTML=`<div class="big">${r.D} day${r.D>1?'s':''}</div>
+    <div>Every question is back inside the 30-day window on <b>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b> (counting today as day 1).</div>
+    <div class="sub">${Math.round(r.D*q)} questions in total at ${q} a day. Counts each question's latest practice and the 30-day window.</div>`+skip;
+}
+/* hover / touch the chart to read any point */
+function chartTip(e){
+  const svg=e.target.closest('.cht');if(!svg)return;
+  const sid=svg.closest('.sec').dataset.sec,c=charts[sid];if(!c)return;
+  const rc=svg.getBoundingClientRect(),px=(e.clientX-rc.left)*(c.W/rc.width);
+  const q=Math.max(0,Math.min(c.xmax,Math.round((px-c.l)/c.pw*c.xmax)));
+  const ln=svg.querySelector('.tipl'),tx=svg.querySelector('.tipt'),x=c.l+q/c.xmax*c.pw;
+  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.style.display='';
+  const d=q>=c.qlim?c.m.daysFor(q):null;
+  tx.textContent=d?`${q} q/day → ${d} day${d>1?'s':''}`:`${q} q/day → not possible`;
+  tx.setAttribute('text-anchor',x>c.W/2?'end':'start');tx.setAttribute('x',x>c.W/2?Math.min(x,c.W-4):Math.max(x,4));
+}
+async function load(){const d=await RV.all();T=d.topics;L=d.logs;BK=d.bank;AT=d.attempts;S=d.sections;Q=d.questions;render()}
 
-function timerCard(){const t=D.timer;return`<div class="card"><h3>Study timer (adds to today)</h3><div class="pills">${SUB.map(([k,n])=>`<button class="pill ${(t?t.s:tsel)===k?'on':''}" data-ts="${k}" ${t?'disabled':''}>${n}</button>`).join('')}</div><div class="big" id="tm">${fmt(t?Date.now()-t.t:0)}</div><button class="pri" style="width:100%" data-timer>${t?'Stop and add to today':'Start'}</button></div>`}
+/* ----- tap = revised now; long press = open topic page ----- */
+let lp=null,lpFired=false,sx=0,sy=0,lastLog=null,tt=null;
+function toast(m,undo){clearTimeout(tt);$('#tmsg').textContent=m;$('#undo').style.display=undo?'':'none';$('#toast').classList.add('on');tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+const secs=$('#secs');
+secs.addEventListener('pointermove',chartTip);secs.addEventListener('pointerdown',chartTip);
+secs.addEventListener('pointerleave',()=>document.querySelectorAll('.cht .tipl').forEach(x=>x.style.display='none'));
+let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.sec').forEach(updateSec),150)});
+secs.addEventListener('input',e=>{const i=e.target.closest('.qpd');if(i)updatePlan(i.closest('.sec'))});
+secs.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.box[data-id]');if(!b||e.target.closest('.go'))return;
+  lpFired=false;sx=e.clientX;sy=e.clientY;b.classList.add('holding');
+  lp=setTimeout(()=>{lpFired=true;b.classList.remove('holding');if(navigator.vibrate)try{navigator.vibrate(30)}catch(x){}location.href=topicUrl(b.dataset.id)},550);
+});
+const cancel=()=>{clearTimeout(lp);document.querySelectorAll('.box.holding').forEach(x=>x.classList.remove('holding'))};
+secs.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>secs.addEventListener(ev,cancel));
+secs.addEventListener('contextmenu',e=>{if(e.target.closest('.box'))e.preventDefault()});
 
-function vToday(){const d=gd(cur),ch=dayChecks(d),done=ch.filter(c=>c[1]).length,ss=streak(hOK),as=streak(x=>!!x.anki);
- return`${missedYesterday()?'<div class="card warn">Yesterday was missed. Never miss two days in a row: today is the make-up day.</div>':''}
- <div class="card"><div class="row"><button data-nav="-1" aria-label="Previous day">‹</button><input type="date" id="dt" value="${cur}"><button data-nav="1" aria-label="Next day">›</button><button data-nav="0">Today</button></div>
- <label class="chk"><input type="checkbox" data-f="ex" ${d.ex?'checked':''}> College exam day (floor drops to 2 hours plus Anki and error log)</label></div>
- ${timerCard()}
- <div class="card"><h3>Lead measures · ${done}/6 floors met</h3>
- <div class="bar"><i style="width:${pct(mins(d),fl(d))}%"></i></div><div class="mute">Hours: ${hm(mins(d))} of ${hm(fl(d))} floor</div>
- ${SUB.map(([k,n])=>`<div class="row"><span style="width:90px">${n}</span><input type="number" min="0" step="5" data-f="${k}" value="${d[k]}" aria-label="${n} minutes"><span class="mute">min</span><button data-add="${k}:15">+15</button></div>`).join('')}
- <div class="row" style="margin-top:8px"><span style="width:90px">Questions</span><input type="number" min="0" data-f="q" value="${d.q}" aria-label="Questions solved"><span class="mute">Maths + Reasoning</span><button data-add="q:10">+10</button></div>
- <div class="row" style="margin-top:8px"><span style="width:90px">Re-solved</span><input type="number" min="0" data-f="cl" value="${d.cl}" aria-label="Error-log items cleared"><span class="mute">error-log items cleared</span></div>
- <label class="chk"><input type="checkbox" data-f="elog" ${d.elog?'checked':''}> Error log updated (every wrong or slow question)</label>
- <label class="chk"><input type="checkbox" data-f="anki" ${d.anki?'checked':''}> Anki reviews cleared to zero</label>
- <label class="chk"><input type="checkbox" data-f="eng" ${d.eng?'checked':''}> 1 English practice set</label>
- <label class="chk"><input type="checkbox" data-f="ca" ${d.ca?'checked':''}> 15 minutes of current affairs</label></div>
- <div class="card"><div class="row"><div class="sp"><div class="mute">Study streak</div><b style="font-size:22px">${ss} days</b></div><div class="sp"><div class="mute">Anki streak</div><b style="font-size:22px">${as} days</b></div></div></div>`}
+/* ----- history chart (per section): total questions done on the selected topics, from all logged history ----- */
+const hKey=(k,sid)=>'rv-'+k+(sid?'-'+sid:'');
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* we remember the DESELECTED topics, so topics you add later are included automatically */
+const getDesel=sid=>{try{return new Set(JSON.parse(lsGet(hKey('hdesel',sid),'[]')))}catch(e){return new Set()}};
+const setDesel=(sid,s)=>lsSet(hKey('hdesel',sid),JSON.stringify([...s]));
+const hMode=sid=>lsGet(hKey('hmode',sid),'cum')==='day'?'day':'cum';
+const ddOpen=new Set(),hcharts={};
+function histHTML(sec,ts){
+  const ds=getDesel(sec.id),m=hMode(sec.id),open=ddOpen.has(sec.id);
+  return `<section class="plan hist" data-sec="${esc(sec.id)}">
+    <h3>Questions done over time</h3>
+    <div class="note">Choose which topics to include. The chart follows your logged history and updates as you log more.</div>
+    <button class="ddb" type="button" data-h="toggle" aria-expanded="${open}"><span class="ddl"></span><span aria-hidden="true">${open?'&#9652;':'&#9662;'}</span></button>
+    <div class="ddp"${open?'':' hidden'}>
+      <div class="ddtools"><button type="button" class="mini" data-h="all">Select all</button><button type="button" class="mini" data-h="none">Deselect all</button></div>
+      <div class="ddlist">${ts.length?ts.map(t=>`<label class="ddi"><input type="checkbox" data-t="${esc(t.id)}"${ds.has(t.id)?'':' checked'}><i style="background:${colourOf(scoreOf(t,BK,AT).S)}"></i><span>${esc(t.name)}</span></label>`).join(''):'<div class="note">No topics yet.</div>'}</div>
+    </div>
+    <div class="seg" role="group" aria-label="Chart type"><button type="button" data-h="cum" class="${m==='cum'?'on':''}">Running total</button><button type="button" data-h="day" class="${m==='day'?'on':''}">Per day</button></div>
+    <div class="hsum" role="status"></div>
+    <div class="histChart"></div></section>`;
+}
+function updateSec(sec){updatePlan(sec);updateHist(sec)}
+function updateHist(sec){
+  const sid=sec.dataset.sec,hs=sec.querySelector('.hist');if(!hs)return;
+  const ts=T.filter(t=>(t.s||'')===sid),ds=getDesel(sid),sel=ts.filter(t=>!ds.has(t.id)),ids=new Set(sel.map(t=>t.id)),mode=hMode(sid);
+  hs.querySelector('.ddl').textContent=!ts.length?'No topics yet':!sel.length?'No topics selected':sel.length===ts.length?`All topics (${ts.length})`:`${sel.length} of ${ts.length} topics selected`;
+  const sum=hs.querySelector('.hsum'),box=hs.querySelector('.histChart');delete hcharts[sid];
+  const logs=AT.filter(l=>ids.has(l.t));
+  if(!logs.length){sum.textContent='';box.innerHTML=`<p class="note">${!ts.length?'Add a topic to start tracking.':!sel.length?'Select at least one topic above.':'No practice logged yet for the selected topics.'}</p>`;return}
+  const days=logs.map(l=>dayStart(l.ts)),day0=Math.min(...days),day1=Math.max(dayStart(Date.now()),...days);
+  const n=Math.round((day1-day0)/864e5)+1,per=new Array(n).fill(0);
+  days.forEach(d=>{per[Math.round((d-day0)/864e5)]+=1});
+  const cum=[];per.reduce((a,v,i)=>(cum[i]=a+v),0);
+  const total=cum[n-1],active=per.filter(v=>v>0).length,vals=mode==='day'?per:cum;
+  const d0=new Date(day0),dayAt=i=>new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i).getTime();
+  const multiY=new Date(day0).getFullYear()!==new Date(day1).getFullYear();
+  const fmt=(ms,full)=>new Date(ms).toLocaleDateString(undefined,full?{day:'numeric',month:'short',year:'numeric'}:multiY?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'});
+  sum.innerHTML=`<b>${total.toLocaleString()}</b> questions done &middot; ${active} active day${active===1?'':'s'}<div class="note">${fmt(day0,1)} &rarr; ${fmt(dayAt(n-1),1)}</div>`;
+  const ymx=Math.max(...vals,1),yst=tickStep(ymx,4),ymax=Math.ceil(ymx/yst-1e-9)*yst;
+  const W=Math.max(260,box.clientWidth||320),H=250,l=Math.max(44,String(ymax).length*7+34),r=14,t=26,b=40,pw=W-l-r,ph=H-t-b,span=Math.max(1,n-1);
+  const X=i=>l+i/span*pw,Y=v=>t+(1-v/ymax)*ph;
+  let g='';
+  for(let v=0;v<=ymax+1e-9;v+=yst)g+=`<line class="grid-l" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`;
+  const step=Math.max(1,Math.ceil(span/5));
+  for(let i=0;i<=span;i+=step)g+=`<text x="${X(i)}" y="${H-b+16}" text-anchor="${i===0?'start':'middle'}">${fmt(dayAt(i))}</text>`;
+  const pts=vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
+  if(mode==='cum'&&n>1)g+=`<polygon class="area" points="${X(0)},${Y(0)} ${pts.join(' ')} ${X(n-1)},${Y(0)}"/>`;
+  if(n>1)g+=`<polyline class="curve" points="${pts.join(' ')}"/>`;
+  per.forEach((v,i)=>{if(v>0)g+=`<circle class="pt" cx="${X(i)}" cy="${Y(vals[i])}" r="${n>120?2:3}"/>`});
+  g+=`<line class="axis" x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}"/><line class="axis" x1="${l}" x2="${l}" y1="${t}" y2="${t+ph}"/>`;
+  g+=`<text x="${l+pw/2}" y="${H-6}" text-anchor="middle">Date</text><text x="12" y="${t+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${t+ph/2})">${mode==='day'?'Questions that day':'Total questions done'}</text>`;
+  g+=`<line class="tipl" x1="0" x2="0" y1="${t}" y2="${t+ph}" style="display:none"/><circle class="dot tipd" r="5" cx="0" cy="0" style="display:none"/><text class="tipt" x="${l}" y="14"></text>`;
+  box.innerHTML=`<svg class="cht2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of ${mode==='day'?'questions done per day':'running total of questions done'} for the selected topics. ${total} questions in total.">${g}</svg>`;
+  hcharts[sid]={W,l,t,pw,ph,span,n,vals,per,cum,ymax,mode,dayAt,fmt};
+}
+function histTip(e){
+  const svg=e.target.closest('.cht2');if(!svg)return;
+  const c=hcharts[svg.closest('.sec').dataset.sec];if(!c)return;
+  const rc=svg.getBoundingClientRect(),px=(e.clientX-rc.left)*(c.W/rc.width);
+  const i=Math.max(0,Math.min(c.n-1,Math.round((px-c.l)/c.pw*c.span)));
+  const x=c.l+i/c.span*c.pw,y=c.t+(1-c.vals[i]/c.ymax)*c.ph;
+  const ln=svg.querySelector('.tipl'),dt=svg.querySelector('.tipd'),tx=svg.querySelector('.tipt');
+  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.style.display='';
+  dt.setAttribute('cx',x);dt.setAttribute('cy',y);dt.style.display='';
+  const when=c.fmt(c.dayAt(i),1);
+  tx.textContent=c.mode==='day'?`${when}: ${c.per[i]} questions`:`${when}: ${c.cum[i]} total${c.per[i]?` (+${c.per[i]})`:''}`;
+  tx.setAttribute('text-anchor',x>c.W/2?'end':'start');tx.setAttribute('x',x>c.W/2?Math.min(x,c.W-4):Math.max(x,4));
+}
+const histLeave=()=>document.querySelectorAll('.cht2').forEach(s=>{s.querySelector('.tipl').style.display='none';s.querySelector('.tipd').style.display='none';s.querySelector('.tipt').textContent=''});
+secs.addEventListener('pointermove',histTip);secs.addEventListener('pointerdown',histTip);secs.addEventListener('pointerleave',histLeave);
+secs.addEventListener('click',e=>{
+  const b=e.target.closest('[data-h]');if(!b)return;
+  const hs=b.closest('.hist'),sec=hs.closest('.sec'),sid=sec.dataset.sec,a=b.dataset.h;
+  if(a==='toggle'){
+    const p=hs.querySelector('.ddp');p.hidden=!p.hidden;
+    p.hidden?ddOpen.delete(sid):ddOpen.add(sid);
+    b.setAttribute('aria-expanded',String(!p.hidden));b.lastElementChild.innerHTML=p.hidden?'&#9662;':'&#9652;';return;
+  }
+  if(a==='all'||a==='none'){
+    const ts=T.filter(t=>(t.s||'')===sid);
+    setDesel(sid,a==='all'?new Set():new Set(ts.map(t=>t.id)));
+    hs.querySelectorAll('.ddi input').forEach(i=>{i.checked=a==='all'});
+  }else{
+    lsSet(hKey('hmode',sid),a);
+    hs.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.h===a));
+  }
+  updateHist(sec);
+});
+secs.addEventListener('change',e=>{
+  const i=e.target.closest('.ddi input');if(!i)return;
+  const sec=i.closest('.sec'),sid=sec.dataset.sec,ds=getDesel(sid);
+  i.checked?ds.delete(i.dataset.t):ds.add(i.dataset.t);setDesel(sid,ds);updateHist(sec);
+});
+function openDlg(m,sid){
+  mode=m;pendSec=sid||'';
+  $('#dh').textContent=m==='section'?'New section':'New revision topic';
+  $('#nm').placeholder=m==='section'?'Section name (e.g. SSC English)':'Topic name';
+  $('#nm').value='';$('#dlg').showModal();setTimeout(()=>$('#nm').focus(),50);
+}
+secs.addEventListener('click',e=>{
+  if(e.target.closest('.go'))return;
+  const act=e.target.closest('[data-act]');
+  if(act){
+    const sid=act.closest('.sec').dataset.sec,sec=S.find(x=>x.id===sid);if(!sec)return;
+    if(act.dataset.act==='ren'){const n=prompt('Rename section',sec.name);if(n&&n.trim())RV.put({...sec,name:n.trim().slice(0,80)}).then(load)}
+    else{
+      const tids=T.filter(t=>t.s===sid).map(t=>t.id),lids=[...L.filter(l=>tids.includes(l.t)).map(l=>l.id),...Q.filter(q=>tids.includes(q.t)).map(q=>q.id)];
+      if(confirm('Delete section "'+sec.name+'" with its '+tids.length+' topic(s) and all their history?'))RV.del([sid,...tids,...lids]).then(load);
+    }
+    return;
+  }
+  const b=e.target.closest('.box');if(!b)return;
+  if(b.classList.contains('add')){openDlg('topic',b.closest('.sec').dataset.sec);return}
+  if(lpFired){lpFired=false;return}
+  const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
+  location.href=topicUrl(t.id);
+});
+$('#undo').onclick=()=>{if(lastLog){RV.del(lastLog).then(load);lastLog=null}$('#toast').classList.remove('on')};
+$('#addsec').onclick=()=>openDlg('section');
 
-function wk(off){const n=new Date(),dow=(n.getDay()+6)%7,s=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow+off*7);return[...Array(7)].map((_,i)=>iso(new Date(s.getFullYear(),s.getMonth(),s.getDate()+i)))}
-function wstat(off){const ds=wk(off),dd=ds.map(gd),ex=dd.filter(x=>x.ex).length,h=dd.reduce((a,x)=>a+mins(x),0),q=dd.reduce((a,x)=>a+x.q,0);
- const ms=D.mocks.filter(m=>ds.includes(m.d)),full=ms.filter(m=>m.type!=='sect').length,sec=ms.filter(m=>m.type==='sect').length,an=ms.length>0&&ms.every(m=>m.an);
- const checks=[['Hours',h>=(28-2*ex)*60,hm(h)+' of '+(28-2*ex)+'h'],['Questions',q>=200-40*ex,q+' of '+(200-40*ex)],['1 full mock',full>=1,full+''],['1 sectional',sec>=1,sec+''],['Mocks analysed',an,an?'yes':'no']];
- const miss=checks.filter(c=>!c[1]).length,over=ds[6]<today();
- return{ds,dd,h,q,ex,ms,checks,miss,over,col:!over?'':miss===0?'g':miss===1?'y':'r'}}
-function vWeek(){const w=wstat(wo),a=w.ds[0],b=w.ds[6],nm={g:'Green: all minimums hit, continue',y:'Yellow: one minimum missed, fix that one thing next week',r:'Red: two or more missed. Cut GA static and extras, protect Maths and mocks'};
- return`<div class="card"><div class="row"><button data-wo="-1" aria-label="Previous week">‹</button><b class="sp" style="text-align:center">${a} to ${b}</b><button data-wo="1" ${wo>=0?'disabled':''} aria-label="Next week">›</button></div></div>
- <div class="card"><h3>Weekly minimums ${w.over?`<span class="dot ${w.col}"></span>`:'<span class="tag">in progress</span>'}</h3>
- ${w.checks.map(c=>`<div class="row"><span class="${c[1]?'ok':'no'}">${c[1]?'✔':'✘'}</span><span class="sp">${c[0]}</span><span class="mute">${c[2]}</span></div>`).join('')}
- <div class="bar"><i style="width:${pct(w.h,(28-2*w.ex)*60)}%"></i></div>
- <p class="mute" style="margin:6px 0 0">${w.over?nm[w.col]:'The colour is decided on Sunday night. Exam days lower the targets automatically.'}</p></div>
- <div class="card sc"><h3>Days</h3><table><tr><th>Day</th><th>Hours</th><th>Qs</th><th>Floors</th></tr>${w.ds.map((k,i)=>{const d=w.dd[i],n=dayChecks(d).filter(c=>c[1]).length;return`<tr><td>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}${d.ex?' (exam)':''}</td><td>${hm(mins(d))}</td><td>${d.q}</td><td>${n}/6</td></tr>`}).join('')}</table></div>
- <div class="card"><h3>Last 8 weeks</h3><div class="row">${[7,6,5,4,3,2,1,0].map(i=>{const s=wstat(-i);return`<span title="${s.ds[0]}" class="dot ${s.over?s.col:''}"></span>`}).join('')}</div><p class="mute" style="margin:6px 0 0">Oldest to newest. Grey means the week is still running or empty.</p></div>`}
+/* ----- add topic / section ----- */
+function addItem(){
+  const name=$('#nm').value.trim();if(!name){$('#nm').focus();return}
+  const rec=mode==='section'?{id:RV.uid(),k:'s',name,c:Date.now()}
+    :{id:RV.uid(),k:'t',name,n:0,...(pendSec?{s:pendSec}:{}),c:Date.now()};
+  RV.put(rec).then(()=>{$('#dlg').close();load()});
+}
+$('#ok').onclick=addItem;$('#cx').onclick=()=>$('#dlg').close();
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')addItem()});
 
-const sorted=t=>D.mocks.filter(m=>t?m.type===t:m.type!=='sect').sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
-function goal(t,th){const l=sorted(t);let n=0;for(let i=l.length-1;i>=0&&l[i].score>=th&&n<5;i--)n++;return n}
-function chart(){const l=sorted().slice(-20);if(l.length<2)return'<p class="mute">Add at least two full mocks to see the chart.</p>';
- const W=320,H=140,x=i=>20+i*(W-30)/(l.length-1),y=p=>H-15-(Math.max(50,Math.min(100,p))-50)/50*(H-25);
- const line=t=>{const pts=l.map((m,i)=>m.type===t?[x(i),y(m.score/m.max*100)]:null).filter(Boolean);return pts.length?`<polyline fill="none" stroke="${t==='mains'?'var(--ink)':'var(--r)'}" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${t==='mains'?'var(--ink)':'var(--r)'}"/>`).join(''):''};
- return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Mock scores as a percentage over time"><line x1="20" x2="${W-5}" y1="${y(85)}" y2="${y(85)}" stroke="var(--r)" stroke-dasharray="4" opacity=".5"/><line x1="20" x2="${W-5}" y1="${y(89.7)}" y2="${y(89.7)}" stroke="var(--ink)" stroke-dasharray="4" opacity=".5"/>${line('tier1')}${line('mains')}<text x="2" y="${y(100)+4}" font-size="9" fill="var(--mute)">100</text><text x="2" y="${y(50)+4}" font-size="9" fill="var(--mute)">50</text></svg><div class="mute">Score as % of maximum. Red = Tier 1 (target 85%), dark = Mains (target 89.7%).</div>`}
-function vMocks(){const f=sorted().slice(-5),avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,sp=avg(f.map(m=>m.score/m.max*100)),ac=avg(f.filter(m=>m.acc).map(m=>m.acc));
- const sec=SUB.map(([k,n])=>{const v=avg(f.filter(m=>m.mk&&m.mk[k]!=null).map(m=>m.mk[k]));return v==null?null:n+' '+v.toFixed(1)}).filter(Boolean).join(' · '),sh=avg(f.filter(m=>m.sh!=null).map(m=>m.sh));
- const all=D.mocks.slice().sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:b.id-a.id);
- return`<div class="card"><h3>Goal: 5 straight mocks</h3><div class="row"><div class="sp"><div class="mute">Mains 350+/390</div><b style="font-size:22px">${goal('mains',350)} / 5</b></div><div class="sp"><div class="mute">Tier 1 170+/200</div><b style="font-size:22px">${goal('tier1',170)} / 5</b></div></div></div>
- <div class="card"><h3>Lag measures (last 5 full mocks)</h3><div>Average score: <b>${sp==null?'no data':sp.toFixed(1)+'%'}</b> · Accuracy: <b>${ac==null?'no data':ac.toFixed(1)+'%'}</b></div><div>Should have been correct: <b>${sh==null?'no data':sh.toFixed(1)+' questions per mock'}</b></div><div class="mute">${sec?'Average marks per section: '+sec:'Add marks per section to see the average for each section.'}</div>${chart()}</div>
- <div class="card"><h3>Add a mock or sectional</h3><div class="row"><input type="date" id="md" value="${today()}"><select id="mt"><option value="tier1">Tier 1 full</option><option value="mains">Mains full</option><option value="sect">Sectional</option></select></div>
- <div class="row" style="margin-top:8px"><input type="number" id="ms" placeholder="Score" step="0.25"><input type="number" id="mx" placeholder="Out of" value="200"><input type="number" id="ma" placeholder="Accuracy %"></div>
- <div class="row" style="margin-top:8px"><span class="mute" style="width:100%">Marks per section</span>${SUB.map(([k,n])=>`<input type="number" id="s${k}" step="0.25" placeholder="${n}" aria-label="${n} marks" style="width:84px">`).join('')}</div>
- <div class="row" style="margin-top:8px"><input type="number" id="msh" min="0" placeholder="Should have been correct" aria-label="Should have been correct, in questions" style="width:auto;flex:1"><span class="mute">questions</span></div><div class="mute">Questions you got wrong or skipped but knew how to solve (silly mistakes, time pressure).</div>
- <label class="chk"><input type="checkbox" id="man"> Analysis done (every wrong or slow question is in the error log)</label>
- <div class="no" id="merr" role="alert"></div><button class="pri" id="addMock" style="width:100%">Save mock</button></div>
- <div class="card sc"><h3>History</h3>${all.length?`<table><tr><th>Date</th><th>Type</th><th>Score</th><th>Analysed</th><th></th></tr>${all.map(m=>`<tr><td>${m.d}</td><td>${{tier1:'Tier 1',mains:'Mains',sect:'Sectional'}[m.type]}</td><td>${m.score}/${m.max}${m.acc?' · '+m.acc+'%':''}${m.mk?'<div class="mute">'+SUB.filter(([k])=>m.mk[k]!=null).map(([k,n])=>n+' '+m.mk[k]).join(' · ')+'</div>':''}${m.sh!=null?'<div class="mute">Should have been correct: '+m.sh+'</div>':''}</td><td><input type="checkbox" data-an="${m.id}" ${m.an?'checked':''} aria-label="Analysed"></td><td><button data-del="${m.id}" aria-label="Delete mock">✕</button></td></tr>`).join('')}</table>`:'<p class="mute">No mocks yet.</p>'}</div>`}
-
-function vData(){return`<div class="card"><h3>Backup</h3><p class="mute">Your data is stored only in this browser. Copy this text somewhere safe, and paste it below on another device to restore.</p><textarea readonly id="bk" aria-label="Backup data">${JSON.stringify({days:D.days,mocks:D.mocks})}</textarea>
- <h3 style="margin-top:10px">Restore</h3><textarea id="rs" placeholder="Paste backup text here" aria-label="Restore data"></textarea><div class="no" id="rerr" role="alert"></div><button class="pri" id="imp" style="width:100%">Restore from text</button></div>
- <div class="card"><button id="rst" style="width:100%">Erase all data</button></div>`}
-
-function render(){$('#view').innerHTML={today:vToday,week:vWeek,mocks:vMocks,data:vData}[tab]();$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))}
-document.addEventListener('click',e=>{const t=e.target.closest('button,[data-ts]');if(!t)return;const q=a=>t.dataset[a];
- if(q('tab')){tab=q('tab');render()}
- else if(q('nav')!==undefined){const n=+q('nav'),d=new Date(cur+'T12:00');cur=n?iso(new Date(d.getTime()+n*864e5)):today();render()}
- else if(q('add')){const[f,n]=q('add').split(':');wd(cur)[f]+=+n;save();render()}
- else if(q('wo')){wo=Math.min(0,wo+ +q('wo'));render()}
- else if(q('ts')){tsel=q('ts');render()}
- else if(q('timer')!==undefined){if(D.timer){const m=Math.round((Date.now()-D.timer.t)/6e4);wd(today())[D.timer.s]+=m;D.timer=null}else D.timer={s:tsel,t:Date.now()};save();render()}
- else if(q('del')){D.mocks=D.mocks.filter(m=>m.id!==+q('del'));D.del['m:'+q('del')]=Date.now();save();render()}
- else if(t.id==='addMock'){const v=i=>$('#'+i).value,score=parseFloat(v('ms')),max=parseFloat(v('mx'));
-  if(!(score>=0)||!(max>0)){$('#merr').textContent='Enter the score and the maximum marks.';return}
-  const mk={};SUB.forEach(([k])=>{const n=parseFloat(v('s'+k));if(!isNaN(n))mk[k]=n});const shv=parseFloat(v('msh'));
-  D.mocks.push({u:Date.now(),id:Date.now(),d:v('md'),type:v('mt'),score,max,acc:parseFloat(v('ma'))||null,mk,sh:isNaN(shv)?null:shv,an:$('#man').checked?1:0});save();render()}
- else if(t.id==='imp'){try{const o=JSON.parse($('#rs').value);if(!o||typeof o.days!=='object'||!Array.isArray(o.mocks))throw 0;D.days=o.days;D.mocks=o.mocks;const n=Date.now();Object.values(D.days).forEach(x=>x.u=n);D.mocks.forEach(x=>x.u=n);save();tab='today';render()}catch(x){$('#rerr').textContent='That text is not a valid backup.'}}
- else if(t.id==='rst'){if(t.dataset.sure){const n=Date.now(),dl={};Object.keys(D.days).forEach(k=>dl['d:'+k]=n);D.mocks.forEach(m=>dl['m:'+m.id]=n);D={days:{},mocks:[],timer:null,del:{...D.del,...dl}};save();render()}else{t.dataset.sure=1;t.textContent='Tap again to erase everything'}}
- else if(t.id==='th'){const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dark?'light':'dark'}});
-document.addEventListener('change',e=>{const t=e.target;
- if(t.id==='dt'){if(t.value){cur=t.value;render()}}
- else if(t.dataset.f){wd(cur)[t.dataset.f]=t.type==='checkbox'?(t.checked?1:0):Math.max(0,+t.value||0);save();render()}
- else if(t.dataset.an){const m=D.mocks.find(x=>x.id===+t.dataset.an);if(m){m.an=t.checked?1:0;m.u=Date.now();save()}}
- else if(t.id==='mt'){$('#mx').value={tier1:200,mains:390,sect:''}[t.value]}});
-setInterval(()=>{if(D.timer&&$('#tm'))$('#tm').textContent=fmt(Date.now()-D.timer.t)},1000);
-/* ===== GitHub sync: data/ssc-tracker.json in your repo, merged record by record (newest edit wins) ===== */
-const SY=(()=>{
-let etag=null,sha=null,rc='',busy=0,pend=1,kt=0,pause=0;
-const L=()=>{let s={};try{s=JSON.parse(localStorage.getItem('ssc-sync')||'{}')}catch(e){}const m=location.hostname.match(/^([^.]+)\.github\.io$/);return{owner:s.owner||(m?m[1]:''),repo:s.repo||(m?location.pathname.split('/')[1]||'':''),branch:s.branch||'',token:(s.token||'').trim()}};
-const T=location.hash.match(/^#token=([^&]+)/);if(T){const o=L();o.token=decodeURIComponent(T[1]);localStorage.setItem('ssc-sync',JSON.stringify(o));history.replaceState(null,'',location.pathname+location.search)}
-const stat=(s,m)=>{const b=$('#syncb');b.dataset.s=s;b.textContent={ok:'\u25cf Synced',busy:'\u25cf Syncing...',err:'\u26a0 Sync issue'}[s]||'Set up sync';b.title=m||'';const x=$('#sMsg');if(x)x.textContent=s==='ok'?'Connected. Your data is saved to GitHub.':(m||'')};
-const base=c=>`https://api.github.com/repos/${c.owner}/${c.repo}/contents/data/ssc-tracker.json`,url=c=>base(c)+(c.branch?'?ref='+encodeURIComponent(c.branch):'');
-const H=(c,x)=>({Accept:'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{}),...x});
-const F=r=>new Error(r.status===401?'GitHub rejected the token. Make a new one.':r.status===403?'Token lacks permission (needs Contents: Read and write) or the rate limit was reached.':r.status===404?'Repo not found. Check the username, repo name and token access.':'GitHub error '+r.status);
-const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
-const b64e=s=>{let o='';new TextEncoder().encode(s).forEach(c=>o+=String.fromCharCode(c));return btoa(o)};
-const sortK=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(n=>[n,v[n]])):v;
-const canon=o=>JSON.stringify({v:1,days:o.days||{},mocks:(o.mocks||[]).slice().sort((a,b)=>a.id-b.id),del:o.del||{}},sortK);
-function merge(R){let ch=false;const rd=R.days||{},rx=R.del||{};
- for(const[id,u]of Object.entries(rx))if((D.del[id]||0)<u){D.del[id]=u;ch=true}
- for(const k in rd){const r=rd[k],l=D.days[k];if((D.del['d:'+k]||0)>=(r.u||0))continue;if(!l||(r.u||0)>(l.u||0)){D.days[k]=r;ch=true}}
- for(const r of R.mocks||[]){if((D.del['m:'+r.id]||0)>=(r.u||0))continue;const i=D.mocks.findIndex(m=>m.id===r.id);if(i<0){D.mocks.push(r);ch=true}else if((r.u||0)>(D.mocks[i].u||0)){D.mocks[i]=r;ch=true}}
- for(const[id,u]of Object.entries(D.del)){if(id[0]==='d'){const k=id.slice(2);if(D.days[k]&&(D.days[k].u||0)<=u){delete D.days[k];ch=true}}else{const i=D.mocks.findIndex(m=>'m:'+m.id===id&&(m.u||0)<=u);if(i>=0){D.mocks.splice(i,1);ch=true}}}
- return ch}
-async function run(f){const c=L();if(!c.owner||!c.repo){stat('off');return}
- if(!navigator.onLine){stat('err','Offline. Changes are kept on this device and sync later.');return}
- if(!f&&Date.now()<pause)return;if(busy){busy=2;return}busy=1;if(pend)stat('busy');
- try{for(let i=0;i<3;i++){
-  const r=await fetch(url(c),{headers:H(c,etag?{'If-None-Match':etag}:{}),cache:'no-store'});let ch=false;
-  if(r.status!==304){
-   if(r.status===404){sha=null;etag=null;rc=canon({})}
-   else{if(!r.ok)throw F(r);const j=await r.json();sha=j.sha;etag=r.headers.get('ETag');let t=j.content?b64d(j.content):'';
-    if(!t&&j.size){t=await(await fetch(url(c),{headers:H(c,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'})).text()}
-    const R=t.trim()?JSON.parse(t):{};rc=canon(R);ch=merge(R)}}
-  if(ch){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}if(!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))render()}
-  const mine=canon(D);
-  if(c.token&&mine!==rc){const body={message:'Tracker sync '+new Date().toISOString().slice(0,16).replace('T',' '),content:b64e(JSON.stringify(JSON.parse(mine),null,1))};if(sha)body.sha=sha;if(c.branch)body.branch=c.branch;
-   const p=await fetch(base(c),{method:'PUT',headers:H(c,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
-   if(p.status===409||p.status===422){etag=null;continue}if(!p.ok)throw F(p);sha=(await p.json()).content.sha;etag=null;rc=mine}
-  pend=0;stat(c.token?'ok':'ro',c.token?'':'Read-only. Add a GitHub token to save from this device.');break}}
- catch(e){stat('err',e.message||String(e));pause=Date.now()+8000}
- finally{const a=busy===2;busy=0;if(a)run()}}
-const kick=()=>{pend=1;clearTimeout(kt);kt=setTimeout(()=>run(1),600)};
-const d=document.createElement('dialog');d.id='sdlg';
-d.innerHTML='<h3>Sync across devices</h3><p class="mute">Your data is saved in your GitHub repo (data/ssc-tracker.json), so every device shows the same data. Each device needs the token once.</p><label>GitHub username<input id="sO" autocapitalize="off" autocomplete="off"></label><label>Repository name<input id="sR" autocapitalize="off" autocomplete="off"></label><label>Branch (empty = default)<input id="sB" autocapitalize="off" autocomplete="off"></label><label>Access token<input id="sT" type="password" autocomplete="off" placeholder="github_pat_..."></label><p class="mute">Make a token at github.com/settings/personal-access-tokens/new: only this repo, Contents: Read and write.</p><div id="sMsg" role="status"></div><div class="row"><button id="sOff">Remove token</button><span class="sp"></span><button id="sX">Close</button><button class="pri" id="sGo">Save and sync</button></div>';
-document.body.appendChild(d);
-const save=o=>{localStorage.setItem('ssc-sync',JSON.stringify(o));etag=null;sha=null;rc='';pend=1;pause=0};
-$('#syncb').onclick=()=>{const c=L();$('#sO').value=c.owner;$('#sR').value=c.repo;$('#sB').value=c.branch;$('#sT').value=c.token;$('#sMsg').textContent='';d.showModal()};
-$('#sX').onclick=()=>d.close();
-$('#sGo').onclick=()=>{if(!$('#sT').value.trim()){$('#sMsg').textContent='Paste your github_pat_... token first.';return}save({owner:$('#sO').value.trim(),repo:$('#sR').value.trim(),branch:$('#sB').value.trim(),token:$('#sT').value.trim()});$('#sMsg').textContent='Connecting...';run(1)};
-$('#sOff').onclick=()=>{save({...L(),token:''});$('#sT').value='';$('#sMsg').textContent='Token removed from this device.';run(1)};
-setInterval(()=>{if(document.visibilityState==='visible')run()},5000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')run(1)});addEventListener('online',()=>run(1));
-run(1);
-return{kick,run}})();
-render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+RV.on(load);bindSyncButton();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+setInterval(()=>{if(document.visibilityState==='visible')render()},60000);
+RV.open().then(async()=>{await load();RV.start(5000)});
+</script>
+</body>
+</html>
