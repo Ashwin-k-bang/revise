@@ -629,7 +629,7 @@
 {"id":"mx68w7gmj4iku","k":"b","t":"mvy55crw4rjuf","text":"The average score of a cricketer for 20 matches is 52 runs. his highest score is more than his lowest score by 120 runs. If these two innings are excluded. the average of the remaining 18 matches is 50 runs. The highest score of the player is: (1) 140 (2)130 (3) 125 (4) 120","o":[],"a":-1,"x":"","ans":"2","c":1796223163846,"u":1796223163846},
 {"id":"mx698r8r2w7cd","k":"b","t":"mvy55crw4rjuf","text":"","o":[],"a":-1,"x":"","ans":"4","c":1796223749355,"u":1796223749355},
 {"id":"mx69axxa50i18","k":"b","t":"mvy55crw4rjuf","text":"A group of 36 students has an average present age of 14yrs. When the age of the teacher is included, the average age rises by one. Calculate the teacher's age (in years)\n(1) 53   (2) 54     (3) 52     (4) 51","o":[],"a":-1,"x":"","ans":"4","c":1796223851326,"u":1796223851327},
-{"id":"mx69tfkqiq3du","k":"b","t":"mvy55crw4rjuf","text":"Average of 4552, 4548, 4550","o":[],"a":-1,"x":"","ans":"4550","xh":1400,"xt":1796269026716,"c":1796224714010,"u":1796300951940},
+{"id":"mx69tfkqiq3du","k":"b","t":"mvy55crw4rjuf","text":"Average of 4552, 4548, 4550","o":[],"a":-1,"x":"","ans":"4550","xh":1400,"xt":1796269026716,"tg":["mastered"],"c":1796224714010,"u":1797777391619},
 {"id":"mx69yas94ctwg","k":"b","t":"mvy55crw4rjuf","text":"A student scored the following marks: 78, 85, 69, and 90 in four subjects. What score is required in the fifth subject to achieve an average of 80 marks across all five subjects?\n\n(a) 68 (b) 82 (c) 78 (d) 83","o":[],"a":-1,"x":"","xh":1400,"xt":1796277387380,"c":1796224941087,"u":1796277393567},
 {"id":"mx69yas99xoug","k":"b","t":"mvy55crw4rjuf","text":"The average monthly expenditure of a family was ₹2,500 during the first 4 months, ₹2,750 during the next 5 months and ₹3,550 during the last 3 months of a year. If the total saving during the year was ₹5,500, what was the average monthly income of the family?\n\n(a) ₹3,325 (b) ₹4,375 (c) ₹5,790 (d) ₹7,355","o":[],"a":-1,"x":"","xh":1400,"xt":1796276390669,"c":1796224941085,"u":1796276394666},
 {"id":"mx69yas9bpl29","k":"b","t":"mvy55crw4rjuf","text":"The average of 11 results is 59 and that of the first 10 is 58. The 11th result is:\n\n(a) 58 (b) 68 (c) 69 (d) 59","o":[],"a":-1,"x":"","xh":1400,"xt":1796277311785,"c":1796224941086,"u":1796277314725},
@@ -5875,6 +5875,7 @@
 {"id":"mxvxxwhqt2kjc","k":"a","t":"mxr5txbn8x90f","q":"mxr71cajc5b6l","ms":71525,"sel":-1,"ok":0,"ts":1797776887742,"u":1797776887742},
 {"id":"mxvxz336va5o9","k":"a","t":"mxr5txbn8x90f","q":"mxr71cajyh7h9","ms":51314,"sel":-1,"ok":0,"ts":1797776942946,"u":1797776942946},
 {"id":"mxvy06f6e7w64","k":"a","t":"mxr5txbn8x90f","q":"mxr71i703twjv","ms":48164,"sel":-1,"ok":0,"ts":1797776993922,"u":1797776993922},
-{"id":"mxvy76ygykav4","k":"a","t":"mxr5txbn8x90f","q":"mxr71i703wunv","ms":27409,"sel":-1,"ok":0,"ts":1797777321208,"u":1797777321208}
+{"id":"mxvy76ygykav4","k":"a","t":"mxr5txbn8x90f","q":"mxr71i703wunv","ms":27409,"sel":-1,"ok":0,"ts":1797777321208,"u":1797777321208},
+{"id":"mxvy8pa763j61","k":"a","t":"mvy55crw4rjuf","q":"mx69tfkqiq3du","ms":14512,"sel":-1,"ok":0,"ts":1797777391615,"u":1797777391615}
 ]
 }
