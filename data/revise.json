@@ -5614,7 +5614,7 @@
 {"id":"mxr70owydxklw","k":"b","t":"mxr5txbn8x90f","text":"A man travels from A to B at 10 km/hr, returns from B to A at 15 km/hr, and again travels from A to B at 20 km/hr. Find the average speed of the whole journey?\n(a) 13.84 km/h (b) 15 km/h (c) 12.5 km/h (d) 14.2 km/h","o":[],"a":-1,"x":"","ans":"(a) 13.84 km/h","xh":1400,"c":1797489803557,"u":1797609496775},
 {"id":"mxr70owyiidg6","k":"b","t":"mxr5txbn8x90f","text":"Ankit drives his car for 20 km at a speed of 40 km/h and, for the next 1 hour 30 minutes, he drives at a speed of 60 km/h. Find his average speed (in km/h) for the entire journey.\n(a) 55 (b) 52 (c) 58 (d) 50","o":[],"a":-1,"x":"","ans":"(a) 55","xh":1400,"tg":["time","important"],"c":1797489803555,"u":1797774651344},
 {"id":"mxr70owypuph8","k":"b","t":"mxr5txbn8x90f","text":"A traveler covers 150 km at a speed of 50 km/hr and the next 175 km at a speed of 70 km/hr. Find the average speed of the entire journey.\n(a) 62 km/h (b) 59 km/h (c) 60 km/h (d) 58.5 km/h","o":[],"a":-1,"x":"","ans":"(b) 59 km/h","xh":1400,"tg":["time","important"],"c":1797489803554,"u":1797774593092},
-{"id":"mxr70owyrva4u","k":"b","t":"mxr5txbn8x90f","text":"A man covers a total distance of 120 km. For the first 3 hours, his speed was 20 km/hr and for the rest of the journey, his speed was 15 km/hr. Find his average speed.\n(a) 18.5 km/h (b) 17.14 km/h (c) 16.5 km/h (d) 19 km/h","o":[],"a":-1,"x":"","ans":"(b) 17.14 km/h","xh":1400,"c":1797489803556,"u":1797609259922},
+{"id":"mxr70owyrva4u","k":"b","t":"mxr5txbn8x90f","text":"A man covers a total distance of 120 km. For the first 3 hours, his speed was 20 km/hr and for the rest of the journey, his speed was 15 km/hr. Find his average speed.\n(a) 18.5 km/h (b) 17.14 km/h (c) 16.5 km/h (d) 19 km/h","o":[],"a":-1,"x":"","ans":"(b) 17.14 km/h","xh":1400,"tg":["time"],"c":1797489803556,"u":1797923154756},
 {"id":"mxr70owyx32t6","k":"b","t":"mxr5txbn8x90f","text":"A car covers distances of 10 km, 15 km, 20 km and 10 km at speeds of 20 km/h, 25 km/h, 30 km/h and 40 km/h respectively. The average speed of the car for the total journey is:\n(a) 25.5 km/h (b) 27.27 km/h (c) 30 km/h (d) 28 km/h","o":[],"a":-1,"x":"","ans":"(b) 27.27 km/h","xh":1400,"xt":1797610006309,"tg":["time"],"c":1797489803558,"u":1797776642663},
 {"id":"mxr70u6d4g6vt","del":true,"u":1797610739035},
 {"id":"mxr70u6dhovox","k":"b","t":"mxr5txbn8x90f","text":"A person travels 45 km from A to B at a speed of 15 km/hr and then travels 60 km from B to C at a speed of 20 km/hr. Find the average speed of the entire journey.\n(a) 18.5 (b) 17.5 (c) 16.8 (d) 18","o":[],"a":-1,"x":"","ans":"(b) 17.5","c":1797489810377,"u":1797489810373},
@@ -5942,6 +5942,7 @@
 {"id":"mxycti1ynfexz","k":"a","t":"mxr5txbn8x90f","q":"mxr8070pk8gf5","ms":17143,"sel":-1,"ok":0,"ts":1797922808998,"u":1797922808998},
 {"id":"mxycuucjtc44j","k":"a","t":"mxr5txbn8x90f","q":"mxr6zgxwr34wx","ms":13079,"sel":-1,"ok":0,"ts":1797922871587,"u":1797922871587},
 {"id":"mxycwhr9yq51k","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynirki5","ms":74459,"sel":-1,"ok":0,"ts":1797922948581,"u":1797922948581},
-{"id":"mxycxtqfo9399","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafit7qnv","ms":50533,"sel":-1,"ok":0,"ts":1797923010759,"u":1797923010759}
+{"id":"mxycxtqfo9399","k":"a","t":"mxr5txbn8x90f","q":"mxr6zafit7qnv","ms":50533,"sel":-1,"ok":0,"ts":1797923010759,"u":1797923010759},
+{"id":"mxyd0wu8piniy","k":"a","t":"mxr5txbn8x90f","q":"mxr70owyrva4u","ms":37891,"sel":-1,"ok":0,"ts":1797923154753,"u":1797923154753}
 ]
 }
