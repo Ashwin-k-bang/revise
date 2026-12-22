@@ -5563,7 +5563,7 @@
 {"id":"mxr5y86gfzqm9","k":"b","t":"mxr5txbn8x90f","text":"A speed of 90 km per hour is the same as:\n(a) 20 m/sec (b) 25 m/sec (c) 30 m/sec (d) 35 m/sec","o":[],"a":-1,"x":"","ans":"(b) 25 m/sec","xh":1400,"tg":["mastered"],"c":1797488008938,"u":1797523793765},
 {"id":"mxr5z7yn2ukqc","k":"b","t":"mxr5txbn8x90f","text":"A bus is to cover a distance of 216 km. If the speed of this bus is 20 m/s, then what will be the time taken?\n(a) 2 hrs (b) 3 hrs (c) 4 hrs (d) 5 hrs","o":[],"a":-1,"x":"","ans":"(b) 3 hrs","xh":1400,"xt":1797493354787,"tg":["time"],"c":1797488055314,"u":1797529420045},
 {"id":"mxr5z7ynh827p","k":"b","t":"mxr5txbn8x90f","text":"What distance will be covered by a bus moving at 90 km/h in 30 seconds?\n(a) 600 m (b) 750 m (c) 800 m (d) 900 m","o":[],"a":-1,"x":"","ans":"(b) 750 m","xh":1400,"xt":1797493446794,"tg":["time"],"c":1797488055315,"u":1797529459328},
-{"id":"mxr5z7ynirki5","k":"b","t":"mxr5txbn8x90f","text":"A car travels 0.875 km in 1 minute. How far does it travel in 1 hour 45 minutes?\n(a) 91.875km (b) 94.576 km (c) 95.444 km (d) 92.582 km","o":[],"a":-1,"x":"","ans":"(a) 91.875km","xh":1400,"xt":1797492760602,"tg":["doubt"],"c":1797488055312,"u":1797528843303},
+{"id":"mxr5z7ynirki5","k":"b","t":"mxr5txbn8x90f","text":"A car travels 0.875 km in 1 minute. How far does it travel in 1 hour 45 minutes?\n(a) 91.875km (b) 94.576 km (c) 95.444 km (d) 92.582 km","o":[],"a":-1,"x":"","ans":"(a) 91.875km","xh":1400,"xt":1797492760602,"tg":["time","doubt"],"c":1797488055312,"u":1797922948585},
 {"id":"mxr5z7ynwgww4","k":"b","t":"mxr5txbn8x90f","text":"The speed of a bus is 6 metres/second. The distance (in kilometres) travelled by the bus in 8 hours and 20 minutes is:\n(a) 184 (b) 175 (c) 185 (d) 180","o":[],"a":-1,"x":"","ans":"(d) 180","xh":1400,"xt":1797493214399,"tg":["time"],"c":1797488055313,"u":1797529344728},
 {"id":"mxr5z7ynzcukf","k":"b","t":"mxr5txbn8x90f","text":"An athlete crosses a distance of 4800 m in 16 minutes. What is his speed (in km/h)?\n(a) 15 (b) 16 (c) 18 (d) 20","o":[],"a":-1,"x":"","ans":"(c) 18","xh":1400,"xt":1797493527822,"tg":["mastered"],"c":1797488055311,"u":1797529507756},
 {"id":"mxr6058m55nri","del":true,"u":1797491230322},
@@ -5940,6 +5940,7 @@
 {"id":"mxycsgq5phq07","k":"a","t":"mxr5txbn8x90f","q":"mxr8070p9yoaa","ms":16282,"sel":-1,"ok":0,"ts":1797922760621,"u":1797922760621},
 {"id":"mxyct1dhp8vtl","k":"a","t":"mxr5txbn8x90f","q":"mxr8070pty12j","ms":24017,"sel":-1,"ok":0,"ts":1797922787381,"u":1797922787381},
 {"id":"mxycti1ynfexz","k":"a","t":"mxr5txbn8x90f","q":"mxr8070pk8gf5","ms":17143,"sel":-1,"ok":0,"ts":1797922808998,"u":1797922808998},
-{"id":"mxycuucjtc44j","k":"a","t":"mxr5txbn8x90f","q":"mxr6zgxwr34wx","ms":13079,"sel":-1,"ok":0,"ts":1797922871587,"u":1797922871587}
+{"id":"mxycuucjtc44j","k":"a","t":"mxr5txbn8x90f","q":"mxr6zgxwr34wx","ms":13079,"sel":-1,"ok":0,"ts":1797922871587,"u":1797922871587},
+{"id":"mxycwhr9yq51k","k":"a","t":"mxr5txbn8x90f","q":"mxr5z7ynirki5","ms":74459,"sel":-1,"ok":0,"ts":1797922948581,"u":1797922948581}
 ]
 }
