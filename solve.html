@@ -47,6 +47,8 @@ dialog h3{margin:0 0 6px}
 #qt textarea,.ed textarea{-webkit-user-select:text;user-select:text}#qt textarea{font:inherit;color:inherit;width:100%;background:transparent;border:0;border-radius:6px;padding:0;margin:0;resize:none;overflow:hidden;min-height:40px}#qt textarea:focus{outline:1px dashed var(--acc);outline-offset:4px}.ed textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:60px;resize:vertical}.ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}.ed .tgs{display:flex;gap:8px;flex-wrap:wrap}.ed .tgs button{border:2px solid;border-radius:999px;font-weight:600;padding:6px 14px}
 .dr button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .dr{display:flex;gap:10px;margin-top:14px}.dr button{flex:1;padding:12px}
+.pl{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}.pl b{font-variant-numeric:tabular-nums}
+#plog{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
 </style>
 </head>
 <body>
@@ -79,6 +81,7 @@ function view(){
   <div id="pad" hidden><div class="tools"><button id="pen" class="on" aria-label="Pen" title="Pen"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button id="era" aria-label="Eraser" title="Eraser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg></button><button id="clr">Clear</button><span class="cnt" id="pst"></span></div><canvas id="cv"></canvas></div>
   <div id="ans" hidden></div>
   <div id="cw" hidden><div class="tgrow" id="ctg" style="margin-bottom:8px"></div><button id="cns2">CNS (tag as Doubt)</button><button id="sv2" class="pri" hidden style="width:100%;margin-top:8px">Save changes</button></div>
+  <div id="plog" hidden></div>
   <nav><button id="pv">&larr; Previous</button><button id="nx">Next &rarr;</button></nav>`;
   $('#qt').textContent=b.text||'';window.RVMath&&RVMath.render($('#qt'));
   $('#sb').onclick=toggle;
@@ -139,18 +142,29 @@ function buildEd(){const a=$('#ans');a.hidden=false;
     if(edTg.length)rec.tg=[...edTg];else delete rec.tg;
     if(rec.x||rec.xi){if(!rec.xt)rec.xt=Date.now()}else delete rec.xt;
     await RV.put(rec);if((rec.x||rec.xi)&&!had)await RV.put({id:RV.uid(),k:'a',t:tid,q:rec.id,ms:0,sel:-1,ok:0,src:'sol',ts:Date.now()});
-    cur=rec;B[idx]=rec;showCns();chk()};
+    cur=rec;B[idx]=rec;showCns();chk();const l=$('#plog');if(l&&!had&&(rec.x||rec.xi))await showLog(l.dataset.id)};
   chk()}
+/* earlier attempt records of this question, newest first. thisId marks the attempt just recorded */
+function plogHtml(list,thisId){
+  const f=ms=>{if(!ms)return'Nil';const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const l=[...list].sort((a,b)=>b.ts-a.ts);
+  return l.length?l.map((a,i)=>`<div class="pl"><span>#${l.length-i} · ${new Date(a.ts).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})} · ${a.src==='sol'?'solution added':a.id===thisId?'this attempt':'attempt'}</span><b>${f(a.ms)}</b></div>`).join(''):'<div class="pl">No attempts yet.</div>';
+}
+async function showLog(thisId){
+  const d=await RV.all(),l=d.attempts.filter(a=>a.q===cur.id),w=$('#plog');if(!w)return;
+  w.dataset.id=thisId;w.innerHTML='<b>Attempt records ('+l.length+')</b>'+plogHtml(l,thisId);w.hidden=false;
+}
 const doRec=async cns=>{
   $('#dlg').close();const b=cur,ok=b.a>=0&&sel===b.a;
-  await RV.put({id:RV.uid(),k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
+  const aid=RV.uid();
+  await RV.put({id:aid,k:'a',t:tid,q:b.id,ms:acc,sel,ok,ts:Date.now()});
   /* auto tags: CNS = Doubt; otherwise over 35 s = Time Consuming, under 20 s = Mastered (added). Mastered also removes an earlier Time Consuming tag; no other tag is ever removed */
   const add=cns?'doubt':acc>35000?'time':(acc>0&&acc<20000)?'mastered':'',old=tgList(b);let tagMsg='';
   const keep=add==='mastered'?old.filter(t=>t!=='time'):old,dropped=keep.length!==old.length;
   if(add&&(!old.includes(add)||dropped)){cur={...cur,tg:TG_ORDER.filter(t=>t===add||keep.includes(t))};await RV.put(cur);
     tagMsg=(old.includes(add)?'':'\n\nTagged: '+TG_NAME[add])+(dropped?(old.includes(add)?'\n\n':'\n')+'Removed: '+TG_NAME.time:'')}
   shown=true;$('#sb').disabled=true;edTg=tgList(cur);showCns();
-  recMsg=tagMsg;buildEd();
+  recMsg=tagMsg;buildEd();await showLog(aid);
 };
 $('#rec').onclick=()=>doRec(false);$('#cns').onclick=()=>doRec(true);
 /* writing pad */
