@@ -6048,7 +6048,7 @@
 {"id":"my146zcoyxf77","k":"b","t":"mxa0mjx6ygfe1","text":"A total of ₹650 is to be divided into three parts in the ratio $\\frac{1}{4} : \\frac{1}{6} : \\frac{1}{8}$. The first part is:\nShift + Enter\n(a) ₹150 (b) ₹250 (c) ₹300 (d) ₹200","o":[],"a":-1,"x":"","ans":"₹200","c":1798089719928,"u":1798089719928},
 {"id":"my14768sbgapc","k":"b","t":"mxa0mjx6ygfe1","text":"If $xy : yz : zx = 3 : 4 : 5$, then $x^2 : y^2 : z^2 = ?$\n(a) 225 : 144 : 400 (b) 255 : 134 : 300 (c) 215 : 144 : 400 (d) 225 : 144 : 300","o":[],"a":-1,"x":"","ans":"225 : 144 : 400","xh":1400,"xt":1798175229961,"tg":["important"],"c":1798089728859,"u":1798175229962},
 {"id":"my14768sdxpvb","k":"b","t":"mxa0mjx6ygfe1","text":"If $3A = 6B = 9C$, then what are $A : B : C$?\n(a) 2 : 3 : 6 (b) 4 : 5 : 3 (c) 6 : 3 : 2 (d) 3 : 5 : 4","o":[],"a":-1,"x":"","ans":"6 : 3 : 2","xh":1400,"xt":1798176948269,"tg":["important"],"c":1798089728860,"u":1798176948270},
-{"id":"my14768snmpep","k":"b","t":"mxa0mjx6ygfe1","text":"If $A : B = 2 : 3$ and $B : C = 4 : 5$, then what is $A : B : C$?\n(a) 8 : 12 : 15 (b) 2 : 3 : 5 (c) 4 : 6 : 5 (d) 6 : 9 : 10","o":[],"a":-1,"x":"","ans":"8 : 12 : 15","c":1798089728862,"u":1798089728860},
+{"id":"my14768snmpep","k":"b","t":"mxa0mjx6ygfe1","text":"If $A : B = 2 : 3$ and $B : C = 4 : 5$, then what is $A : B : C$?\n(a) 8 : 12 : 15 (b) 2 : 3 : 5 (c) 4 : 6 : 5 (d) 6 : 9 : 10","o":[],"a":-1,"x":"","ans":"8 : 12 : 15","xh":1400,"xt":1798177373453,"tg":["important"],"c":1798089728862,"u":1798177373453},
 {"id":"my14768sqckc8","k":"b","t":"mxa0mjx6ygfe1","text":"Total amount of ₹14,800 is to be divided among A, B, and C such that 6 times of A's share = 4 times of B's share = 5 times of C's share. Find A's share.\n(a) ₹4,000 (b) ₹4,076 (c) ₹3,990 (d) ₹3,867","o":[],"a":-1,"x":"","ans":"₹4,000","xh":1400,"xt":1798177027330,"c":1798089728861,"u":1798177027330},
 {"id":"my147gsu29l0m","del":true,"u":1798177172057},
 {"id":"my147gsuj9x6x","del":true,"u":1798175591418},
@@ -6088,6 +6088,7 @@
 {"id":"my2jljye3gm7z","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sqckc8","ms":0,"sel":-1,"ok":0,"ts":1798176060230,"src":"sol","u":1798176060230},
 {"id":"my2jp0xsyvgy9","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvky9dxeh","ms":0,"sel":-1,"ok":0,"ts":1798176222208,"src":"sol","u":1798176222208},
 {"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","xh":2100,"xt":1798176832163,"tg":["important"],"c":1798176317994,"u":1798176832163},
-{"id":"my2jzwtksbtac","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":0,"sel":-1,"ok":0,"ts":1798176730088,"src":"sol","u":1798176730088}
+{"id":"my2jzwtksbtac","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":0,"sel":-1,"ok":0,"ts":1798176730088,"src":"sol","u":1798176730088},
+{"id":"my2kdmznzs69g","k":"a","t":"mxa0mjx6ygfe1","q":"my14768snmpep","ms":0,"sel":-1,"ok":0,"ts":1798177370531,"src":"sol","u":1798177370531}
 ]
 }
