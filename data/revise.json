@@ -6101,7 +6101,7 @@
 {"id":"my2rwevbatdsv","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwst77p","ms":0,"sel":-1,"ok":0,"ts":1798190003783,"src":"sol","u":1798190003783},
 {"id":"my2rzu44lcwsr","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwbd7d9","ms":0,"sel":-1,"ok":0,"ts":1798190163508,"src":"sol","u":1798190163508},
 {"id":"my2s20suik0yh","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwfna2w","ms":0,"sel":-1,"ok":0,"ts":1798190265486,"src":"sol","u":1798190265486},
-{"id":"my2s3a5tgrsve","k":"b","t":"mxa0mjx6ygfe1","text":"1. The students in three classes are in a ratio of 3 : 7 : 8. If 6 students are increased in each class, the ratio changes to 11 : 23 : 26. Find the total number of students in the three classes before the increase.\n(a) 162\n(b) 112\n(c) 90\n(d) 144","o":[],"a":-1,"x":"","xh":1400,"tg":["important"],"c":1798190324273,"u":1798190747821},
+{"id":"my2s3a5tgrsve","k":"b","t":"mxa0mjx6ygfe1","text":"1. The students in three classes are in a ratio of 3 : 7 : 8. If 6 students are increased in each class, the ratio changes to 11 : 23 : 26. Find the total number of students in the three classes before the increase.\n(a) 162\n(b) 112\n(c) 90\n(d) 144","o":[],"a":-1,"x":"","xh":1400,"tg":["time","important"],"c":1798190324273,"u":1798192828411},
 {"id":"my2sccz6mgqgu","k":"a","t":"mxa0mjx6ygfe1","q":"my2s3a5tgrsve","ms":0,"sel":-1,"ok":0,"ts":1798190747826,"src":"sol","u":1798190747826},
 {"id":"my2sfc73nwlsh","k":"b","t":"mxa0mjx6ygfe1","text":"1. A sum of ₹3,540 is divided among Nisha, Sameer, and Rupesh in such a way that if ₹760, ₹190, and ₹280 are subtracted from their respective shares, the ratio becomes 10 : 2 : 9. Find the original share of Sameer.\n(a) ₹410\n(b) ₹468\n(c) ₹137\n(d) ₹596","o":[],"a":-1,"x":"","xh":1400,"xt":1798191251506,"c":1798190886783,"u":1798191251506},
 {"id":"my2slu1kgkqb7","k":"a","t":"mxa0mjx6ygfe1","q":"my2sfc73nwlsh","ms":0,"sel":-1,"ok":0,"ts":1798191189848,"src":"sol","u":1798191189848},
@@ -6119,6 +6119,7 @@
 {"id":"my2tdvijqksea","k":"a","t":"mxa0mjx6ygfe1","q":"my2kgkwav0ypo","ms":41974,"sel":-1,"ok":0,"ts":1798192498123,"u":1798192498123},
 {"id":"my2tfsxj0u4c6","k":"a","t":"mxa0mjx6ygfe1","q":"my2kquz6qxo0p","ms":82866,"sel":-1,"ok":0,"ts":1798192588087,"u":1798192588087},
 {"id":"my2th4ppj152c","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwwgck3","ms":55103,"sel":-1,"ok":0,"ts":1798192650013,"u":1798192650013},
-{"id":"my2ti7knxx2n5","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwst77p","ms":40449,"sel":-1,"ok":0,"ts":1798192700375,"u":1798192700375}
+{"id":"my2ti7knxx2n5","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwst77p","ms":40449,"sel":-1,"ok":0,"ts":1798192700375,"u":1798192700375},
+{"id":"my2tkyd10yocg","k":"a","t":"mxa0mjx6ygfe1","q":"my2s3a5tgrsve","ms":72221,"sel":-1,"ok":0,"ts":1798192828405,"u":1798192828405}
 ]
 }
