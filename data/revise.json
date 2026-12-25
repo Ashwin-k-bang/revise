@@ -6038,7 +6038,7 @@
 {"id":"my0d4zmaeucfa","k":"a","t":"mxr5txbn8x90f","q":"mxr6zrbeye83p","ms":61444,"sel":-1,"ok":0,"ts":1798044277330,"u":1798044277330},
 {"id":"my146pot4cvlz","k":"b","t":"mxa0mjx6ygfe1","text":"If $(x + y) : (x - y) = 5 : 2$, find $(x^3 + y^3) : (x^3 - y^3)$\n(a) 185 : 158 (b) 158 : 185 (c) 17 : 23 (d) 23 : 17","o":[],"a":-1,"x":"","ans":"(a) 185 : 158","c":1798089707409,"u":1798089707406},
 {"id":"my146potbkttn","k":"b","t":"mxa0mjx6ygfe1","text":"If X : Y = 3 : 2 then the value of $\\frac{2x + 5y}{3x + 7y}$ ?\n(a) 13 (b) $\\frac{14}{25}$ (c) $\\frac{17}{24}$ (d) $\\frac{16}{23}$","o":[],"a":-1,"x":"","ans":"(d) $\\frac{16}{23}$","c":1798089707407,"u":1798089707406},
-{"id":"my146potts63y","k":"b","t":"mxa0mjx6ygfe1","text":"A sum of money is to be distributed among A, B, C, and D in the ratio of 10 : 4 : 8 : 5. If C gets Rs.24 more than B, how much did A receive?\n(a) Rs.63 (b) Rs.59 (c) Rs.60 (d) Rs.58","o":[],"a":-1,"x":"","ans":"(c) Rs.60","c":1798089707406,"u":1798089707406},
+{"id":"my146potts63y","k":"b","t":"mxa0mjx6ygfe1","text":"A sum of money is to be distributed among A, B, C, and D in the ratio of 10 : 4 : 8 : 5. If C gets Rs.24 more than B, how much did A receive?\n(a) Rs.63 (b) Rs.59 (c) Rs.60 (d) Rs.58","o":[],"a":-1,"x":"","ans":"(c) Rs.60","xh":1400,"c":1798089707406,"u":1798172810492},
 {"id":"my146potu82ht","k":"b","t":"mxa0mjx6ygfe1","text":"If $\\frac{5x + 3y}{5x - 3y} = \\frac{7}{3}$, then find the value of x : y.\n(a) 5 : 3 (b) 3 : 2 (c) 3 : 5 (d) 2 : 3","o":[],"a":-1,"x":"","ans":"(b) 3 : 2","c":1798089707408,"u":1798089707406},
 {"id":"my146potubznx","k":"b","t":"mxa0mjx6ygfe1","text":"A sum of ₹4800 is divided among A, B and C in the ratio 3 : 4 : 5. The share of B is how much more than that of A?\n(a) ₹200 (b) ₹300 (c) ₹400 (d) ₹500","o":[],"a":-1,"x":"","ans":"(c) ₹400","xh":1400,"xt":1798172714162,"c":1798089707405,"u":1798172714162},
 {"id":"my146zco8qn8d","k":"b","t":"mxa0mjx6ygfe1","text":"If 674 bananas were distributed among three monkeys in the ratio $\\frac{17}{2} : \\frac{14}{6} : \\frac{2}{5}$ respectively, how many bananas did the third monkey get?\nShift + Enter\n(a) 24 (b) 23 (c) 22 (d) 25","o":[],"a":-1,"x":"","ans":"24","c":1798089719927,"u":1798089719928},
@@ -6073,6 +6073,7 @@
 {"id":"my17tlvd5wuxf","k":"a","t":"mvz81ljwnvk6i","q":"mx7o3542a2izz","ms":1405,"sel":-1,"ok":0,"ts":1798095814393,"u":1798095814393},
 {"id":"my17wit283mrq","k":"a","t":"mvz81ljwnvk6i","q":"mx7o354248x7d","ms":5404,"sel":-1,"ok":0,"ts":1798095950390,"u":1798095950390},
 {"id":"my17yjg0aj8y3","k":"a","t":"mvz81ljwnvk6i","q":"mx7o35426wee3","ms":71266,"sel":-1,"ok":0,"ts":1798096044528,"u":1798096044528},
-{"id":"my2hlbale4c9u","k":"a","t":"mxa0mjx6ygfe1","q":"my146potubznx","ms":0,"sel":-1,"ok":0,"ts":1798172689773,"src":"sol","u":1798172689773}
+{"id":"my2hlbale4c9u","k":"a","t":"mxa0mjx6ygfe1","q":"my146potubznx","ms":0,"sel":-1,"ok":0,"ts":1798172689773,"src":"sol","u":1798172689773},
+{"id":"my2hnwg06aix9","k":"a","t":"mxa0mjx6ygfe1","q":"my146potts63y","ms":0,"sel":-1,"ok":0,"ts":1798172810496,"src":"sol","u":1798172810496}
 ]
 }
