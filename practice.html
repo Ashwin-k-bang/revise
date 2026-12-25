@@ -59,17 +59,18 @@ function buildQueue(B,A,now){
   // solved in the last DAYS days = left out, except Doubt/CNS (not really solved yet)
   const rest=B.filter(b=>!used.has(b.id)&&(!(last[b.id]>now-DAYS*864e5)||has(b,'doubt')));
   const old=(x,y)=>(last[x.id]||0)-(last[y.id]||0)||ix.get(x.id)-ix.get(y.id);
+  const seen=b=>!!(cnt[b.id]||b.xi);   // attempted, or has a handwritten solution = revision
   const M=rest.filter(b=>has(b,'important')&&has(b,'mastered')).sort(old),
         D=rest.filter(b=>has(b,'doubt')).sort(old),
-        U=rest.filter(b=>!cnt[b.id]),
-        F=[...rest.filter(b=>cnt[b.id]).sort(old),...rest.filter(b=>!cnt[b.id])];
+        U=rest.filter(b=>!seen(b)),
+        F=[...rest.filter(seen).sort(old),...rest.filter(b=>!seen(b))];
   const pop=p=>{while(p.length&&used.has(p[0].id))p.shift();return p.length?p.shift():null};
   const o={M:0,D:0,U:0},take=(k,p)=>{if(!o[k])return null;const x=pop(p);if(x)o[k]--;else o[k]=0;return x};
   for(let p=1;out.length<B.length;p++){
     if(p%4===0)o.M++;if(p%6===0)o.D++;if(p%6===1&&p>1)o.U++;
     let x,w;
     if(x=take('M',M))w='M';else if(x=take('D',D))w='D';else if(x=take('U',U))w='U';
-    else{x=pop(F);if(!x)break;w=has(x,'doubt')?'D':cnt[x.id]?'R':'N'}
+    else{x=pop(F);if(!x)break;w=has(x,'doubt')?'D':seen(x)?'R':'N'}
     mk(x,w);
   }
   return{out,last,cnt};
@@ -88,7 +89,7 @@ function render(){
     <div class="note" style="margin-top:4px">Important questions not attempted in the last ${DAYS} days come first. After that, mastered-important every 4th, Doubt/CNS every 6th, and an unattempted question after each 6th, in topic order. Questions solved in the last ${DAYS} days are left out, except Doubt/CNS. Tap a question to start from it.</div><div class="chips">${chips}</div></section>
     <div id="ql" style="display:flex;flex-direction:column;gap:8px"></div>`;
   $('#ql').innerHTML=q.map(({b,w},i)=>{const l=Qd.last[b.id],c=Qd.cnt[b.id]||0;
-    return `<div class="q" data-i="${i}"><span class="no">${i+1}<small>#${B.indexOf(b)+1}</small></span><div class="tx"><span class="b" style="color:${WHY[w][1]};border-color:${WHY[w][1]}">${WHY[w][0]}</span><div class="t">${esc(b.text||'(picture question)')}</div><small>${c?c+' attempt'+(c===1?'':'s')+' · last '+fmtD(l):'Not attempted'}</small></div></div>`}).join('');
+    return `<div class="q" data-i="${i}"><span class="no">${i+1}<small>#${B.indexOf(b)+1}</small></span><div class="tx"><span class="b" style="color:${WHY[w][1]};border-color:${WHY[w][1]}">${WHY[w][0]}</span><div class="t">${esc(b.text||'(picture question)')}</div><small>${c?c+' attempt'+(c===1?'':'s')+' · last '+fmtD(l):b.xi?'Handwritten solution':'Not attempted'}</small></div></div>`}).join('');
   $('#bar').hidden=false;
 }
 function start(i){
