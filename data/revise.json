@@ -1505,7 +1505,7 @@
 {"id":"mxa0rvkyj33mh","k":"b","t":"mxa0mjx6ygfe1","text":"Find the mean proportional between 144 and 225\n(1) 4/5 (2) 27/2 (3) 180 (4) 5/4","o":[],"a":-1,"x":"","ans":"(3) 180","c":1796451389678,"u":1796451389603},
 {"id":"mxa0rvkyjvm1q","k":"b","t":"mxa0mjx6ygfe1","text":"The ratio of two numbers is 3 : 5. If eight is added to the first, and seven to the second, then the ratio becomes 2 : 3. What will be the ratio become if 6 is added to each?\n(1) 5 : 9 (2) 5 : 7 (3) 7 : 9 (4) 9 : 14","o":[],"a":-1,"x":"","ans":"(4) 9 : 14","c":1796451389608,"u":1796451389603},
 {"id":"mxa0rvkyjy4ng","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional of 42 and 63 is :\n(1) 96.2 (2) 63.8 (3) 94.5 (4) 42.5","o":[],"a":-1,"x":"","ans":"(3) 94.5","c":1796451389675,"u":1796451389603},
-{"id":"mxa0rvkyk937g","k":"b","t":"mxa0mjx6ygfe1","text":"Three numbers are in the ratio 5:7:12. If the sum of the first and the third numbers is greater than the second number by 50. The sum of the three numbers is\n(1) 125 (2) 120 (3) 95 (4) 85","o":[],"a":-1,"x":"","ans":"(2) 120","c":1796451389602,"u":1796451389603},
+{"id":"mxa0rvkyk937g","k":"b","t":"mxa0mjx6ygfe1","text":"Three numbers are in the ratio 5:7:12. If the sum of the first and the third numbers is greater than the second number by 50. The sum of the three numbers is\n(1) 125 (2) 120 (3) 95 (4) 85","o":[],"a":-1,"x":"","ans":"(2) 120","tg":["time"],"c":1796451389602,"u":1798194407820},
 {"id":"mxa0rvkykhiof","k":"b","t":"mxa0mjx6ygfe1","text":"The numbers are in the ratio 7 : 9. If the sum of their squares is 8320, then the sum of the two numbers is:\n(1) 128 (2) 228 (3) 120 (4) 124","o":[],"a":-1,"x":"","ans":"(1) 128","c":1796451389616,"u":1796451389603},
 {"id":"mxa0rvkyl9dme","k":"b","t":"mxa0mjx6ygfe1","text":"In an examination, the success to failure ratio was 5 : 2. Had the number of failures been 14 more, then the success to failure ratio would have been 9 : 5. The total number of candidates who appeared for the examination was :\n(1) 210 (2) 196 (3) 126 (4) 203","o":[],"a":-1,"x":"","ans":"(3) 126","c":1796451389646,"u":1796451389603},
 {"id":"mxa0rvkylnidh","k":"b","t":"mxa0mjx6ygfe1","text":"A and B share a few marbles in the ratio 4 : 5. If B gets 10 marbles more than A, then what is A's share?\n(1) 42 marbles (2) 8 marbles (3) 12 marbles (4) 40 marbles","o":[],"a":-1,"x":"","ans":"(4) 40 marbles","c":1796451389680,"u":1796451389603},
@@ -6129,6 +6129,7 @@
 {"id":"my2ub2662apf4","k":"a","t":"mxa0mjx6ygfe1","q":"my146potu82ht","ms":25253,"sel":-1,"ok":0,"ts":1798194046398,"u":1798194046398},
 {"id":"my2ucsqj9thrk","k":"a","t":"mxa0mjx6ygfe1","q":"my146zcoh53ca","ms":78107,"sel":-1,"ok":0,"ts":1798194127484,"u":1798194127484},
 {"id":"my2ugtbz1j700","k":"a","t":"mxa0mjx6ygfe1","q":"my147tww03z1d","ms":181138,"sel":-1,"ok":0,"ts":1798194314879,"u":1798194314879},
-{"id":"my2uhf20qz8xu","k":"a","t":"mxa0mjx6ygfe1","q":"my146potubznx","ms":22700,"sel":-1,"ok":0,"ts":1798194343032,"u":1798194343032}
+{"id":"my2uhf20qz8xu","k":"a","t":"mxa0mjx6ygfe1","q":"my146potubznx","ms":22700,"sel":-1,"ok":0,"ts":1798194343032,"u":1798194343032},
+{"id":"my2uit1kfxnzw","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvkyk937g","ms":51060,"sel":-1,"ok":0,"ts":1798194407816,"u":1798194407816}
 ]
 }
