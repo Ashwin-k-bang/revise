@@ -6087,6 +6087,7 @@
 {"id":"my2jg6mnpy6ly","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sdxpvb","ms":0,"sel":-1,"ok":0,"ts":1798175809679,"src":"sol","u":1798175809680},
 {"id":"my2jljye3gm7z","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sqckc8","ms":0,"sel":-1,"ok":0,"ts":1798176060230,"src":"sol","u":1798176060230},
 {"id":"my2jp0xsyvgy9","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvky9dxeh","ms":0,"sel":-1,"ok":0,"ts":1798176222208,"src":"sol","u":1798176222208},
-{"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","c":1798176317994,"u":1798176317995}
+{"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","xh":2100,"tg":["important"],"c":1798176317994,"u":1798176730083},
+{"id":"my2jzwtksbtac","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":0,"sel":-1,"ok":0,"ts":1798176730088,"src":"sol","u":1798176730088}
 ]
 }
