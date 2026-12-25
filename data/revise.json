@@ -6058,7 +6058,7 @@
 {"id":"my147twwbd7d9","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 3 : 5. If 13 is subtracted from each, the new numbers are in the ratio 10 : 21. If 5 is added to each of the original numbers, then the ratio becomes:\n(a) 5 : 7 (b) 23 : 33 (c) 4 : 5 (d) 19 : 30","o":[],"a":-1,"x":"","ans":"(d) 19 : 30","c":1798089759539,"u":1798089759536},
 {"id":"my147twwfna2w","k":"b","t":"mxa0mjx6ygfe1","text":"The weights of three friends are in the ratio 7 : 8 : 9. If each gains 5 kg, the new ratio becomes 12 : 13 : 14. What is the original weight of the heaviest friend?\n(a) 5 kg (b) 7 kg (c) 9 kg (d) 11 kg","o":[],"a":-1,"x":"","ans":"(c) 9 kg","c":1798089759540,"u":1798089759536},
 {"id":"my147twwst77p","k":"b","t":"mxa0mjx6ygfe1","text":"A jar holds red and blue marbles in a ratio of 5 : 3. After removing 15 blue marbles, the ratio of red to blue marbles changes to 5 : 2. How many red marbles are there in the jar?\n(a) 85 (b) 80 (c) 65 (d) 75","o":[],"a":-1,"x":"","ans":"(d) 75","c":1798089759538,"u":1798089759536},
-{"id":"my147twwwgck3","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 5 : 7. If 9 is added to each, the new ratio becomes 8 : 11. What are the original numbers?\n(a) 135 and 189 (b) 150 and 210 (c) 120 and 168 (d) 180 and 252","o":[],"a":-1,"x":"","ans":"(a) 135 and 189","c":1798089759537,"u":1798089759536},
+{"id":"my147twwwgck3","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 5 : 7. If 9 is added to each, the new ratio becomes 8 : 11. What are the original numbers?\n(a) 135 and 189 (b) 150 and 210 (c) 120 and 168 (d) 180 and 252","o":[],"a":-1,"x":"","ans":"(a) 135 and 189","xh":1400,"xt":1798189763759,"tg":["important"],"c":1798089759537,"u":1798189763759},
 {"id":"my171vjvr8w75","k":"a","t":"mvz81ljwnvk6i","q":"mxnit1zvi7yuz","ms":143287,"sel":-1,"ok":0,"ts":1798094520571,"u":1798094520571},
 {"id":"my172z8h3tzkh","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabz7zqs7","ms":12515,"sel":-1,"ok":0,"ts":1798094572001,"u":1798094572001},
 {"id":"my173dvrej8wm","k":"a","t":"mvz81ljwnvk6i","q":"mxn2gabzsjefq","ms":14613,"sel":-1,"ok":0,"ts":1798094590983,"u":1798094590983},
@@ -6096,6 +6096,7 @@
 {"id":"my2kpvl5sqqpd","k":"a","t":"mxa0mjx6ygfe1","q":"my2kl2icbh93w","ms":0,"sel":-1,"ok":0,"ts":1798177941545,"src":"sol","u":1798177941545},
 {"id":"my2kquz6qxo0p","k":"b","t":"mxa0mjx6ygfe1","text":"If (x + y) : (y + z) : (z + x) = 7 : 9 : 13 for positive real x, y, z. Find x : y : z?\n(a) 7 : 2 : 11\n(b) 5 : 4 : 8\n(c) 11 : 3 : 15\n(d) 13 : 9 : 7","o":[],"a":-1,"x":"","xh":1400,"tg":["important"],"c":1798177987410,"u":1798178100306},
 {"id":"my2kta3bk5vjc","k":"a","t":"mxa0mjx6ygfe1","q":"my2kquz6qxo0p","ms":0,"sel":-1,"ok":0,"ts":1798178100311,"src":"sol","u":1798178100311},
-{"id":"my2rllga7a3ob","k":"a","t":"mxa0mjx6ygfe1","q":"my147tww03z1d","ms":0,"sel":-1,"ok":0,"ts":1798189499098,"src":"sol","u":1798189499098}
+{"id":"my2rllga7a3ob","k":"a","t":"mxa0mjx6ygfe1","q":"my147tww03z1d","ms":0,"sel":-1,"ok":0,"ts":1798189499098,"src":"sol","u":1798189499098},
+{"id":"my2rr7fgl1qlb","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwwgck3","ms":0,"sel":-1,"ok":0,"ts":1798189760860,"src":"sol","u":1798189760860}
 ]
 }
