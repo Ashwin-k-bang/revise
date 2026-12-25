@@ -6087,7 +6087,7 @@
 {"id":"my2jg6mnpy6ly","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sdxpvb","ms":0,"sel":-1,"ok":0,"ts":1798175809679,"src":"sol","u":1798175809680},
 {"id":"my2jljye3gm7z","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sqckc8","ms":0,"sel":-1,"ok":0,"ts":1798176060230,"src":"sol","u":1798176060230},
 {"id":"my2jp0xsyvgy9","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvky9dxeh","ms":0,"sel":-1,"ok":0,"ts":1798176222208,"src":"sol","u":1798176222208},
-{"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","xh":2100,"xt":1798176832163,"tg":["important"],"c":1798176317994,"u":1798177448463},
+{"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","xh":2100,"xt":1798176832163,"tg":["time","important"],"c":1798176317994,"u":1798192279378},
 {"id":"my2jzwtksbtac","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":0,"sel":-1,"ok":0,"ts":1798176730088,"src":"sol","u":1798176730088},
 {"id":"my2kdmznzs69g","k":"a","t":"mxa0mjx6ygfe1","q":"my14768snmpep","ms":0,"sel":-1,"ok":0,"ts":1798177370531,"src":"sol","u":1798177370531},
 {"id":"my2kgkwav0ypo","k":"b","t":"mxa0mjx6ygfe1","text":"1. A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9 : 20, and the lengths of C and B are in the ratio 5 : 11. If the difference between the lengths of A and C is 10cm, find the total length (in cm) of the metal rod.\n(a) 4180\n(b) 4199\n(c) 4190\n(d) 4202","o":[],"a":-1,"x":"","xh":1400,"xt":1798177671595,"tg":["important"],"c":1798177507786,"u":1798177671595},
@@ -6112,6 +6112,7 @@
 {"id":"my2t31hfow3pp","k":"a","t":"mxa0mjx6ygfe1","q":"my146pot4cvlz","ms":65884,"sel":-1,"ok":0,"ts":1798191992643,"u":1798191992643},
 {"id":"my2t4e40u24og","k":"a","t":"mxa0mjx6ygfe1","q":"my146zcoi2gwo","ms":28178,"sel":-1,"ok":0,"ts":1798192055664,"u":1798192055664},
 {"id":"my2t6b5f0safe","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sbgapc","ms":86430,"sel":-1,"ok":0,"ts":1798192145139,"u":1798192145139},
-{"id":"my2t7wfp6ilj4","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvky9dxeh","ms":39640,"sel":-1,"ok":0,"ts":1798192219381,"u":1798192219381}
+{"id":"my2t7wfp6ilj4","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvky9dxeh","ms":39640,"sel":-1,"ok":0,"ts":1798192219381,"u":1798192219381},
+{"id":"my2t96q77fth9","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":39481,"sel":-1,"ok":0,"ts":1798192279375,"u":1798192279375}
 ]
 }
