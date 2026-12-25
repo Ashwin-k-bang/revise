@@ -1481,7 +1481,7 @@
 {"id":"mxa0rvky7qzbd","k":"b","t":"mxa0mjx6ygfe1","text":"Find two numbers such that their mean proportional is 18 and the third proportional to them is 144.\n(1) 6 and 42 (2) 9 and 36 (3) 3 and 18 (4) 6 and 12","o":[],"a":-1,"x":"","ans":"(2) 9 and 36","c":1796451389636,"u":1796451389603},
 {"id":"mxa0rvky8qp81","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional to 81 and 27 is:\n(1) 8 (2) 6 (3) 7 (4) 9","o":[],"a":-1,"x":"","ans":"(4) 9","c":1796451389672,"u":1796451389603},
 {"id":"mxa0rvky98w93","k":"b","t":"mxa0mjx6ygfe1","text":"Find the mean proportion of 3 and 27.\n(1) 5 (2) 10 (3) 6 (4) 9","o":[],"a":-1,"x":"","ans":"(4) 9","c":1796451389668,"u":1796451389603},
-{"id":"mxa0rvky9dxeh","k":"b","t":"mxa0mjx6ygfe1","text":"If a : b = 2 : 3 and c : b = 5 : 6, then a : b : c is equal to:\n(1) 4 : 6 : 5 (2) 6 : 9 : 16 (3) 6 : 9 : 12 (4) 10 : 15 : 18","o":[],"a":-1,"x":"","ans":"(1) 4 : 6 : 5","xh":1400,"xt":1798176224744,"tg":["important"],"c":1796451389640,"u":1798176224744},
+{"id":"mxa0rvky9dxeh","k":"b","t":"mxa0mjx6ygfe1","text":"If a : b = 2 : 3 and c : b = 5 : 6, then a : b : c is equal to:\n(1) 4 : 6 : 5 (2) 6 : 9 : 16 (3) 6 : 9 : 12 (4) 10 : 15 : 18","o":[],"a":-1,"x":"","ans":"(1) 4 : 6 : 5","xh":1400,"xt":1798176224744,"tg":["time","important"],"c":1796451389640,"u":1798192219384},
 {"id":"mxa0rvky9f3eq","k":"b","t":"mxa0mjx6ygfe1","text":"Calculate the third proportional to 4, 15 and 24\n(1) 32/5 (2) 29/5 (3) 21/5 (4) 26/5","o":[],"a":-1,"x":"","ans":"(1) 32/5","c":1796451389667,"u":1796451389603},
 {"id":"mxa0rvkya1im8","k":"b","t":"mxa0mjx6ygfe1","text":"The average of 11 numbers is 36, whereas average of 9 of them is 34. If the remaining two numbers are in the ratio of 2 : 3, find the value of the smaller number (between remaining two numbers).\n(1) 45 (2) 48 (3) 54 (4) 36","o":[],"a":-1,"x":"","ans":"(4) 36","c":1796451389625,"u":1796451389603},
 {"id":"mxa0rvkya1pqa","k":"b","t":"mxa0mjx6ygfe1","text":"What is the ratio of the mean proportional between 4.8 and 10.8 and the third proportional to 0.4 and 2.4?\n(1) 2 : 1 (2) 3 : 2 (3) 1 : 2 (4) 2 : 3","o":[],"a":-1,"x":"","ans":"(3) 1 : 2","c":1796451389639,"u":1796451389603},
@@ -6111,6 +6111,7 @@
 {"id":"my2t1kf34cksj","k":"a","t":"mxa0mjx6ygfe1","q":"my147twwbd7d9","ms":53231,"sel":-1,"ok":0,"ts":1798191923871,"u":1798191923871},
 {"id":"my2t31hfow3pp","k":"a","t":"mxa0mjx6ygfe1","q":"my146pot4cvlz","ms":65884,"sel":-1,"ok":0,"ts":1798191992643,"u":1798191992643},
 {"id":"my2t4e40u24og","k":"a","t":"mxa0mjx6ygfe1","q":"my146zcoi2gwo","ms":28178,"sel":-1,"ok":0,"ts":1798192055664,"u":1798192055664},
-{"id":"my2t6b5f0safe","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sbgapc","ms":86430,"sel":-1,"ok":0,"ts":1798192145139,"u":1798192145139}
+{"id":"my2t6b5f0safe","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sbgapc","ms":86430,"sel":-1,"ok":0,"ts":1798192145139,"u":1798192145139},
+{"id":"my2t7wfp6ilj4","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvky9dxeh","ms":39640,"sel":-1,"ok":0,"ts":1798192219381,"u":1798192219381}
 ]
 }
