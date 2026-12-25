@@ -48,6 +48,7 @@ const tgl=b=>Array.isArray(b&&b.tg)?b.tg:(b&&b.tg?[b.tg]:[]);
    1. First block: every Important question with no attempt in the last 14 days (never attempted counts), in topic order.
    2. After that, by position p (1, 2, 3 ...) a question is owed to: every 4th slot -> Important + Mastered; every 6th slot -> Doubt/CNS;
       the slot after every 6th -> unsolved, unattempted question in topic-list order. If an owed slot collides, it moves to the next free slot.
+   Questions solved in the last 14 days are not queued (Doubt/CNS ones stay).
    3. All other slots, and everything left at the end, are filled with the remaining questions: attempted ones that were practiced longest ago first, then new ones in topic order. */
 function buildQueue(B,A,now){
   const last={},cnt={};
@@ -55,7 +56,8 @@ function buildQueue(B,A,now){
   const ix=new Map(B.map((b,i)=>[b.id,i])),has=(b,t)=>tgl(b).includes(t);
   const used=new Set(),out=[],mk=(b,w)=>{used.add(b.id);out.push({b,w})};
   B.filter(b=>has(b,'important')&&!(last[b.id]>now-DAYS*864e5)).forEach(b=>mk(b,'P'));
-  const rest=B.filter(b=>!used.has(b.id));
+  // solved in the last DAYS days = left out, except Doubt/CNS (not really solved yet)
+  const rest=B.filter(b=>!used.has(b.id)&&(!(last[b.id]>now-DAYS*864e5)||has(b,'doubt')));
   const old=(x,y)=>(last[x.id]||0)-(last[y.id]||0)||ix.get(x.id)-ix.get(y.id);
   const M=rest.filter(b=>has(b,'important')&&has(b,'mastered')).sort(old),
         D=rest.filter(b=>has(b,'doubt')).sort(old),
@@ -67,7 +69,7 @@ function buildQueue(B,A,now){
     if(p%4===0)o.M++;if(p%6===0)o.D++;if(p%6===1&&p>1)o.U++;
     let x,w;
     if(x=take('M',M))w='M';else if(x=take('D',D))w='D';else if(x=take('U',U))w='U';
-    else{x=pop(F);if(!x)break;w=cnt[x.id]?'R':'N'}
+    else{x=pop(F);if(!x)break;w=has(x,'doubt')?'D':cnt[x.id]?'R':'N'}
     mk(x,w);
   }
   return{out,last,cnt};
@@ -79,11 +81,11 @@ function render(){
   if(!T){$('#main').innerHTML='<p class="note">Topic not found.</p>';return}
   $('#ttl').textContent=T.name;document.title='Practice · '+T.name;
   Qd=buildQueue(B,A,Date.now());const q=Qd.out;
-  if(!q.length){$('#main').innerHTML='<section class="card"><p class="note" style="margin:0">No questions in this topic yet.</p></section>';$('#bar').hidden=true;return}
+  if(!q.length){$('#main').innerHTML=`<section class="card"><p class="note" style="margin:0">${B.length?'Nothing due: every question here was solved in the last '+DAYS+' days.':'No questions in this topic yet.'}</p></section>`;$('#bar').hidden=true;return}
   const n={};q.forEach(x=>n[x.w]=(n[x.w]||0)+1);
   const chips=Object.keys(WHY).filter(k=>n[k]).map(k=>`<span class="chip" style="color:${WHY[k][1]};border-color:${WHY[k][1]}">${WHY[k][0]} · ${n[k]}</span>`).join('');
   $('#main').innerHTML=`<section class="card"><b>${q.length} question${q.length===1?'':'s'} in your queue</b>
-    <div class="note" style="margin-top:4px">Important questions not attempted in the last ${DAYS} days come first. After that, mastered-important every 4th, Doubt/CNS every 6th, and an unattempted question after each 6th, in topic order. Tap a question to start from it.</div><div class="chips">${chips}</div></section>
+    <div class="note" style="margin-top:4px">Important questions not attempted in the last ${DAYS} days come first. After that, mastered-important every 4th, Doubt/CNS every 6th, and an unattempted question after each 6th, in topic order. Questions solved in the last ${DAYS} days are left out, except Doubt/CNS. Tap a question to start from it.</div><div class="chips">${chips}</div></section>
     <div id="ql" style="display:flex;flex-direction:column;gap:8px"></div>`;
   $('#ql').innerHTML=q.map(({b,w},i)=>{const l=Qd.last[b.id],c=Qd.cnt[b.id]||0;
     return `<div class="q" data-i="${i}"><span class="no">${i+1}<small>#${B.indexOf(b)+1}</small></span><div class="tx"><span class="b" style="color:${WHY[w][1]};border-color:${WHY[w][1]}">${WHY[w][0]}</span><div class="t">${esc(b.text||'(picture question)')}</div><small>${c?c+' attempt'+(c===1?'':'s')+' · last '+fmtD(l):'Not attempted'}</small></div></div>`}).join('');
