@@ -6090,6 +6090,7 @@
 {"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","xh":2100,"xt":1798176832163,"tg":["important"],"c":1798176317994,"u":1798177448463},
 {"id":"my2jzwtksbtac","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":0,"sel":-1,"ok":0,"ts":1798176730088,"src":"sol","u":1798176730088},
 {"id":"my2kdmznzs69g","k":"a","t":"mxa0mjx6ygfe1","q":"my14768snmpep","ms":0,"sel":-1,"ok":0,"ts":1798177370531,"src":"sol","u":1798177370531},
-{"id":"my2kgkwav0ypo","k":"b","t":"mxa0mjx6ygfe1","text":"1. A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9 : 20, and the lengths of C and B are in the ratio 5 : 11. If the difference between the lengths of A and C is 10cm, find the total length (in cm) of the metal rod.\n(a) 4180\n(b) 4199\n(c) 4190\n(d) 4202","o":[],"a":-1,"x":"","c":1798177507786,"u":1798177507786}
+{"id":"my2kgkwav0ypo","k":"b","t":"mxa0mjx6ygfe1","text":"1. A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9 : 20, and the lengths of C and B are in the ratio 5 : 11. If the difference between the lengths of A and C is 10cm, find the total length (in cm) of the metal rod.\n(a) 4180\n(b) 4199\n(c) 4190\n(d) 4202","o":[],"a":-1,"x":"","xh":1400,"c":1798177507786,"u":1798177622842},
+{"id":"my2kj1oe7ypom","k":"a","t":"mxa0mjx6ygfe1","q":"my2kgkwav0ypo","ms":0,"sel":-1,"ok":0,"ts":1798177622846,"src":"sol","u":1798177622846}
 ]
 }
