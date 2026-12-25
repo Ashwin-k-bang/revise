@@ -1458,7 +1458,7 @@
 {"id":"mxa0hk3pz65xt","del":true,"u":1796451064055},
 {"id":"mxa0hk3pz9o6i","del":true,"u":1796451061861},
 {"id":"mxa0hk3pz9prs","del":true,"u":1796451083703},
-{"id":"mxa0mjx6ygfe1","k":"t","name":"Ratio and Proportion","n":301,"c":1796451141210,"u":1798177507930},
+{"id":"mxa0mjx6ygfe1","k":"t","name":"Ratio and Proportion","n":302,"c":1796451141210,"u":1798177717383},
 {"id":"mxa0rvky016ie","k":"b","t":"mxa0mjx6ygfe1","text":"Calculate the 3rd proportional to 14 and 28.\n(1) 65 (2) 16 (3) 24 (4) 56","o":[],"a":-1,"x":"","ans":"(4) 56","c":1796451389681,"u":1796451389603},
 {"id":"mxa0rvky0oqka","k":"b","t":"mxa0mjx6ygfe1","text":"Find the third proportion to 16 and 24.\n(1) 30 (2) 32 (3) 36 (4) 42","o":[],"a":-1,"x":"","ans":"(3) 36","c":1796451389676,"u":1796451389603},
 {"id":"mxa0rvky0so7w","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 3 : 4. On increasing each of them by 30, the ratio becomes 9 : 10. The sum of the numbers is :\n(1) 35 (2) 32 (3) 30 (4) 25","o":[],"a":-1,"x":"","ans":"(1) 35","c":1796451389606,"u":1796451389603},
@@ -6090,7 +6090,8 @@
 {"id":"my2jr2uinbbh2","k":"b","t":"mxa0mjx6ygfe1","text":"If P : Q = 6 : 11, Q : R = 5 : 4 and R : S = 9 : 7, find P : Q : R : S.\n(a) 270 : 495 : 396 : 308\n(b) 6 : 11 : 4 : 7\n(c) 30 : 55 : 44 : 35\n(d) 270 : 396 : 495 : 308","o":[],"a":-1,"x":"","xh":2100,"xt":1798176832163,"tg":["important"],"c":1798176317994,"u":1798177448463},
 {"id":"my2jzwtksbtac","k":"a","t":"mxa0mjx6ygfe1","q":"my2jr2uinbbh2","ms":0,"sel":-1,"ok":0,"ts":1798176730088,"src":"sol","u":1798176730088},
 {"id":"my2kdmznzs69g","k":"a","t":"mxa0mjx6ygfe1","q":"my14768snmpep","ms":0,"sel":-1,"ok":0,"ts":1798177370531,"src":"sol","u":1798177370531},
-{"id":"my2kgkwav0ypo","k":"b","t":"mxa0mjx6ygfe1","text":"1. A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9 : 20, and the lengths of C and B are in the ratio 5 : 11. If the difference between the lengths of A and C is 10cm, find the total length (in cm) of the metal rod.\n(a) 4180\n(b) 4199\n(c) 4190\n(d) 4202","o":[],"a":-1,"x":"","xh":1400,"tg":["important"],"c":1798177507786,"u":1798177648726},
-{"id":"my2kj1oe7ypom","k":"a","t":"mxa0mjx6ygfe1","q":"my2kgkwav0ypo","ms":0,"sel":-1,"ok":0,"ts":1798177622846,"src":"sol","u":1798177622846}
+{"id":"my2kgkwav0ypo","k":"b","t":"mxa0mjx6ygfe1","text":"1. A metal rod is divided into three parts, A, B and C. The lengths of A and B are in the ratio 9 : 20, and the lengths of C and B are in the ratio 5 : 11. If the difference between the lengths of A and C is 10cm, find the total length (in cm) of the metal rod.\n(a) 4180\n(b) 4199\n(c) 4190\n(d) 4202","o":[],"a":-1,"x":"","xh":1400,"xt":1798177671595,"tg":["important"],"c":1798177507786,"u":1798177671595},
+{"id":"my2kj1oe7ypom","k":"a","t":"mxa0mjx6ygfe1","q":"my2kgkwav0ypo","ms":0,"sel":-1,"ok":0,"ts":1798177622846,"src":"sol","u":1798177622846},
+{"id":"my2kl2icbh93w","k":"b","t":"mxa0mjx6ygfe1","text":"The expenditure of a company on five heads A, B, C, D and E is in proportion to 3 : 5 : 7 : 11 : ?. The expenditure on E is equal to the arithmetic mean of the expenditures on A and D. If the expenditure on C exceeds that on B by ₹18,000, find the total expenditure (₹) of the company.\n(a) ₹1,80,000\n(b) ₹2,40,000\n(c) ₹2,97,000\n(d) ₹2,52,000","o":[],"a":-1,"x":"","c":1798177717236,"u":1798177723814}
 ]
 }
