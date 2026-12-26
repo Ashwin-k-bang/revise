@@ -6162,7 +6162,7 @@
 {"id":"my3zt0j2gnc7i","k":"b","t":"mxa0mjx6ygfe1","text":"q is the mean proportional of p and r. $q^2$ is the mean proportional of $p^2r$ and $r^3$. Find the value of q if p = 169, where p, q, r are natural numbers.\n(a) 13\n(b) 45\n(c) 52\n(d) 26","o":[],"a":-1,"x":"","ans":"(a) 13","xh":1400,"xt":1798293180402,"c":1798263748336,"u":1798293180402},
 {"id":"my3zt0j2q7wtl","k":"b","t":"mxa0mjx6ygfe1","text":"Find the mean proportion between 4 and 16.\n(a) 8\n(b) 6\n(c) 12\n(d) 10","o":[],"a":-1,"x":"","ans":"(a) 8","xh":1400,"xt":1798292894692,"tg":["important"],"c":1798263748335,"u":1798292894692},
 {"id":"my3zt0j2znjt1","k":"b","t":"mxa0mjx6ygfe1","text":"The mean proportional between $(18 + 8\\sqrt{2})$ and $(15 - 2\\sqrt{2})$ is:\n(a) $\\sqrt{238 + 36\\sqrt{2}}$\n(b) $\\sqrt{238 + 120\\sqrt{2}}$\n(c) $\\sqrt{238 + 84\\sqrt{2}}$\n(d) $\\sqrt{238 + 110\\sqrt{2}}$","o":[],"a":-1,"x":"","ans":"(c) $\\sqrt{238 + 84\\sqrt{2}}$","xh":1400,"xt":1798293406270,"c":1798263748337,"u":1798293406270},
-{"id":"my3zt7rw0ntn8","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional of $\\frac{x^{2.5}}{y^{1.5}} \\times z^{3.5}$ and $x^{0.25} \\times \\frac{y^{0.25}}{z^{-0.25}}$ is:\n(a) $\\frac{y^3}{x^3z^3}$\n(b) $\\frac{y^2}{x^2z^3}$\n(c) $\\frac{y^2}{x^2z^2}$\n(d) $\\frac{y^2}{x^3z^2}$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{y^2}{x^2z^3}$","c":1798263757725,"u":1798263757724},
+{"id":"my3zt7rw0ntn8","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional of $\\frac{x^{2.5}}{y^{1.5}} \\times z^{3.5}$ and $x^{0.25} \\times \\frac{y^{0.25}}{z^{-0.25}}$ is:\n(a) $\\frac{y^3}{x^3z^3}$\n(b) $\\frac{y^2}{x^2z^3}$\n(c) $\\frac{y^2}{x^2z^2}$\n(d) $\\frac{y^2}{x^3z^2}$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{y^2}{x^2z^3}$","xh":1400,"xt":1798294092664,"c":1798263757725,"u":1798294092664},
 {"id":"my3zt7rw3nj0j","k":"b","t":"mxa0mjx6ygfe1","text":"The fourth proportional of the numbers x, (x + 2) and 3x is 33. Find the second proportional; x is a natural number.\n(a) 18\n(b) 11\n(c) 9\n(d) 27","o":[],"a":-1,"x":"","ans":"(c) 9","c":1798263757727,"u":1798263757724},
 {"id":"my3zt7rw6f4eb","k":"b","t":"mxa0mjx6ygfe1","text":"Fourth proportion to 12, 18 and 6 is same as the third proportion to 4 and k. What is the positive value of k?\n(a) 6\n(b) 7\n(c) 8\n(d) 4","o":[],"a":-1,"x":"","ans":"(a) 6","c":1798263757726,"u":1798263757724},
 {"id":"my3zt7rw8mvzs","k":"b","t":"mxa0mjx6ygfe1","text":"If the third proportion to 2y – 1 and 6 is 12 and the fourth proportion to 2x + 7, 5 and 39 is 15, then find the value of x + 2y.\n(a) 3\n(b) 5\n(c) 7\n(d) 4","o":[],"a":-1,"x":"","ans":"(c) 7","c":1798263757728,"u":1798263757724},
@@ -6222,6 +6222,7 @@
 {"id":"my4h5o2bjxz3r","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2q7wtl","ms":0,"sel":-1,"ok":0,"ts":1798292892179,"src":"sol","u":1798292892179},
 {"id":"my4hbs26nu11w","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2gnc7i","ms":0,"sel":-1,"ok":0,"ts":1798293177294,"src":"sol","u":1798293177294},
 {"id":"my4hfw4lng6o6","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2znjt1","ms":0,"sel":-1,"ok":0,"ts":1798293369189,"src":"sol","u":1798293369189},
-{"id":"my4hj3nwvgyvp","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2b0dr7","ms":0,"sel":-1,"ok":0,"ts":1798293518924,"src":"sol","u":1798293518924}
+{"id":"my4hj3nwvgyvp","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2b0dr7","ms":0,"sel":-1,"ok":0,"ts":1798293518924,"src":"sol","u":1798293518924},
+{"id":"my4hvax9pnhaa","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw0ntn8","ms":0,"sel":-1,"ok":0,"ts":1798294088205,"src":"sol","u":1798294088205}
 ]
 }
