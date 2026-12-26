@@ -6178,7 +6178,7 @@
 {"id":"my3zt7rw8mvzs","k":"b","t":"mxa0mjx6ygfe1","text":"If the third proportion to 2y – 1 and 6 is 12 and the fourth proportion to 2x + 7, 5 and 39 is 15, then find the value of x + 2y.\n(a) 3\n(b) 5\n(c) 7\n(d) 4","o":[],"a":-1,"x":"","ans":"(c) 7","c":1798263757728,"u":1798263757724},
 {"id":"my3zt7rw9olru","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional to $(x^2 - y^2)$ & $(x - y)$ is:\n(a) $(x - y)$\n(b) $\\frac{x-y}{x+y}$\n(c) $\\frac{x+y}{x-y}$\n(d) $(x + y)$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{x-y}{x+y}$","c":1798263757724,"u":1798263757724},
 {"id":"my3zteq5al36i","k":"b","t":"mxa0mjx6ygfe1","text":"What should be subtracted from 7, 9, 8, 11 so that the remaining numbers may be proportional?\n(a) 12\n(b) 5\n(c) 1\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 5","c":1798263766736,"u":1798263766733},
-{"id":"my3zteq5n2ugs","k":"b","t":"mxa0mjx6ygfe1","text":"When x is added to each of 13, 19, 16 and 23, then the numbers so obtained, in this order, are in proportion. Then, if 5x : y :: y : (8x - 4), and y > 0, what is the value of y?\n(a) 42\n(b) 37\n(c) 41\n(d) 30","o":[],"a":-1,"x":"","ans":"(d) 30","c":1798263766734,"u":1798263766733},
+{"id":"my3zteq5n2ugs","k":"b","t":"mxa0mjx6ygfe1","text":"When x is added to each of 13, 19, 16 and 23, then the numbers so obtained, in this order, are in proportion. Then, if 5x : y :: y : (8x - 4), and y > 0, what is the value of y?\n(a) 42\n(b) 37\n(c) 41\n(d) 30","o":[],"a":-1,"x":"","ans":"(d) 30","xh":1400,"xt":1798299108508,"tg":["important"],"c":1798263766734,"u":1798299108508},
 {"id":"my3zteq5nmxj6","k":"b","t":"mxa0mjx6ygfe1","text":"When x is added to each of the numbers 7, 11, 18 and 23, then the number so obtained are in proportion. What is the mean proportional between (x - 1) and (2x - 10)?\n(a) 68\n(b) 78\n(c) 98\n(d) 48","o":[],"a":-1,"x":"","ans":"(d) 48","c":1798263766735,"u":1798263766733},
 {"id":"my3zteq5uzrc5","k":"b","t":"mxa0mjx6ygfe1","text":"If $2^3 : 8^{5.06} :: 8^{-4.06} : x$, find the value of x.\n(a) $\\frac{1}{2^3}$\n(b) 1\n(c) 23\n(d) 0","o":[],"a":-1,"x":"","ans":"(b) 1","c":1798263766733,"u":1798263766733},
 {"id":"my3zteq5vulgn","k":"b","t":"mxa0mjx6ygfe1","text":"What should be subtracted from 10, 12, 13, 16 so that the remaining numbers may be proportional?\n(a) 3\n(b) 9\n(c) 4\n(d) 12","o":[],"a":-1,"x":"","ans":"(c) 4","c":1798263766737,"u":1798263766733},
@@ -6233,6 +6233,7 @@
 {"id":"my4hbs26nu11w","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2gnc7i","ms":0,"sel":-1,"ok":0,"ts":1798293177294,"src":"sol","u":1798293177294},
 {"id":"my4hfw4lng6o6","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2znjt1","ms":0,"sel":-1,"ok":0,"ts":1798293369189,"src":"sol","u":1798293369189},
 {"id":"my4hj3nwvgyvp","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2b0dr7","ms":0,"sel":-1,"ok":0,"ts":1798293518924,"src":"sol","u":1798293518924},
-{"id":"my4hvax9pnhaa","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw0ntn8","ms":0,"sel":-1,"ok":0,"ts":1798294088205,"src":"sol","u":1798294088205}
+{"id":"my4hvax9pnhaa","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw0ntn8","ms":0,"sel":-1,"ok":0,"ts":1798294088205,"src":"sol","u":1798294088205},
+{"id":"my4kut6myelrq","k":"a","t":"mxa0mjx6ygfe1","q":"my3zteq5n2ugs","ms":0,"sel":-1,"ok":0,"ts":1798299104063,"src":"sol","u":1798299104063}
 ]
 }
