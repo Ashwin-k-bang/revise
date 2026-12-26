@@ -6157,7 +6157,7 @@
 {"id":"my3zssc9iktky","k":"b","t":"mxa0mjx6ygfe1","text":"The first proportional of three numbers 8, 15 and 24 is :\n(a) 5\n(b) 4\n(c) 7\n(d) 6","o":[],"a":-1,"x":"","ans":"(a) 5","xh":1400,"xt":1798291755431,"tg":["important"],"c":1798263737721,"u":1798291882204},
 {"id":"my3zssc9uir4q","k":"b","t":"mxa0mjx6ygfe1","text":"What is the fourth proportional to 2,6,4 ?\n(a) 8\n(b) 12\n(c) 10\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 12","xh":1400,"xt":1798292071693,"c":1798263737724,"u":1798292071693},
 {"id":"my3zssc9yi6z1","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional of three numbers 4, 5 and 15 is :\n(a) 10\n(b) 12\n(c) 30\n(d) 40","o":[],"a":-1,"x":"","ans":"(b) 12","xh":1400,"xt":1798292030464,"tg":["important"],"c":1798263737723,"u":1798292030464},
-{"id":"my3zt0j2b0dr7","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional to 32 and 40 is:\n(a) 56\n(b) 48\n(c) 42\n(d) 50","o":[],"a":-1,"x":"","ans":"(d) 50","c":1798263748338,"u":1798263748334},
+{"id":"my3zt0j2b0dr7","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional to 32 and 40 is:\n(a) 56\n(b) 48\n(c) 42\n(d) 50","o":[],"a":-1,"x":"","ans":"(d) 50","xh":1400,"xt":1798293521442,"c":1798263748338,"u":1798293521442},
 {"id":"my3zt0j2f7cg1","k":"b","t":"mxa0mjx6ygfe1","text":"The first proportional of two numbers 3 and 5 is :\n(a) 1.6\n(b) 1.8\n(c) 1.2\n(d) 1.4","o":[],"a":-1,"x":"","ans":"(b) 1.8","xh":1400,"xt":1798292692624,"tg":["important"],"c":1798263748334,"u":1798292692624},
 {"id":"my3zt0j2gnc7i","k":"b","t":"mxa0mjx6ygfe1","text":"q is the mean proportional of p and r. $q^2$ is the mean proportional of $p^2r$ and $r^3$. Find the value of q if p = 169, where p, q, r are natural numbers.\n(a) 13\n(b) 45\n(c) 52\n(d) 26","o":[],"a":-1,"x":"","ans":"(a) 13","xh":1400,"xt":1798293180402,"c":1798263748336,"u":1798293180402},
 {"id":"my3zt0j2q7wtl","k":"b","t":"mxa0mjx6ygfe1","text":"Find the mean proportion between 4 and 16.\n(a) 8\n(b) 6\n(c) 12\n(d) 10","o":[],"a":-1,"x":"","ans":"(a) 8","xh":1400,"xt":1798292894692,"tg":["important"],"c":1798263748335,"u":1798292894692},
@@ -6221,6 +6221,7 @@
 {"id":"my4h1aohwik7d","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2f7cg1","ms":0,"sel":-1,"ok":0,"ts":1798292688209,"src":"sol","u":1798292688209},
 {"id":"my4h5o2bjxz3r","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2q7wtl","ms":0,"sel":-1,"ok":0,"ts":1798292892179,"src":"sol","u":1798292892179},
 {"id":"my4hbs26nu11w","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2gnc7i","ms":0,"sel":-1,"ok":0,"ts":1798293177294,"src":"sol","u":1798293177294},
-{"id":"my4hfw4lng6o6","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2znjt1","ms":0,"sel":-1,"ok":0,"ts":1798293369189,"src":"sol","u":1798293369189}
+{"id":"my4hfw4lng6o6","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2znjt1","ms":0,"sel":-1,"ok":0,"ts":1798293369189,"src":"sol","u":1798293369189},
+{"id":"my4hj3nwvgyvp","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2b0dr7","ms":0,"sel":-1,"ok":0,"ts":1798293518924,"src":"sol","u":1798293518924}
 ]
 }
