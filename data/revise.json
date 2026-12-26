@@ -6049,7 +6049,7 @@
 {"id":"my14768sbgapc","k":"b","t":"mxa0mjx6ygfe1","text":"If $xy : yz : zx = 3 : 4 : 5$, then $x^2 : y^2 : z^2 = ?$\n(a) 225 : 144 : 400 (b) 255 : 134 : 300 (c) 215 : 144 : 400 (d) 225 : 144 : 300","o":[],"a":-1,"x":"","ans":"225 : 144 : 400","xh":1400,"xt":1798175229961,"tg":["doubt","important"],"c":1798089728859,"u":1798192145143},
 {"id":"my14768sdxpvb","k":"b","t":"mxa0mjx6ygfe1","text":"If $3A = 6B = 9C$, then what are $A : B : C$?\n(a) 2 : 3 : 6 (b) 4 : 5 : 3 (c) 6 : 3 : 2 (d) 3 : 5 : 4","o":[],"a":-1,"x":"","ans":"6 : 3 : 2","xh":1400,"xt":1798176948269,"tg":["important"],"c":1798089728860,"u":1798176948270},
 {"id":"my14768snmpep","k":"b","t":"mxa0mjx6ygfe1","text":"If $A : B = 2 : 3$ and $B : C = 4 : 5$, then what is $A : B : C$?\n(a) 8 : 12 : 15 (b) 2 : 3 : 5 (c) 4 : 6 : 5 (d) 6 : 9 : 10","o":[],"a":-1,"x":"","ans":"8 : 12 : 15","xh":1400,"xt":1798177373453,"tg":["important"],"c":1798089728862,"u":1798177373453},
-{"id":"my14768sqckc8","k":"b","t":"mxa0mjx6ygfe1","text":"Total amount of ₹14,800 is to be divided among A, B, and C such that 6 times of A's share = 4 times of B's share = 5 times of C's share. Find A's share.\n(a) ₹4,000 (b) ₹4,076 (c) ₹3,990 (d) ₹3,867","o":[],"a":-1,"x":"","ans":"₹4,000","xh":1400,"xt":1798177027330,"c":1798089728861,"u":1798177027330},
+{"id":"my14768sqckc8","k":"b","t":"mxa0mjx6ygfe1","text":"Total amount of ₹14,800 is to be divided among A, B, and C such that 6 times of A's share = 4 times of B's share = 5 times of C's share. Find A's share.\n(a) ₹4,000 (b) ₹4,076 (c) ₹3,990 (d) ₹3,867","o":[],"a":-1,"x":"","ans":"₹4,000","xh":1400,"xt":1798177027330,"tg":["time"],"c":1798089728861,"u":1798283874436},
 {"id":"my147gsu29l0m","del":true,"u":1798177172057},
 {"id":"my147gsuj9x6x","del":true,"u":1798175591418},
 {"id":"my147gsunec54","del":true,"u":1798175951154},
@@ -6208,6 +6208,7 @@
 {"id":"my4bhds5aoi1b","k":"a","t":"mxa0mjx6ygfe1","q":"my3zndtdlcfu1","ms":4683,"sel":-1,"ok":0,"ts":1798283361029,"u":1798283361029},
 {"id":"my4bmwbc9fzcv","k":"a","t":"mxa0mjx6ygfe1","q":"my3znmditnmux","ms":90332,"sel":-1,"ok":0,"ts":1798283618328,"u":1798283618328},
 {"id":"my4bpamv7rif0","k":"a","t":"mxa0mjx6ygfe1","q":"my3znmdi425ah","ms":99520,"sel":-1,"ok":0,"ts":1798283730199,"u":1798283730199},
-{"id":"my4bqyfv6bn9i","k":"a","t":"mxa0mjx6ygfe1","q":"mxa309i6wm6he","ms":70861,"sel":-1,"ok":0,"ts":1798283807707,"u":1798283807707}
+{"id":"my4bqyfv6bn9i","k":"a","t":"mxa0mjx6ygfe1","q":"mxa309i6wm6he","ms":70861,"sel":-1,"ok":0,"ts":1798283807707,"u":1798283807707},
+{"id":"my4bsdxbhltfb","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sqckc8","ms":61563,"sel":-1,"ok":0,"ts":1798283874431,"u":1798283874431}
 ]
 }
