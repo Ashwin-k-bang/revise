@@ -19,6 +19,8 @@ header .back{text-decoration:none;border:1px solid var(--line);background:var(--
 header h1{font-size:20px;margin:0;letter-spacing:-.02em}
 .sp{flex:1}
 #syncb{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+#expb,#impb{font-size:13px;border-radius:10px;padding:8px 10px;white-space:nowrap}
+header{flex-wrap:wrap}
 #syncb.ok{color:var(--acc)}#syncb.err{color:var(--rec)}
 main{max-width:900px;margin:auto;padding:16px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:14px}
@@ -131,6 +133,9 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
 <header>
   <h1>Revise</h1>
   <span class="sp"></span>
+  <button type="button" id="expb">Export backup</button>
+  <button type="button" id="impb">Import backup</button>
+  <input type="file" id="impf" accept=".json,application/json" hidden>
   <a id="syncb" href="#sync">Sync</a>
 </header>
 <main>
@@ -147,7 +152,7 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
 
-<script src="revise.js?v=13"></script>
+<script src="revise.js?v=15"></script>
 <script src="math.js?v=2"></script>
 <script>
 let T=[],L=[],BK=[],AT=[],S=[],Q=[],mode='topic',pendSec='';
@@ -421,6 +426,28 @@ function addItem(){
 }
 $('#ok').onclick=addItem;$('#cx').onclick=()=>$('#dlg').close();
 $('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')addItem()});
+
+/* ----- complete backup: every record (pictures, handwriting, notes) and view settings. The sync token is never included ----- */
+const ownKey=k=>k.startsWith('rv-')&&k!=='rv-sync'&&k!=='rv-xfix2';
+$('#expb').onclick=async()=>{
+  const items=(await RV.raw()).filter(e=>!e.del),settings={};
+  for(const k of Object.keys(localStorage))if(ownKey(k))settings[k]=localStorage.getItem(k);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'revise',v:1,at:Date.now(),items,settings})],{type:'application/json'}));
+  a.download='revise-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+};
+$('#impb').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const j=JSON.parse(await f.text()),items=(Array.isArray(j.items)?j.items:[]).filter(x=>x&&x.id&&x.k&&!x.del);
+    if(j.app!=='revise'||!items.length)throw new Error('This is not a Revise backup file.');
+    const n=k=>items.filter(x=>x.k===k).length;
+    if(!confirm('Import '+n('t')+' topics, '+n('b')+' questions and '+n('a')+' attempts?\n\nItems in the backup replace the current copies, and deleted ones come back. Items added since the backup are kept. This also syncs to your other devices.'))return;
+    await RV.putMany(items);
+    for(const[k,v]of Object.entries(j.settings||{}))if(ownKey(k))localStorage.setItem(k,v);
+    alert('Backup imported.');location.reload();
+  }catch(err){alert('Import failed: '+err.message)}
+};
 
 RV.on(load);bindSyncButton();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});

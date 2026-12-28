@@ -44,7 +44,7 @@ dialog{border:1px solid var(--line);border-radius:var(--r);background:var(--card
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h3{margin:0 0 6px}
 .tgrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}.tgc{border:2px solid;border-radius:999px;padding:2px 10px;font-weight:700;background:var(--card)}
-#qt textarea,.ed textarea{-webkit-user-select:text;user-select:text}#qt textarea{font:inherit;color:inherit;width:100%;background:transparent;border:0;border-radius:6px;padding:0;margin:0;resize:none;overflow:hidden;min-height:40px}#qt textarea:focus{outline:1px dashed var(--acc);outline-offset:4px}.ed textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:60px;resize:vertical}.ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}.ed .tgs{display:flex;gap:8px;flex-wrap:wrap}.ed .tgs button{border:2px solid;border-radius:999px;font-weight:600;padding:6px 14px}
+#qt textarea,.ed textarea{-webkit-user-select:text;user-select:text}#qt textarea{font:inherit;color:inherit;width:100%;background:transparent;border:0;border-radius:6px;padding:0;margin:0;resize:none;overflow:hidden;min-height:40px;field-sizing:content}#qt textarea:focus{outline:1px dashed var(--acc);outline-offset:4px}.ed textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:60px;resize:none;overflow:hidden;field-sizing:content}.ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}.ed .tgs{display:flex;gap:8px;flex-wrap:wrap}.ed .tgs button{border:2px solid;border-radius:999px;font-weight:600;padding:6px 14px}
 .dr button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .dr{display:flex;gap:10px;margin-top:14px}.dr button{flex:1;padding:12px}
 .pl{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}.pl b{font-variant-numeric:tabular-nums}
@@ -56,7 +56,7 @@ dialog h3{margin:0 0 6px}
 <main id="main"><p class="cnt">Loading...</p></main>
 <dialog id="dlg"><h3>Stopwatch stopped</h3><p id="dmsg" style="margin:0"></p><div class="tgrow" id="dtg" style="margin-top:8px"></div><p style="margin:8px 0 0">Record this attempt or discard?</p>
   <div class="dr"><button id="dis">Discard</button><button id="cns" title="Could not solve: records the attempt and tags it Doubt">CNS</button><button id="rec" class="pri">Record</button></div></dialog>
-<script src="revise.js?v=13"></script>
+<script src="revise.js?v=15"></script>
 <script src="math.js?v=2"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',qid=P.get('q')||'';
@@ -125,7 +125,9 @@ $('#dis').onclick=()=>{$('#dlg').close();acc=0;tick()};
 const tgHtml=b=>{const l=tgList(b);return'<span>Tags:</span>'+(l.length?l.map(t=>`<span class="tgc" style="color:${TG_COL[t]};border-color:${TG_COL[t]}">${TG_NAME[t]}</span>`).join(''):'<span>none yet</span>')};
 function showCns(){renderTg();const w=$('#cw'),b=$('#cns2');if(!w)return;w.hidden=false;const has=tgList(cur).includes('doubt');b.disabled=has;b.textContent=has?'Tagged Doubt \u2713':'CNS (tag as Doubt)'}
 let recMsg='',edTg=[];
-const fitT=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+addEventListener('resize',()=>['eQ','eA','eX'].forEach(id=>{const t=$('#'+id);if(t)fitT(t)}));
+const FS=window.CSS&&CSS.supports('field-sizing','content');   // the browser sizes the box itself
+const fitT=t=>{if(FS)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 function renderTg(){const c=$('#ctg');if(!c)return;c.innerHTML='<span>Tags:</span>'+TG_ORDER.map(t=>{const on=edTg.includes(t);return `<button type="button" class="tgc" data-t="${t}" style="color:${on?'#fff':TG_COL[t]};border-color:${TG_COL[t]};background:${on?TG_COL[t]:'var(--card)'}">${TG_NAME[t]}</button>`}).join('')}
 function edDirty(){return $('#eQ').value.trim()!==(cur.text||'')||$('#eA').value.trim()!==(cur.ans||'')||$('#eX').value.trim()!==(cur.x||'')||edTg.join()!==tgList(cur).join()}
 const chk=()=>{const b=$('#sv2');if(b)b.hidden=!edDirty()};

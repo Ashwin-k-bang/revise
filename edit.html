@@ -14,7 +14,7 @@ h1{font-size:18px;margin:0}
 main{padding:16px;display:flex;flex-direction:column;gap:6px}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
 input,textarea{font:inherit;color:inherit;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
-textarea{resize:none;overflow:hidden;min-height:44px}
+textarea{resize:none;overflow:hidden;min-height:44px;field-sizing:content}
 .lr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px}.lr label{margin:0}
 .sm{padding:6px 12px;font-size:14px;white-space:nowrap;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer}
 .tgs{display:flex;gap:8px;flex-wrap:wrap}.tgs button{padding:8px 16px;font-weight:600;background:var(--card)}
@@ -36,7 +36,7 @@ img.pv{max-width:240px;max-height:160px;border-radius:8px;display:block;margin-t
 </style></head><body>
 <header><a class="back" id="back" href="./">&larr; Back</a><h1 id="ttl"></h1></header>
 <main id="main"><p class="note">Loading...</p></main>
-<script src="revise.js?v=13"></script>
+<script src="revise.js?v=15"></script>
 <script src="math.js?v=2"></script>
 <script>
 const tid=new URLSearchParams(location.search).get('t')||'',qid=new URLSearchParams(location.search).get('q')||'';
@@ -95,9 +95,13 @@ let mvT=0;
 function mathPv(){clearTimeout(mvT);mvT=setTimeout(()=>{[['bQ','mvQ'],['bAns','mvA'],['bX','mvX']].forEach(([a,p])=>{
   const t=$('#'+a),v=$('#'+p);if(!t||!v)return;const f=/\$|\\[(\[]/.test(t.value);v.hidden=!f;if(f){v.textContent=t.value;window.RVMath&&RVMath.render(v)}})},250)}
 $('#main').addEventListener('input',mathPv);
-function fitTa(){document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
-$('#main').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}});
+const FS=window.CSS&&CSS.supports('field-sizing','content');   // the browser sizes the box itself
+function fitTa(){if(FS)return;document.querySelectorAll('textarea').forEach(t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'})}
+$('#main').addEventListener('input',e=>{const t=e.target;if(!FS&&t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}});
 addEventListener('resize',fitTa);
+/* refit when the box width changes or fonts finish loading, so the whole question always shows */
+let mw=0;new ResizeObserver(()=>{const w=$('#main').clientWidth;if(w!==mw){mw=w;requestAnimationFrame(fitTa)}}).observe($('#main'));
+document.fonts&&document.fonts.ready.then(fitTa);
 /* picture from the file picker or the clipboard: shrunk and saved as JPEG (white behind transparent areas) */
 function addImg(f){const r=new FileReader();
   r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');
