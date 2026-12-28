@@ -6175,7 +6175,7 @@
 {"id":"my3zt7rw0ntn8","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional of $\\frac{x^{2.5}}{y^{1.5}} \\times z^{3.5}$ and $x^{0.25} \\times \\frac{y^{0.25}}{z^{-0.25}}$ is:\n(a) $\\frac{y^3}{x^3z^3}$\n(b) $\\frac{y^2}{x^2z^3}$\n(c) $\\frac{y^2}{x^2z^2}$\n(d) $\\frac{y^2}{x^3z^2}$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{y^2}{x^2z^3}$","xh":1400,"xt":1798294092664,"tg":["time"],"c":1798263757725,"u":1798461980726},
 {"id":"my3zt7rw3nj0j","k":"b","t":"mxa0mjx6ygfe1","text":"The fourth proportional of the numbers x, (x + 2) and 3x is 33. Find the second proportional; x is a natural number.\n(a) 18\n(b) 11\n(c) 9\n(d) 27","o":[],"a":-1,"x":"","ans":"(c) 9","xh":1400,"xt":1798300021464,"tg":["mastered"],"c":1798263757727,"u":1798462001066},
 {"id":"my3zt7rw6f4eb","k":"b","t":"mxa0mjx6ygfe1","text":"Fourth proportion to 12, 18 and 6 is same as the third proportion to 4 and k. What is the positive value of k?\n(a) 6\n(b) 7\n(c) 8\n(d) 4","o":[],"a":-1,"x":"","ans":"(a) 6","xh":1400,"xt":1798453988799,"c":1798263757726,"u":1798453988800},
-{"id":"my3zt7rw8mvzs","k":"b","t":"mxa0mjx6ygfe1","text":"If the third proportion to 2y – 1 and 6 is 12 and the fourth proportion to 2x + 7, 5 and 39 is 15, then find the value of x + 2y.\n(a) 3\n(b) 5\n(c) 7\n(d) 4","o":[],"a":-1,"x":"","ans":"(c) 7","xh":1400,"xt":1798300187354,"c":1798263757728,"u":1798454438650},
+{"id":"my3zt7rw8mvzs","k":"b","t":"mxa0mjx6ygfe1","text":"If the third proportion to 2y – 1 and 6 is 12 and the fourth proportion to 2x + 7, 5 and 39 is 15, then find the value of x + 2y.\n(a) 3\n(b) 5\n(c) 7\n(d) 4","o":[],"a":-1,"x":"","ans":"(c) 7","xh":1400,"xt":1798300187354,"tg":["time"],"c":1798263757728,"u":1798462074666},
 {"id":"my3zt7rw9olru","k":"b","t":"mxa0mjx6ygfe1","text":"The third proportional to $(x^2 - y^2)$ & $(x - y)$ is:\n(a) $(x - y)$\n(b) $\\frac{x-y}{x+y}$\n(c) $\\frac{x+y}{x-y}$\n(d) $(x + y)$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{x-y}{x+y}$","c":1798263757724,"u":1798263757724},
 {"id":"my3zteq5al36i","k":"b","t":"mxa0mjx6ygfe1","text":"What should be subtracted from 7, 9, 8, 11 so that the remaining numbers may be proportional?\n(a) 12\n(b) 5\n(c) 1\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 5","xh":1400,"c":1798263766736,"u":1798299511092},
 {"id":"my3zteq5n2ugs","k":"b","t":"mxa0mjx6ygfe1","text":"When x is added to each of 13, 19, 16 and 23, then the numbers so obtained, in this order, are in proportion. Then, if 5x : y :: y : (8x - 4), and y > 0, what is the value of y?\n(a) 42\n(b) 37\n(c) 41\n(d) 30","o":[],"a":-1,"x":"","ans":"(d) 30","xh":1400,"xt":1798299108508,"tg":["doubt","important"],"c":1798263766734,"u":1798460578380},
@@ -6272,6 +6272,7 @@
 {"id":"my79rgs0wopc9","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvkyz6fd4","ms":63176,"sel":-1,"ok":0,"ts":1798461870768,"u":1798461870768},
 {"id":"my79ry5qlfy75","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt0j2b0dr7","ms":19326,"sel":-1,"ok":0,"ts":1798461893294,"u":1798461893294},
 {"id":"my79ttm8wk2sl","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw0ntn8","ms":69144,"sel":-1,"ok":0,"ts":1798461980720,"u":1798461980720},
-{"id":"my79u9b9g9541","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw3nj0j","ms":17834,"sel":-1,"ok":0,"ts":1798462001061,"u":1798462001062}
+{"id":"my79u9b9g9541","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw3nj0j","ms":17834,"sel":-1,"ok":0,"ts":1798462001061,"u":1798462001062},
+{"id":"my79vu3r32tia","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw8mvzs","ms":70037,"sel":-1,"ok":0,"ts":1798462074663,"u":1798462074663}
 ]
 }
