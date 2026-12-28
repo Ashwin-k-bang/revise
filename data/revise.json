@@ -6186,7 +6186,7 @@
 {"id":"my3ztlha9bdqt","k":"b","t":"mxa0mjx6ygfe1","text":"The resistance of a wire is directly proportional to its length and inversely proportional to the square of its radius. Two wires of the same material have the same resistance and their radii are in the ratio of 7 : 8. The corresponding lengths of the wires are 147 cm and L cm, respectively. Find the value of L.\n(a) 168\n(b) 192\n(c) 128\n(d) 158","o":[],"a":-1,"x":"","ans":"(d) 158","xh":1400,"xt":1798458801844,"c":1798263775490,"u":1798458801844},
 {"id":"my3ztlhaclve4","k":"b","t":"mxa0mjx6ygfe1","text":"Four distinct positive numbers, 'a', 'b', 'c' and 'd', in the order given, are in proportion. 'b' is 35 more than 'a' and 'd' is 60 more than 'c'. The product of 'a' and 'c' is 5376. What is the sum of 'a', 'b', 'c' and 'd'?\n(a) 397\n(b) 399\n(c) 398\n(d) 400","o":[],"a":-1,"x":"","ans":"(b) 399","xh":2100,"xt":1798458371040,"c":1798263775488,"u":1798458371040},
 {"id":"my3ztlhappgdr","k":"b","t":"mxa0mjx6ygfe1","text":"If x is inversely proportional to y, and y = 2 when x = 7, find the value of x, when y = 37.\n(a) $\\frac{14}{37}$\n(b) $\\frac{14}{38}$\n(c) $\\frac{15}{38}$\n(d) $\\frac{16}{60}$","o":[],"a":-1,"x":"","ans":"(a) $\\frac{14}{37}$","xh":1400,"xt":1798454491196,"c":1798263775486,"u":1798454551024},
-{"id":"my3ztlhav215m","k":"b","t":"mxa0mjx6ygfe1","text":"X is directly proportional to $A^2$ and A is inversely proportional to Y. If X = 97 when Y = 6, find X when Y = 2.\n(a) 873\n(b) 871\n(c) 872\n(d) 875","o":[],"a":-1,"x":"","ans":"(a) 873","xh":1400,"c":1798263775487,"u":1798457768631},
+{"id":"my3ztlhav215m","k":"b","t":"mxa0mjx6ygfe1","text":"X is directly proportional to $A^2$ and A is inversely proportional to Y. If X = 97 when Y = 6, find X when Y = 2.\n(a) 873\n(b) 871\n(c) 872\n(d) 875","o":[],"a":-1,"x":"","ans":"(a) 873","xh":1400,"tg":["time"],"c":1798263775487,"u":1798460919012},
 {"id":"my406b6985roz","k":"a","t":"mxa0mjx6ygfe1","q":"my3zn0tpbua1n","ms":0,"sel":-1,"ok":0,"ts":1798264368657,"src":"sol","u":1798264368657},
 {"id":"my407qsrxko3h","k":"a","t":"mxa0mjx6ygfe1","q":"my3zn0tpe2uq7","ms":0,"sel":-1,"ok":0,"ts":1798264435563,"src":"sol","u":1798264435563},
 {"id":"my40f9xf14jtx","k":"a","t":"mxa0mjx6ygfe1","q":"my3zn0tphtw2u","ms":0,"sel":-1,"ok":0,"ts":1798264786947,"src":"sol","u":1798264786947},
@@ -6258,6 +6258,7 @@
 {"id":"my78zrk70zxjr","k":"a","t":"mxa0mjx6ygfe1","q":"my3zteq5n2ugs","ms":238385,"sel":-1,"ok":0,"ts":1798460578375,"u":1798460578375},
 {"id":"my792ew6ry18t","k":"a","t":"mxa0mjx6ygfe1","q":"my3zteq5vulgn","ms":36458,"sel":-1,"ok":0,"ts":1798460701926,"u":1798460701926},
 {"id":"my794dxlg6dxf","k":"a","t":"mxa0mjx6ygfe1","q":"my3zteq5nmxj6","ms":90313,"sel":-1,"ok":0,"ts":1798460793993,"u":1798460793993},
-{"id":"my7950gjflryq","k":"a","t":"mxa0mjx6ygfe1","q":"my3zteq5al36i","ms":26640,"sel":-1,"ok":0,"ts":1798460823187,"u":1798460823187}
+{"id":"my7950gjflryq","k":"a","t":"mxa0mjx6ygfe1","q":"my3zteq5al36i","ms":26640,"sel":-1,"ok":0,"ts":1798460823187,"u":1798460823187},
+{"id":"my7972e365roh","k":"a","t":"mxa0mjx6ygfe1","q":"my3ztlhav215m","ms":93570,"sel":-1,"ok":0,"ts":1798460919003,"u":1798460919003}
 ]
 }
