@@ -1524,7 +1524,7 @@
 {"id":"mxa0rvkyq8yyd","k":"b","t":"mxa0mjx6ygfe1","text":"A, B and C are three boxes containing marbles in the ratio 3 : 5 : 7, and the total number of marbles is 75. If 3 marbles are transferred from B to A, and 5 marbles are transferred from C to B, then new ratio of the marbles is:\n(1) 6 : 8 : 11 (2) 5 : 6 : 7 (3) 7 : 9 : 10 (4) 6 : 9 : 10","o":[],"a":-1,"x":"","ans":"(4) 6 : 9 : 10","c":1796451389617,"u":1796451389603},
 {"id":"mxa0rvkyqdx88","k":"b","t":"mxa0mjx6ygfe1","text":"The ratio of the number of boys and girls in a group is 7 : 6. If 4 more boys join the group and 3 girls leave the group, then the ratio of boys to girls becomes 4 : 3. What is the total number of boys and girls initially in the group?\n(1) 117 (2) 91 (3) 78 (4) 104","o":[],"a":-1,"x":"","ans":"(4) 104","c":1796451389656,"u":1796451389603},
 {"id":"mxa0rvkyqfccf","k":"b","t":"mxa0mjx6ygfe1","text":"If (5x + 2y) : (10x + 3y) = 5 : 9, then (2x² + 3y²) : (4x² + 9y²) = ?\n(1) 31 : 87 (2) 10 : 27 (3) 16 : 47 (4) 1 : 3","o":[],"a":-1,"x":"","ans":"(1) 31 : 87","c":1796451389645,"u":1796451389603},
-{"id":"mxa0rvkyqg70x","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 3 : 5. If 13 is subtracted from each, the new numbers are in the ratio 10 : 21. If 15 is added to each of the original numbers, then the ratio becomes :\n(1) 5 : 7 (2) 23 : 33 (3) 4 : 5 (4) 24 : 35","o":[],"a":-1,"x":"","ans":"(4) 24 : 35","c":1796451389603,"u":1796451389603},
+{"id":"mxa0rvkyqg70x","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 3 : 5. If 13 is subtracted from each, the new numbers are in the ratio 10 : 21. If 15 is added to each of the original numbers, then the ratio becomes :\n(1) 5 : 7 (2) 23 : 33 (3) 4 : 5 (4) 24 : 35","o":[],"a":-1,"x":"","ans":"(4) 24 : 35","tg":["time"],"c":1796451389603,"u":1798461289412},
 {"id":"mxa0rvkyqz4fv","k":"b","t":"mxa0mjx6ygfe1","text":"If a : b = 2 : 5, b : c = 4 : 7 and c : d = 9 : 14, what is a : b : c : d equal to ?\n(1) 72 : 180 : 245 : 490 (2) 72 : 180 : 315 : 490 (3) 72 : 144 : 315 : 490 (4) 36 : 180 : 315 : 490","o":[],"a":-1,"x":"","ans":"(2) 72 : 180 : 315 : 490","c":1796451389651,"u":1796451389603},
 {"id":"mxa0rvkyr7dj2","k":"b","t":"mxa0mjx6ygfe1","text":"If a : b = 2 : 3 and b : c = 6 : 8 then find a : b : c.\n(1) 2 : 3 : 5 (2) 2 : 3 : 4 (3) 1 : 2 : 3 (4) 2 : 3 : 6","o":[],"a":-1,"x":"","ans":"(2) 2 : 3 : 4","c":1796451389677,"u":1796451389603},
 {"id":"mxa0rvkysdyfl","k":"b","t":"mxa0mjx6ygfe1","text":"What is the fourth proportional to 16, 24, 8?\n(1) 12 (2) 8 (3) 24 (4) 16","o":[],"a":-1,"x":"","ans":"(1) 12","c":1796451389673,"u":1796451389603},
@@ -6262,6 +6262,7 @@
 {"id":"my7972e365roh","k":"a","t":"mxa0mjx6ygfe1","q":"my3ztlhav215m","ms":93570,"sel":-1,"ok":0,"ts":1798460919003,"u":1798460919003},
 {"id":"my79abt6nikuo","k":"a","t":"mxa0mjx6ygfe1","q":"my3zndtde9n2u","ms":110876,"sel":-1,"ok":0,"ts":1798461071178,"u":1798461071178},
 {"id":"my79buikr3m59","k":"a","t":"mxa0mjx6ygfe1","q":"my3zndtday5pz","ms":65762,"sel":-1,"ok":0,"ts":1798461142076,"u":1798461142076},
-{"id":"my79d3h48bqje","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sbgapc","ms":54805,"sel":-1,"ok":0,"ts":1798461200344,"u":1798461200344}
+{"id":"my79d3h48bqje","k":"a","t":"mxa0mjx6ygfe1","q":"my14768sbgapc","ms":54805,"sel":-1,"ok":0,"ts":1798461200344,"u":1798461200344},
+{"id":"my79f06zr7mjo","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvkyqg70x","ms":82487,"sel":-1,"ok":0,"ts":1798461289403,"u":1798461289403}
 ]
 }
