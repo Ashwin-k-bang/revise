@@ -1516,7 +1516,7 @@
 {"id":"mxa0rvkyn4owb","k":"b","t":"mxa0mjx6ygfe1","text":"If x is the mean proportional to 12.8 and 64.8 and y is the third proportional to 38.4 and 57.6 then 2x : y is equal to :\n(1) 3 : 4 (2) 1 : 2 (3) 2 : 3 (4) 4 : 5","o":[],"a":-1,"x":"","ans":"(3) 2 : 3","c":1796451389653,"u":1796451389603},
 {"id":"mxa0rvkyoezus","k":"b","t":"mxa0mjx6ygfe1","text":"78 is divided into two parts such that the ratio between four times of first part and five times second part is 14 : 15. The first part is\n(1) 42 (2) 36 (3) 30 (4) 48","o":[],"a":-1,"x":"","ans":"(1) 42","c":1796451389607,"u":1796451389603},
 {"id":"mxa0rvkyog8ga","k":"b","t":"mxa0mjx6ygfe1","text":"A certain value of x is added to each of 10, 16, 22 and 32, such that the numbers so obtained in this order are in proportion. What is the mean proportional between the numbers (x + 1) and (3x + 1) ?\n(1) 12 (2) 10 (3) 9 (4) 15","o":[],"a":-1,"x":"","ans":"(4) 15","c":1796451389657,"u":1796451389603},
-{"id":"mxa0rvkyorgv9","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 7 : 5. On diminishing each of them by 40, the ratio becomes 27 : 17. The difference between the numbers is:\n(1) 75 (2) 40 (3) 25 (4) 50","o":[],"a":-1,"x":"","ans":"(4) 50","c":1796451389605,"u":1796451389603},
+{"id":"mxa0rvkyorgv9","k":"b","t":"mxa0mjx6ygfe1","text":"Two numbers are in the ratio 7 : 5. On diminishing each of them by 40, the ratio becomes 27 : 17. The difference between the numbers is:\n(1) 75 (2) 40 (3) 25 (4) 50","o":[],"a":-1,"x":"","ans":"(4) 50","tg":["time"],"c":1796451389605,"u":1798462275267},
 {"id":"mxa0rvkyosdfr","k":"b","t":"mxa0mjx6ygfe1","text":"Find the fourth proportional to 18, 36 and 52.\n(1) 48 (2) 104 (3) 127 (4) 81","o":[],"a":-1,"x":"","ans":"(2) 104","c":1796451389674,"u":1796451389603},
 {"id":"mxa0rvkypftgi","k":"b","t":"mxa0mjx6ygfe1","text":"What is the third proportional to 15 and 24?\n(1) 38 4/5 (2) 37 2/5 (3) 38 2/5 (4) 37 4/5","o":[],"a":-1,"x":"","ans":"(3) 38 2/5","c":1796451389664,"u":1796451389603},
 {"id":"mxa0rvkypso5b","k":"b","t":"mxa0mjx6ygfe1","text":"In a class of 80 students, the ratio of the urban to the rural is 5 : 3. In a test, the average score of the rural students is 40% more than that of the urban students. If the average score of all the students is 69, then what is the average score of the rural students?\n(1) 80 (2) 76 (3) 92 (4) 84","o":[],"a":-1,"x":"","ans":"(4) 84","c":1796451389626,"u":1796451389603},
@@ -6276,6 +6276,7 @@
 {"id":"my79vu3r32tia","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw8mvzs","ms":70037,"sel":-1,"ok":0,"ts":1798462074663,"u":1798462074663},
 {"id":"my79wcwmn67uo","k":"a","t":"mxa0mjx6ygfe1","q":"my3zt7rw6f4eb","ms":20658,"sel":-1,"ok":0,"ts":1798462099030,"u":1798462099030},
 {"id":"my79x0d4oiuy9","k":"a","t":"mxa0mjx6ygfe1","q":"my755bhmyj5mw","ms":22937,"sel":-1,"ok":0,"ts":1798462129432,"u":1798462129432},
-{"id":"my79ytaxeoz68","k":"a","t":"mxa0mjx6ygfe1","q":"my3znmditnmux","ms":81139,"sel":-1,"ok":0,"ts":1798462213593,"u":1798462213593}
+{"id":"my79ytaxeoz68","k":"a","t":"mxa0mjx6ygfe1","q":"my3znmditnmux","ms":81139,"sel":-1,"ok":0,"ts":1798462213593,"u":1798462213593},
+{"id":"my7a04vzy5ce3","k":"a","t":"mxa0mjx6ygfe1","q":"mxa0rvkyorgv9","ms":56809,"sel":-1,"ok":0,"ts":1798462275263,"u":1798462275263}
 ]
 }
