@@ -6359,6 +6359,6 @@
 {"id":"my7lh0fi8x7mm","k":"b","t":"my7ldw5mdnk5n","text":"Let 'a' and 'b' be two numbers such that a and (b - a) are co-primes and b and (b + a) are co-primes, respectively. Which of the followings is true?\n(a) b is prime\n(b) a and b are co-prime\n(c) a is prime\n(d) a and b are not co-prime","o":[],"a":-1,"x":"","ans":"(b) a and b are co-prime","c":1798481538414,"u":1798481538414},
 {"id":"my7lh0fia1b9y","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is a composite number?\n(a) 311\n(b) 401\n(c) 351\n(d) 421","o":[],"a":-1,"x":"","ans":"(c) 351","c":1798481538416,"u":1798481538414},
 {"id":"my7lh0fiaz7mc","k":"b","t":"my7ldw5mdnk5n","text":"Consider the following statements.\nI. To obtain prime numbers less than 121 we have to reject all the multiples of 2, 3, 5 and 7.\nII. Every composite number less than 121 is divisible by prime number less than 11.\nWhich of the statements given above is/are.\n(a) Only I\n(b) Only II\n(c) Both I and II\n(d) Neither I nor II","o":[],"a":-1,"x":"","ans":"(a) Only I","c":1798481538417,"u":1798481538414},
-{"id":"my7lkogsaa2bt","k":"n","t":"my7ldw5mdnk5n","h":1400,"c":1798481709532,"u":1798544341934}
+{"id":"my7lkogsaa2bt","k":"n","t":"my7ldw5mdnk5n","h":1400,"c":1798481709532,"u":1798544356764}
 ]
 }
