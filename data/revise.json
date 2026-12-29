@@ -6296,7 +6296,7 @@
 {"id":"my7az5of5kdwh","k":"a","t":"mxalf5m8wjhgv","q":"mxg4jelsqf76o","ms":42282,"sel":-1,"ok":0,"ts":1798463909247,"u":1798463909247},
 {"id":"my7b4vbs8oenk","k":"a","t":"mxalf5m8wjhgv","q":"mxg4k909x9t8y","ms":159783,"sel":-1,"ok":0,"ts":1798464175768,"u":1798464175768},
 {"id":"my7b6ip3nikyc","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz10vot4","ms":64517,"sel":-1,"ok":0,"ts":1798464252711,"u":1798464252711},
-{"id":"my7ldw5mdnk5n","k":"t","name":"Number System","n":65,"c":1798481392906,"u":1798560343160},
+{"id":"my7ldw5mdnk5n","k":"t","name":"Number System","n":66,"c":1798481392906,"u":1798562493610},
 {"id":"my7le5916wig2","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following statement is TRUE for whole numbers?\n(a) They include fractions./इनमें भिन्न शामिल हैं।\n(b) They include negative numbers./इनमें ऋणात्मक संख्याएँ शामिल हैं।\n(c) They include zero and positive integers./इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।\n(d) They start form 1 /वे 1 से शुरू होते हैं।","o":[],"a":-1,"x":"","ans":"(c) They include zero and positive integers./इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।","c":1798481404696,"u":1798481404693},
 {"id":"my7le5919q6w4","k":"b","t":"my7ldw5mdnk5n","text":"What does each point on a number line represent?\n(a) Natural number/प्राकृतिक संख्या\n(b) Integer/पूर्णांक\n(c) Rational number/परिमेय संख्या\n(d) Real number/वास्तविक संख्या","o":[],"a":-1,"x":"","ans":"(d) Real number/वास्तविक संख्या","tg":["important"],"c":1798481404695,"u":1798482299022},
 {"id":"my7le591cnsb9","k":"b","t":"my7ldw5mdnk5n","text":"Which of these is a number that is real but NOT rational?\n(a) $\\frac{3}{4}$\n(b) 5\n(c) $\\sqrt{7}$\n(d) -2","o":[],"a":-1,"x":"","ans":"(c) $\\sqrt{7}$","c":1798481404694,"u":1798481404693},
@@ -6365,6 +6365,7 @@
 {"id":"my8v453hbb4hc","k":"b","t":"my7ldw5mdnk5n","text":"1. Let p, q, r and s be distinct positive integers. Let p, q be odd & r, s be even. Consider the following statements:\n(p – r)² (qs) is even.\n(q – s)q²s is even.\n(q + r)² (p + s) is odd.\nWhich of the statements given above are correct?\n(a) 1 and 2 only\n(b) 2 and 3 only\n(c) 1 and 3 only\n(d) 1, 2 and 3","o":[],"a":-1,"x":"","ans":"(d) 1, 2 and 3","c":1798558200269,"u":1798558232022},
 {"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":4200,"c":1798558855957,"u":1798562335351},
 {"id":"my8we2h2vbyo5","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is not a prime number?\n(a) 1009\n(b) 1021\n(c) 1019\n(d) 1003","o":[],"a":-1,"x":"","ans":"(d) 1003","c":1798560343045,"u":1798560343046},
-{"id":"my8we2h2w5u6d","k":"b","t":"my7ldw5mdnk5n","text":"If $(k^2 + 3)$ and $(k^3 + 5)$ are prime numbers then what will be the value of k?\n(a) 2\n(b) 4\n(c) 7\n(d) 3","o":[],"a":-1,"x":"","ans":"(a) 2","c":1798560343046,"u":1798560343046}
+{"id":"my8we2h2w5u6d","k":"b","t":"my7ldw5mdnk5n","text":"If $(k^2 + 3)$ and $(k^3 + 5)$ are prime numbers then what will be the value of k?\n(a) 2\n(b) 4\n(c) 7\n(d) 3","o":[],"a":-1,"x":"","ans":"(a) 2","c":1798560343046,"u":1798560343046},
+{"id":"my8xo5r9golnb","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a prime number?\n(a) 437\n(b) 161\n(c) 221\n(d) 373","o":[],"a":-1,"x":"","ans":"(d) 373","c":1798562493477,"u":1798562493477}
 ]
 }
