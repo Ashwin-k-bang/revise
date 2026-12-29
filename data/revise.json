@@ -6363,7 +6363,7 @@
 {"id":"my8uisytygno3","k":"a","t":"my7ldw5mdnk5n","q":"my7lf3otou89r","ms":0,"sel":-1,"ok":0,"ts":1798557204773,"src":"sol","u":1798557204773},
 {"id":"my8uo95kz38pe","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwywutri","ms":0,"sel":-1,"ok":0,"ts":1798557459032,"src":"sol","u":1798557459032},
 {"id":"my8v453hbb4hc","k":"b","t":"my7ldw5mdnk5n","text":"1. Let p, q, r and s be distinct positive integers. Let p, q be odd & r, s be even. Consider the following statements:\n(p – r)² (qs) is even.\n(q – s)q²s is even.\n(q + r)² (p + s) is odd.\nWhich of the statements given above are correct?\n(a) 1 and 2 only\n(b) 2 and 3 only\n(c) 1 and 3 only\n(d) 1, 2 and 3","o":[],"a":-1,"x":"","ans":"(d) 1, 2 and 3","c":1798558200269,"u":1798558232022},
-{"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798558855957,"u":1798562239759},
+{"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":3500,"c":1798558855957,"u":1798562254924},
 {"id":"my8we2h2vbyo5","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is not a prime number?\n(a) 1009\n(b) 1021\n(c) 1019\n(d) 1003","o":[],"a":-1,"x":"","ans":"(d) 1003","c":1798560343045,"u":1798560343046},
 {"id":"my8we2h2w5u6d","k":"b","t":"my7ldw5mdnk5n","text":"If $(k^2 + 3)$ and $(k^3 + 5)$ are prime numbers then what will be the value of k?\n(a) 2\n(b) 4\n(c) 7\n(d) 3","o":[],"a":-1,"x":"","ans":"(a) 2","c":1798560343046,"u":1798560343046}
 ]
