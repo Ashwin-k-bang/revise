@@ -6332,7 +6332,7 @@
 {"id":"my7lfm3zo52wx","k":"b","t":"my7ldw5mdnk5n","text":"If the sum of all the prime numbers is 'x' and that of all the odd prime numbers is 'y', then what is the value of x – y?\n(a) 2\n(b) C.N.D\n(c) 0\n(d) 1","o":[],"a":-1,"x":"","ans":"(a) 2","c":1798481473201,"u":1798481473199},
 {"id":"my7lfm3zpb0d4","k":"b","t":"my7ldw5mdnk5n","text":"Consider the following statements and decide which of them are correct.\nI. Every prime number is odd./प्रत्येक अभाज्य संख्या विषम है।\nII. Product of any two prime numbers is odd./किसी दो अभाज्य संख्याओं का गुणनफल विषम होता है।\n(a) Both 1 and 2\n(b) 2 alone\n(c) Neither 1 nor 2\n(d) 1 alone","o":[],"a":-1,"x":"","ans":"(c) Neither 1 nor 2","c":1798481473200,"u":1798481473199},
 {"id":"my7lfm3zptybs","k":"b","t":"my7ldw5mdnk5n","text":"The total count of prime numbers less than 50 is:\n(a) 17\n(b) 15\n(c) 14\n(d) 13","o":[],"a":-1,"x":"","ans":"(b) 15","tg":["important"],"c":1798481473203,"u":1798560132394},
-{"id":"my7lfuj8bnepz","k":"b","t":"my7ldw5mdnk5n","text":"Find the sum of all prime numbers greater than 2 but less than 30.\n(a) 129\n(b) 127\n(c) 136\n(d) 178","o":[],"a":-1,"x":"","ans":"(b) 127","c":1798481484117,"u":1798481484116},
+{"id":"my7lfuj8bnepz","k":"b","t":"my7ldw5mdnk5n","text":"Find the sum of all prime numbers greater than 2 but less than 30.\n(a) 129\n(b) 127\n(c) 136\n(d) 178","o":[],"a":-1,"x":"","ans":"(b) 127","tg":["important"],"c":1798481484117,"u":1798560238536},
 {"id":"my7lfuj8gv501","k":"b","t":"my7ldw5mdnk5n","text":"The sum of all the prime numbers between 51 and 100 is:\n(a) 724\n(b) 732\n(c) 683\n(d) 687\n\n10. Which of the following numbers is not a prime number?\n(a) 1009\n(b) 1021\n(c) 1019\n<(d) 1003>\n\n11. If $(k^2 + 3)$ and $(k^3 + 5)$ are prime numbers then what will be the value of k?\n<(a) 2>\n(b) 4\n(c) 7\n(d) 3","o":[],"a":-1,"x":"","ans":"(b) 732","c":1798481484118,"u":1798481484116},
 {"id":"my7lfuj8gzrky","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the first 10 prime numbers is:\n(a) 129\n(b) 130\n(c) 131\n(d) 133","o":[],"a":-1,"x":"","ans":"(a) 129","tg":["important"],"c":1798481484116,"u":1798560163834},
 {"id":"my7lg2ei1mk95","k":"b","t":"my7ldw5mdnk5n","text":"A prime number contains the digit X at unit's place. How many such digits of X are possible ?\n(a) 3\n(b) 4\n(c) 5\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 4","c":1798481494317,"u":1798481494314},
@@ -6363,6 +6363,6 @@
 {"id":"my8uisytygno3","k":"a","t":"my7ldw5mdnk5n","q":"my7lf3otou89r","ms":0,"sel":-1,"ok":0,"ts":1798557204773,"src":"sol","u":1798557204773},
 {"id":"my8uo95kz38pe","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwywutri","ms":0,"sel":-1,"ok":0,"ts":1798557459032,"src":"sol","u":1798557459032},
 {"id":"my8v453hbb4hc","k":"b","t":"my7ldw5mdnk5n","text":"1. Let p, q, r and s be distinct positive integers. Let p, q be odd & r, s be even. Consider the following statements:\n(p – r)² (qs) is even.\n(q – s)q²s is even.\n(q + r)² (p + s) is odd.\nWhich of the statements given above are correct?\n(a) 1 and 2 only\n(b) 2 and 3 only\n(c) 1 and 3 only\n(d) 1, 2 and 3","o":[],"a":-1,"x":"","ans":"(d) 1, 2 and 3","c":1798558200269,"u":1798558232022},
-{"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798558855957,"u":1798560008636}
+{"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798558855957,"u":1798560272434}
 ]
 }
