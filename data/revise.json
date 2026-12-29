@@ -6363,6 +6363,6 @@
 {"id":"my8uisytygno3","k":"a","t":"my7ldw5mdnk5n","q":"my7lf3otou89r","ms":0,"sel":-1,"ok":0,"ts":1798557204773,"src":"sol","u":1798557204773},
 {"id":"my8uo95kz38pe","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwywutri","ms":0,"sel":-1,"ok":0,"ts":1798557459032,"src":"sol","u":1798557459032},
 {"id":"my8v453hbb4hc","k":"b","t":"my7ldw5mdnk5n","text":"1. Let p, q, r and s be distinct positive integers. Let p, q be odd & r, s be even. Consider the following statements:\n(p – r)² (qs) is even.\n(q – s)q²s is even.\n(q + r)² (p + s) is odd.\nWhich of the statements given above are correct?\n(a) 1 and 2 only\n(b) 2 and 3 only\n(c) 1 and 3 only\n(d) 1, 2 and 3","o":[],"a":-1,"x":"","ans":"(d) 1, 2 and 3","c":1798558200269,"u":1798558232022},
-{"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798558855957,"u":1798559550692}
+{"id":"my8vi711uezci","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798558855957,"u":1798559634901}
 ]
 }
