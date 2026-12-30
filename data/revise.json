@@ -645,7 +645,7 @@
 {"id":"mx6b7whk7f1ia","k":"b","t":"mvy55crw4rjuf","text":"The average of 'n' numbers is 45. If 60% of the numbers are increased by 5 each and the remaining numbers are decreased by 10 each, then what is the average of the numbers so obtained?\n\n(a) 42  (b) 43  (c) 46  (d) 44","o":[],"a":-1,"x":"","c":1796227068729,"u":1796227068731},
 {"id":"mx6b7whke90pt","k":"b","t":"mvy55crw4rjuf","text":"Find the average of the first 125 natural numbers.\n\n(a) 62.5  (b) 63  (c) 62  (d) 63.5","o":[],"a":-1,"x":"","xh":1400,"xt":1796286725798,"c":1796227068730,"u":1796286727408},
 {"id":"mx6b7whkv63b2","k":"b","t":"mvy55crw4rjuf","text":"Find the average of the cubes of the first 49 positive integers.\n\n(a) 30625  (b) 1225  (c) 30125  (d) 6235","o":[],"a":-1,"x":"","ans":"1","xh":1400,"xt":1796287064377,"c":1796227068733,"u":1796287072158},
-{"id":"mx6b7whkw7b3n","k":"b","t":"mvy55crw4rjuf","text":"The average of the squares of the first 47 natural numbers is:\n\n(a) 760  (b) 761  (c) 759  (d) 762","o":[],"a":-1,"x":"","xh":1400,"xt":1796286854214,"c":1796227068732,"u":1796286856190},
+{"id":"mx6b7whkw7b3n","k":"b","t":"mvy55crw4rjuf","text":"The average of the squares of the first 47 natural numbers is:\n\n(a) 760  (b) 761  (c) 759  (d) 762","o":[],"a":-1,"x":"","xh":1400,"xt":1796286854214,"tg":["time"],"c":1796227068732,"u":1798642429302},
 {"id":"mx6b7whkxwmxv","k":"b","t":"mvy55crw4rjuf","text":"The average of the first 14 whole numbers is:\n\n(a) 6.5  (b) 7.5  (c) 7  (d) 5.5","o":[],"a":-1,"x":"","xh":1400,"xt":1796286766868,"c":1796227068731,"u":1796286771042},
 {"id":"mx6bhdcm0wj5c","del":true,"u":1796287246257},
 {"id":"mx6bhdcmobl9y","k":"b","t":"mvy55crw4rjuf","text":"The average of first 91 even numbers is: (a) 92 (b) 90 (c) 91 (d) 93","o":[],"a":-1,"x":"","ans":"1","xh":1400,"xt":1796287154591,"c":1796227510486,"u":1796287159435},
@@ -6427,6 +6427,7 @@
 {"id":"mya973pcc3p4h","k":"a","t":"mvy55crw4rjuf","q":"mx6ayzm2349ph","ms":20946,"sel":-1,"ok":0,"ts":1798642319232,"u":1798642319232},
 {"id":"mya97ecxjwmw6","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whk0o136","ms":10258,"sel":-1,"ok":0,"ts":1798642333041,"u":1798642333041},
 {"id":"mya97zopgn2cm","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whke90pt","ms":24900,"sel":-1,"ok":0,"ts":1798642360682,"u":1798642360682},
-{"id":"mya98j96zkiwm","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkxwmxv","ms":20190,"sel":-1,"ok":0,"ts":1798642386042,"u":1798642386042}
+{"id":"mya98j96zkiwm","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkxwmxv","ms":20190,"sel":-1,"ok":0,"ts":1798642386042,"u":1798642386042},
+{"id":"mya99gmr290na","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkw7b3n","ms":40649,"sel":-1,"ok":0,"ts":1798642429299,"u":1798642429299}
 ]
 }
