@@ -1,13 +1,5 @@
-/* Revise service worker: network first, cached copy only when offline. Data (data/*) and the GitHub API are never cached.
-   Only caches starting with "revise-" are touched, so other apps on the same github.io domain are left alone. */
-const V='revise-v25';
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('revise-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method==='GET'&&u.hostname==='cdn.jsdelivr.net'&&u.pathname.includes('/katex@')){   // maths library: cache first, so formulas also render offline
-    e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r})));return}
-  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.includes('/data/'))return;
-  e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r})
-    .catch(()=>caches.match(e.request,{ignoreSearch:true})));
-});
+/* offline: own files network-first, libraries cache-first, GitHub API never cached */
+self.addEventListener('install',e=>e.waitUntil(caches.open('recall6').then(c=>c.addAll(['./','index.html','app.js','dash.js','deck.js','manifest.webmanifest','icon-32.png','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png']))));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.hostname=='api.github.com')return;
+ const net=()=>fetch(e.request).then(r=>{if(r.ok||r.type=='opaque'){const x=r.clone();caches.open('recall6').then(c=>c.put(e.request,x))}return r});
+ e.respondWith(u.origin==location.origin?net().catch(()=>caches.match(e.request,{ignoreSearch:true})):caches.match(e.request).then(h=>h||net()))});
