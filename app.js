@@ -53,12 +53,12 @@ async function importFile(file){
  const seen={},img=async src=>{let n=src;try{n=decodeURIComponent(src)}catch(e){}
   if(!(n in seen)){const z=n in media&&zip.file(String(media[n]));seen[n]=z?await shrink(zstd(await z.async('uint8array')),n):''}return seen[n]};
  const decks={};
- for(const[id,did,odid,ord,mid,flds]of q('select c.id,c.did,c.odid,c.ord,n.mid,n.flds from cards c join notes n on n.id=c.nid order by n.id,c.ord')){
+ for(const[id,did,odid,ord,mid,flds,tags]of q('select c.id,c.did,c.odid,c.ord,n.mid,n.flds,n.tags from cards c join notes n on n.id=c.nid order by n.id,c.ord')){
   const m=models[mid];if(!m)continue;
   const vals=flds.split('\x1f'),f=Object.fromEntries(m.f.map((n,i)=>[n,vals[i]||''])),t=m.t[ord]||m.t[0];
   const front=fill(t[0],f,ord,false),back=fill(t[1],f,ord,true,front);
   const d=names[odid||did]||file.name.replace(/\.\w+$/,'');
-  (decks[d]??=[]).push({i:String(id),q:await clean(front,img),a:await clean(back,img)});
+  (decks[d]??=[]).push({i:String(id),q:await clean(front,img),a:await clean(back,img),...(tags?.trim()?{t:tags.trim().split(/\s+/)}:{})});
  }
  sql.close();
  for(const[name,cards]of Object.entries(decks)){
@@ -79,7 +79,7 @@ async function load(){const recs=(await all('recs')).filter(r=>!r.del),of=k=>rec
  if(!session&&!location.hash)render()}
 const RV={uid:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),put:change,
  del:async ids=>{for(const id of[].concat(ids)){const r=await get('recs',id);if(r){await change({...r,del:true});await rm('cards',id)}}}};
-addEventListener('hashchange',()=>{find='';home()});
+addEventListener('hashchange',()=>{find='';wfilt='';home()});
 /* session: a rated card comes back after GAP other cards; Easy leaves the session */
 const GAP=[null,12,6,2],LABEL=['Easy','Medium','Hard','Hardest'],HUE=['#16803c','#2563eb','#c2610c','#c81e1e'];
 async function study(id,which){
