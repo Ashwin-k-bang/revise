@@ -6347,7 +6347,7 @@
 {"id":"my7lga30x7rlz","k":"b","t":"my7ldw5mdnk5n","text":"x, y and z are distinct prime numbers where x < y < z. If x + y + z = 70, then what is the value of z?\n(a) 31\n(b) 29\n(c) 43\n(d) 37","o":[],"a":-1,"x":"","ans":"(d) 37","xh":1400,"xt":1798612624453,"tg":["important"],"c":1798481504267,"u":1798612624453},
 {"id":"my7lghlpaatbt","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following pairs of numbers are relatively prime to each other?\n(a) (103, 113)\n(b) (51, 119)\n(c) (27, 51)\n(d) (98, 567)","o":[],"a":-1,"x":"","ans":"(a) (103, 113)","c":1798481514016,"u":1798481514013},
 {"id":"my7lghlpiifzr","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a pair of co-prime numbers?\n(a) 455, 49\n(b) 81, 16\n(c) 363, 77\n(d) 52, 24","o":[],"a":-1,"x":"","ans":"(b) 81, 16","c":1798481514017,"u":1798481514013},
-{"id":"my7lghlpsk35r","k":"b","t":"my7ldw5mdnk5n","text":"If the numbers q, q + 2 and q + 6 are all prime, then what can be value of 3q + 9 ?\n(a) Only 18\n(b) Only 42\n(c) Only 60\n(d) Both (b) & (c)","o":[],"a":-1,"x":"","ans":"(d) Both (b) & (c)","c":1798481514013,"u":1798481514013},
+{"id":"my7lghlpsk35r","k":"b","t":"my7ldw5mdnk5n","text":"If the numbers q, q + 2 and q + 6 are all prime, then what can be value of 3q + 9 ?\n(a) Only 18\n(b) Only 42\n(c) Only 60\n(d) Both (b) & (c)","o":[],"a":-1,"x":"","ans":"(d) Both (b) & (c)","xh":1400,"c":1798481514013,"u":1798613715473},
 {"id":"my7lghlptykrv","k":"b","t":"my7ldw5mdnk5n","text":"Two consecutive natural numbers are always.\n(a) Even numbers/सम संख्याएं\n(b) Co-prime numbers/सह-अभाज्य संख्याएं\n(c) Odd numbers/विषम संख्याएं\n(d) Prime numbers/अभाज्य संख्याएं","o":[],"a":-1,"x":"","ans":"(b) Co-prime numbers/सह-अभाज्य संख्याएं","c":1798481514014,"u":1798481514013},
 {"id":"my7lghlpv0ge2","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a pair of co-primes?\n(a) (198, 175)\n(b) (7, 35)\n(c) (217, 651)\n(d) (32, 62)","o":[],"a":-1,"x":"","ans":"(a) (198, 175)","c":1798481514015,"u":1798481514013},
 {"id":"my7lgqer2ls4v","k":"b","t":"my7ldw5mdnk5n","text":"Three numbers which are co-prime to each other are such that the product of the first two is 391 and that of the last two is 943. Find the middle number.\n(a) 19\n(b) 41\n(c) 17\n(d) 23","o":[],"a":-1,"x":"","ans":"(d) 23","c":1798481525427,"u":1798481525427},
@@ -6378,6 +6378,8 @@
 {"id":"my9riigftkznt","k":"a","t":"my7ldw5mdnk5n","q":"my7lga30x7rlz","ms":0,"sel":-1,"ok":0,"ts":1798612618479,"src":"sol","u":1798612618479},
 {"id":"my9rn3kt57obr","k":"a","t":"my7ldw5mdnk5n","q":"my7lga300lt6m","ms":0,"sel":-1,"ok":0,"ts":1798612832477,"src":"sol","u":1798612832477},
 {"id":"my9rvd69h96r4","k":"a","t":"my7ldw5mdnk5n","q":"my7lga30lp3m8","ms":0,"sel":-1,"ok":0,"ts":1798613218162,"src":"sol","u":1798613218162},
-{"id":"my9ry09cu0oi1","k":"a","t":"my7ldw5mdnk5n","q":"my7lga30bv07q","ms":0,"sel":-1,"ok":0,"ts":1798613341392,"src":"sol","u":1798613341392}
+{"id":"my9ry09cu0oi1","k":"a","t":"my7ldw5mdnk5n","q":"my7lga30bv07q","ms":0,"sel":-1,"ok":0,"ts":1798613341392,"src":"sol","u":1798613341392},
+{"id":"my9s60wnssv1t","k":"a","t":"my7ldw5mdnk5n","q":"my7lghlpsk35r","ms":0,"sel":-1,"ok":0,"ts":1798613715479,"src":"sol","u":1798613715479},
+{"id":"my9s6b5exyj5a","k":"n","t":"my7ldw5mdnk5n","h":1400,"c":1798613728754,"u":1798613812041}
 ]
 }
