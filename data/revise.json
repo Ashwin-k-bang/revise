@@ -6356,7 +6356,7 @@
 {"id":"my7lgqerp7pow","k":"b","t":"my7ldw5mdnk5n","text":"Four Prime numbers are taken in ascending order. The product of first three is 385 and of last three is 1001. Find the smallest prime no.\n(a) 5\n(b) 7\n(c) 11\n(d) 17","o":[],"a":-1,"x":"","ans":"(a) 5","xh":1400,"tg":["important"],"c":1798481525428,"u":1798615078558},
 {"id":"my7lh0fi11qzo","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is the smallest composite number?\n(a) 3\n(b) 4\n(c) 2\n(d) 1","o":[],"a":-1,"x":"","ans":"(b) 4","c":1798481538415,"u":1798481538414},
 {"id":"my7lh0fi1v2ty","k":"b","t":"my7ldw5mdnk5n","text":"Which one of the following is not correct?\n(a) 1 is neither prime nor composite.\n(b) 0 is neither positive nor negative.\n(c) If p × q is even, then p and q are always even.\n(d) $\\sqrt{2}$ is an irrational number","o":[],"a":-1,"x":"","ans":"(c) If p × q is even, then p and q are always even.","c":1798481538418,"u":1798481538414},
-{"id":"my7lh0fi8x7mm","k":"b","t":"my7ldw5mdnk5n","text":"Let 'a' and 'b' be two numbers such that a and (b - a) are co-primes and b and (b + a) are co-primes, respectively. Which of the followings is true?\n(a) b is prime\n(b) a and b are co-prime\n(c) a is prime\n(d) a and b are not co-prime","o":[],"a":-1,"x":"","ans":"(b) a and b are co-prime","c":1798481538414,"u":1798481538414},
+{"id":"my7lh0fi8x7mm","k":"b","t":"my7ldw5mdnk5n","text":"Let 'a' and 'b' be two numbers such that a and (b - a) are co-primes and b and (b + a) are co-primes, respectively. Which of the followings is true?\n(a) b is prime\n(b) a and b are co-prime\n(c) a is prime\n(d) a and b are not co-prime","o":[],"a":-1,"x":"","ans":"(b) a and b are co-prime","xh":1400,"tg":["important"],"c":1798481538414,"u":1798622450600},
 {"id":"my7lh0fia1b9y","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is a composite number?\n(a) 311\n(b) 401\n(c) 351\n(d) 421","o":[],"a":-1,"x":"","ans":"(c) 351","c":1798481538416,"u":1798481538414},
 {"id":"my7lh0fiaz7mc","k":"b","t":"my7ldw5mdnk5n","text":"Consider the following statements.\nI. To obtain prime numbers less than 121 we have to reject all the multiples of 2, 3, 5 and 7.\nII. Every composite number less than 121 is divisible by prime number less than 11.\nWhich of the statements given above is/are.\n(a) Only I\n(b) Only II\n(c) Both I and II\n(d) Neither I nor II","o":[],"a":-1,"x":"","ans":"(a) Only I","c":1798481538417,"u":1798481538414},
 {"id":"my7lkogsaa2bt","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798481709532,"u":1798556945927},
@@ -6383,6 +6383,7 @@
 {"id":"my9s6b5exyj5a","k":"n","t":"my7ldw5mdnk5n","h":2100,"c":1798613728754,"u":1798614071488},
 {"id":"my9stc3lt22qr","k":"a","t":"my7ldw5mdnk5n","q":"my7lgqer2ls4v","ms":0,"sel":-1,"ok":0,"ts":1798614803073,"src":"sol","u":1798614803073},
 {"id":"my9sz8o2k8zt6","k":"a","t":"my7ldw5mdnk5n","q":"my7lgqerp7pow","ms":0,"sel":-1,"ok":0,"ts":1798615078562,"src":"sol","u":1798615078562},
-{"id":"my9x8u5q59suy","k":"a","t":"my7ldw5mdnk5n","q":"my7lgqer6d0zk","ms":0,"sel":-1,"ok":0,"ts":1798622244782,"src":"sol","u":1798622244782}
+{"id":"my9x8u5q59suy","k":"a","t":"my7ldw5mdnk5n","q":"my7lgqer6d0zk","ms":0,"sel":-1,"ok":0,"ts":1798622244782,"src":"sol","u":1798622244782},
+{"id":"my9xd8z0yvrb6","k":"a","t":"my7ldw5mdnk5n","q":"my7lh0fi8x7mm","ms":0,"sel":-1,"ok":0,"ts":1798622450604,"src":"sol","u":1798622450604}
 ]
 }
