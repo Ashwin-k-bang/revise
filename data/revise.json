@@ -6337,7 +6337,7 @@
 {"id":"my7lfuj8gzrky","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the first 10 prime numbers is:\n(a) 129\n(b) 130\n(c) 131\n(d) 133","o":[],"a":-1,"x":"","ans":"(a) 129","tg":["important"],"c":1798481484116,"u":1798560163834},
 {"id":"my7lg2ei1mk95","k":"b","t":"my7ldw5mdnk5n","text":"A prime number contains the digit X at unit's place. How many such digits of X are possible ?\n(a) 3\n(b) 4\n(c) 5\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 4","c":1798481494317,"u":1798481494314},
 {"id":"my7lg2ei6rrn3","k":"b","t":"my7ldw5mdnk5n","text":"The sum of 3 prime numbers is 100. One number is greater than another number by 36. Find the largest number.\n(a) 61\n(b) 67\n(c) 59\n(d) 71","o":[],"a":-1,"x":"","ans":"(b) 67","c":1798481494318,"u":1798481494314},
-{"id":"my7lg2ei7sre7","k":"b","t":"my7ldw5mdnk5n","text":"Find the no. of prime numbers falling between 466 and 476, including these two numbers.\n(a) 2\n(b) 1\n(c) 5\n(d) 3","o":[],"a":-1,"x":"","ans":"(b) 1","c":1798481494315,"u":1798481494314},
+{"id":"my7lg2ei7sre7","k":"b","t":"my7ldw5mdnk5n","text":"Find the no. of prime numbers falling between 466 and 476, including these two numbers.\n(a) 2\n(b) 1\n(c) 5\n(d) 3","o":[],"a":-1,"x":"","ans":"(b) 1","xh":1400,"xt":1798611424348,"tg":["important"],"c":1798481494315,"u":1798611424348},
 {"id":"my7lg2eibqp7t","k":"b","t":"my7ldw5mdnk5n","text":"Find the total prime numbers between 146 and 196.\n(a) 13\n(b) 11\n(c) 12\n(d) 10","o":[],"a":-1,"x":"","ans":"(d) 10","xh":1400,"xt":1798611126123,"tg":["important"],"c":1798481494314,"u":1798611126123},
 {"id":"my7lg2einbmdq","k":"b","t":"my7ldw5mdnk5n","text":"Let N be a three digit positive integer such that the unit digit of N is prime and the product of all the digits of N is also prime. The number of possible values of N is:\n(a) 12\n(b) 3\n(c) 4\n(d) 8","o":[],"a":-1,"x":"","ans":"(c) 4","c":1798481494316,"u":1798481494314},
 {"id":"my7lga300lt6m","k":"b","t":"my7ldw5mdnk5n","text":"x, y and z are prime numbers such that x + y + z = 38. What is the maximum value of x?\n(a) 19\n(b) 23\n(c) 31\n(d) 29","o":[],"a":-1,"x":"","ans":"(c) 31","c":1798481504268,"u":1798481504268},
@@ -6370,6 +6370,7 @@
 {"id":"my8xy9uk66qrh","k":"a","t":"my7ldw5mdnk5n","q":"my8xo5r9golnb","ms":0,"sel":-1,"ok":0,"ts":1798562965340,"src":"sol","u":1798562965340},
 {"id":"my8y7lmlfhy0g","k":"a","t":"my7ldw5mdnk5n","q":"my8we2h2vbyo5","ms":0,"sel":-1,"ok":0,"ts":1798563400509,"src":"sol","u":1798563400509},
 {"id":"my8y9d2yyy79v","k":"a","t":"my7ldw5mdnk5n","q":"my8we2h2w5u6d","ms":0,"sel":-1,"ok":0,"ts":1798563482746,"src":"sol","u":1798563482746},
-{"id":"my9qmgt3lkvjy","k":"a","t":"my7ldw5mdnk5n","q":"my7lg2eibqp7t","ms":0,"sel":-1,"ok":0,"ts":1798611123351,"src":"sol","u":1798611123351}
+{"id":"my9qmgt3lkvjy","k":"a","t":"my7ldw5mdnk5n","q":"my7lg2eibqp7t","ms":0,"sel":-1,"ok":0,"ts":1798611123351,"src":"sol","u":1798611123351},
+{"id":"my9qsc4maqgiw","k":"a","t":"my7ldw5mdnk5n","q":"my7lg2ei7sre7","ms":0,"sel":-1,"ok":0,"ts":1798611397223,"src":"sol","u":1798611397223}
 ]
 }
