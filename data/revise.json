@@ -648,7 +648,7 @@
 {"id":"mx6b7whkw7b3n","k":"b","t":"mvy55crw4rjuf","text":"The average of the squares of the first 47 natural numbers is:\n\n(a) 760  (b) 761  (c) 759  (d) 762","o":[],"a":-1,"x":"","xh":1400,"xt":1796286854214,"tg":["time"],"c":1796227068732,"u":1798642429302},
 {"id":"mx6b7whkxwmxv","k":"b","t":"mvy55crw4rjuf","text":"The average of the first 14 whole numbers is:\n\n(a) 6.5  (b) 7.5  (c) 7  (d) 5.5","o":[],"a":-1,"x":"","xh":1400,"xt":1796286766868,"c":1796227068731,"u":1796286771042},
 {"id":"mx6bhdcm0wj5c","del":true,"u":1796287246257},
-{"id":"mx6bhdcmobl9y","k":"b","t":"mvy55crw4rjuf","text":"The average of first 91 even numbers is: (a) 92 (b) 90 (c) 91 (d) 93","o":[],"a":-1,"x":"","ans":"1","xh":1400,"xt":1796287154591,"c":1796227510486,"u":1796287159435},
+{"id":"mx6bhdcmobl9y","k":"b","t":"mvy55crw4rjuf","text":"The average of first 91 even numbers is: (a) 92 (b) 90 (c) 91 (d) 93","o":[],"a":-1,"x":"","ans":"1","xh":1400,"xt":1796287154591,"tg":["mastered"],"c":1796227510486,"u":1798642519934},
 {"id":"mx6bhdcmt22e6","k":"b","t":"mvy55crw4rjuf","text":"The average of first 120 odd natural numbers is: (a) 120 (b) 119.5 (c) 120.5 (d) 121","o":[],"a":-1,"x":"","ans":"1","xh":1400,"xt":1796287199364,"c":1796227510487,"u":1796287205882},
 {"id":"mx6box5y529ob","k":"b","t":"mvy55crw4rjuf","text":"If the average of 6 consecutive odd numbers is 30, the difference between the largest and the smallest numbers is: (a) 15 (b) 16 (c) 10 (d) 18","o":[],"a":-1,"x":"","xh":1400,"xt":1796288376302,"c":1796227862759,"u":1796288378372},
 {"id":"mx6box5yg4xmf","k":"b","t":"mvy55crw4rjuf","text":"The average age of 10 students and their class teacher is 17 years. If the age of the class teacher is excluded, the average age of the 10 students is reduced by 2 years. What is the age of the class teacher? (a) 38 years (b) 36 years (c) 37 years (d) 35 years","o":[],"a":-1,"x":"","ans":"3","xh":1400,"xt":1796289481462,"c":1796227862762,"u":1796289486272},
@@ -6429,6 +6429,7 @@
 {"id":"mya97zopgn2cm","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whke90pt","ms":24900,"sel":-1,"ok":0,"ts":1798642360682,"u":1798642360682},
 {"id":"mya98j96zkiwm","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkxwmxv","ms":20190,"sel":-1,"ok":0,"ts":1798642386042,"u":1798642386042},
 {"id":"mya99gmr290na","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkw7b3n","ms":40649,"sel":-1,"ok":0,"ts":1798642429299,"u":1798642429299},
-{"id":"mya9avojzv9y1","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkv63b2","ms":63380,"sel":-1,"ok":0,"ts":1798642495459,"u":1798642495459}
+{"id":"mya9avojzv9y1","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whkv63b2","ms":63380,"sel":-1,"ok":0,"ts":1798642495459,"u":1798642495459},
+{"id":"mya9bekb4mw2z","k":"a","t":"mvy55crw4rjuf","q":"mx6bhdcmobl9y","ms":17534,"sel":-1,"ok":0,"ts":1798642519931,"u":1798642519931}
 ]
 }
