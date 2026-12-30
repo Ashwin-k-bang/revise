@@ -641,7 +641,7 @@
 {"id":"mx69yas9wrzzn","k":"b","t":"mvy55crw4rjuf","text":"The weights (in kg) of 9 members of a school cricket team are 50, 63, x, 62, 64, 48, 51, 55, 48. If the mean weight is 56 kg, then the value of x is ______.\n\n(a) 48 (b) 63 (c) 64 (d) 57","o":[],"a":-1,"x":"","ans":"63","xh":1400,"xt":1796277544702,"tg":["time"],"c":1796224941088,"u":1797779023029},
 {"id":"mx69yas9yk8qa","k":"b","t":"mvy55crw4rjuf","text":"The average score of a batsman in twenty matches is 15 and in twenty-five other matches is 24. Find the average score in all the forty-five matches.\n\n(a) 21 (b) 20 (c) 19.5 (d) 22","o":[],"a":-1,"x":"","ans":"20","xh":1400,"xt":1796275052005,"tg":["time"],"c":1796224941083,"u":1797778132811},
 {"id":"mx6ayzm2349ph","k":"b","t":"mvy55crw4rjuf","text":"The average of 50 numbers is 23. If each number is multiplied by 13, then the new average is:\n(a) 299 (b) 88 (c) 219 (d) 650","o":[],"a":-1,"x":"","xh":1400,"xt":1796278389559,"c":1796226652874,"u":1796278390971},
-{"id":"mx6b7whk0o136","k":"b","t":"mvy55crw4rjuf","text":"If the average of 50 numbers N1, N2 ____ N50 is M. Then the average of the numbers N1-100, N2-100 ____ N50-100 will be:\n\n(a) 50 M  (b) 100 M  (c) M − 50  (d) M − 100","o":[],"a":-1,"x":"","xh":1400,"xt":1796278637662,"c":1796227068728,"u":1796278639782},
+{"id":"mx6b7whk0o136","k":"b","t":"mvy55crw4rjuf","text":"If the average of 50 numbers N1, N2 ____ N50 is M. Then the average of the numbers N1-100, N2-100 ____ N50-100 will be:\n\n(a) 50 M  (b) 100 M  (c) M − 50  (d) M − 100","o":[],"a":-1,"x":"","xh":1400,"xt":1796278637662,"tg":["mastered"],"c":1796227068728,"u":1798642333045},
 {"id":"mx6b7whk7f1ia","k":"b","t":"mvy55crw4rjuf","text":"The average of 'n' numbers is 45. If 60% of the numbers are increased by 5 each and the remaining numbers are decreased by 10 each, then what is the average of the numbers so obtained?\n\n(a) 42  (b) 43  (c) 46  (d) 44","o":[],"a":-1,"x":"","c":1796227068729,"u":1796227068731},
 {"id":"mx6b7whke90pt","k":"b","t":"mvy55crw4rjuf","text":"Find the average of the first 125 natural numbers.\n\n(a) 62.5  (b) 63  (c) 62  (d) 63.5","o":[],"a":-1,"x":"","xh":1400,"xt":1796286725798,"c":1796227068730,"u":1796286727408},
 {"id":"mx6b7whkv63b2","k":"b","t":"mvy55crw4rjuf","text":"Find the average of the cubes of the first 49 positive integers.\n\n(a) 30625  (b) 1225  (c) 30125  (d) 6235","o":[],"a":-1,"x":"","ans":"1","xh":1400,"xt":1796287064377,"c":1796227068733,"u":1796287072158},
@@ -6424,6 +6424,7 @@
 {"id":"mya92t3gs6z8d","k":"a","t":"mvy55crw4rjuf","q":"mx69yas9pitf0","ms":51121,"sel":-1,"ok":0,"ts":1798642118860,"u":1798642118860},
 {"id":"mya95stzm2ggl","k":"a","t":"mvy55crw4rjuf","q":"mx69yas9pitf0","ms":65697,"sel":-1,"ok":0,"ts":1798642258487,"u":1798642258487},
 {"id":"mya96kow6q54a","k":"a","t":"mvy55crw4rjuf","q":"mx69yas9vvhfu","ms":11394,"sel":-1,"ok":0,"ts":1798642294592,"u":1798642294592},
-{"id":"mya973pcc3p4h","k":"a","t":"mvy55crw4rjuf","q":"mx6ayzm2349ph","ms":20946,"sel":-1,"ok":0,"ts":1798642319232,"u":1798642319232}
+{"id":"mya973pcc3p4h","k":"a","t":"mvy55crw4rjuf","q":"mx6ayzm2349ph","ms":20946,"sel":-1,"ok":0,"ts":1798642319232,"u":1798642319232},
+{"id":"mya97ecxjwmw6","k":"a","t":"mvy55crw4rjuf","q":"mx6b7whk0o136","ms":10258,"sel":-1,"ok":0,"ts":1798642333041,"u":1798642333041}
 ]
 }
