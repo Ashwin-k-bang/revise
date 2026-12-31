@@ -6338,7 +6338,7 @@
 {"id":"my7lg2ei1mk95","k":"b","t":"my7ldw5mdnk5n","text":"A prime number contains the digit X at unit's place. How many such digits of X are possible ?\n(a) 3\n(b) 4\n(c) 5\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 4","xh":1400,"xt":1798611834667,"c":1798481494317,"u":1798611834667},
 {"id":"my7lg2ei6rrn3","k":"b","t":"my7ldw5mdnk5n","text":"The sum of 3 prime numbers is 100. One number is greater than another number by 36. Find the largest number.\n(a) 61\n(b) 67\n(c) 59\n(d) 71","o":[],"a":-1,"x":"","ans":"(b) 67","xh":2100,"xt":1798612282431,"tg":["important"],"c":1798481494318,"u":1798612329334},
 {"id":"my7lg2ei7sre7","k":"b","t":"my7ldw5mdnk5n","text":"Find the no. of prime numbers falling between 466 and 476, including these two numbers.\n(a) 2\n(b) 1\n(c) 5\n(d) 3","o":[],"a":-1,"x":"","ans":"(b) 1","xh":1400,"xt":1798611424348,"tg":["important"],"c":1798481494315,"u":1798611424348},
-{"id":"my7lg2eibqp7t","k":"b","t":"my7ldw5mdnk5n","text":"Find the total prime numbers between 146 and 196.\n(a) 13\n(b) 11\n(c) 12\n(d) 10","o":[],"a":-1,"x":"","ans":"(d) 10","xh":1400,"xt":1798611126123,"tg":["important"],"c":1798481494314,"u":1798611126123},
+{"id":"my7lg2eibqp7t","k":"b","t":"my7ldw5mdnk5n","text":"Find the total prime numbers between 146 and 196.\n(a) 13\n(b) 11\n(c) 12\n(d) 10","o":[],"a":-1,"x":"","ans":"(d) 10","xh":1400,"xt":1798611126123,"tg":["doubt","important"],"c":1798481494314,"u":1798703165074},
 {"id":"my7lg2einbmdq","k":"b","t":"my7ldw5mdnk5n","text":"Let N be a three digit positive integer such that the unit digit of N is prime and the product of all the digits of N is also prime. The number of possible values of N is:\n(a) 12\n(b) 3\n(c) 4\n(d) 8","o":[],"a":-1,"x":"","ans":"(c) 4","xh":1400,"tg":["time","important"],"c":1798481494316,"u":1798702597930},
 {"id":"my7lga300lt6m","k":"b","t":"my7ldw5mdnk5n","text":"x, y and z are prime numbers such that x + y + z = 38. What is the maximum value of x?\n(a) 19\n(b) 23\n(c) 31\n(d) 29","o":[],"a":-1,"x":"","ans":"(c) 31","xh":1400,"xt":1798612836237,"c":1798481504268,"u":1798612836237},
 {"id":"my7lga30bv07q","k":"b","t":"my7ldw5mdnk5n","text":"If x, x + 1, x + 3 are prime number find the value of x.\n(a) 2\n(b) 1\n(c) 3\n(d) 4","o":[],"a":-1,"x":"","ans":"(a) 2","xh":1400,"c":1798481504270,"u":1798613341388},
@@ -6465,6 +6465,7 @@
 {"id":"myb9683ygz70j","k":"a","t":"my7ldw5mdnk5n","q":"my7lga30lp3m8","ms":84336,"sel":-1,"ok":0,"ts":1798702744462,"u":1798702744462},
 {"id":"myb97ylcmmft6","k":"a","t":"my7ldw5mdnk5n","q":"my7lgqerp7pow","ms":69751,"sel":-1,"ok":0,"ts":1798702825440,"u":1798702825440},
 {"id":"myb9azutrxsa7","k":"a","t":"my7ldw5mdnk5n","q":"my8we2h2vbyo5","ms":138872,"sel":-1,"ok":0,"ts":1798702967045,"u":1798702967045},
-{"id":"myb9ew7mizfxc","k":"a","t":"my7ldw5mdnk5n","q":"my8xo5r9golnb","ms":132747,"sel":-1,"ok":0,"ts":1798703148946,"u":1798703148946}
+{"id":"myb9ew7mizfxc","k":"a","t":"my7ldw5mdnk5n","q":"my8xo5r9golnb","ms":132747,"sel":-1,"ok":0,"ts":1798703148946,"u":1798703148946},
+{"id":"myb9f8nhtot69","k":"a","t":"my7ldw5mdnk5n","q":"my7lg2eibqp7t","ms":4356,"sel":-1,"ok":0,"ts":1798703165069,"u":1798703165069}
 ]
 }
