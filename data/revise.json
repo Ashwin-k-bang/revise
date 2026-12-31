@@ -6400,7 +6400,7 @@
 {"id":"my9zrmkhmk0h7","k":"b","t":"my7ldw5mdnk5n","text":"If the 8-digit number 123456xy is divisible by 8, then the total possible pairs of (x,y) are:\n(a) 8\n(b) 13\n(c) 10\n(d) 11","o":[],"a":-1,"x":"","ans":"(b) 13","xh":2100,"xt":1798627769448,"tg":["time","doubt","important"],"c":1798626480645,"u":1798704329476},
 {"id":"my9zrmkhomqvv","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 64?\n(a) 5129\n(b) 4797\n(c) 5760\n(d) 5327","o":[],"a":-1,"x":"","ans":"(c) 5760","c":1798626480648,"u":1798626480641},
 {"id":"my9zrmkhpl6bq","k":"b","t":"my7ldw5mdnk5n","text":"Find the sum of possible values of N which should replace N in the 11-digit number 886634702N2 to make the number divisible by 4.\n(a) 24\n(b) 25\n(c) 22\n(d) 23","o":[],"a":-1,"x":"","ans":"(b) 25","xh":1400,"xt":1798626963789,"tg":["important"],"c":1798626480643,"u":1798627293749},
-{"id":"my9zrmkhql2sj","k":"b","t":"my7ldw5mdnk5n","text":"If the eight-digit number 32043p88 is divisible by 4, then the maximum value of p is:\n(a) 7\n(b) 5\n(c) 4\n(d) 9","o":[],"a":-1,"x":"","ans":"(d) 9","xh":1400,"xt":1798626694465,"c":1798626480642,"u":1798626694465},
+{"id":"my9zrmkhql2sj","k":"b","t":"my7ldw5mdnk5n","text":"If the eight-digit number 32043p88 is divisible by 4, then the maximum value of p is:\n(a) 7\n(b) 5\n(c) 4\n(d) 9","o":[],"a":-1,"x":"","ans":"(d) 9","xh":1400,"xt":1798626694465,"tg":["mastered"],"c":1798626480642,"u":1798705150784},
 {"id":"my9zrz311873e","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 41?\n(a) 7397665\n(b) 7575438\n(c) 7497194\n(d) 7132975","o":[],"a":-1,"x":"","ans":"(d) 7132975","c":1798626496866,"u":1798626496861},
 {"id":"my9zrz3136h4o","k":"b","t":"my7ldw5mdnk5n","text":"If the number 413283P759387 is divisible by 13, then what is the value of P?\n(a) 3\n(b) 6\n(c) 7\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","c":1798626496865,"u":1798626496861},
 {"id":"my9zrz31424s7","k":"b","t":"my7ldw5mdnk5n","text":"If the 6-digit number N23M40 is divisible by 11, then which of the options below can give a possible correct relation between M and N?\n(a) M – N = 5\n(b) M + N = - 5\n(c) M = N\n(d) M – N = 1","o":[],"a":-1,"x":"","ans":"(a) M – N = 5","c":1798626496863,"u":1798626496861},
@@ -6500,6 +6500,7 @@
 {"id":"mybak1xohz5iv","k":"a","t":"my7ldw5mdnk5n","q":"my7lg2ei1mk95","ms":25768,"sel":-1,"ok":0,"ts":1798705069260,"u":1798705069260},
 {"id":"mybakj6fqa19l","k":"a","t":"my7ldw5mdnk5n","q":"my7lga300lt6m","ms":18408,"sel":-1,"ok":0,"ts":1798705091607,"u":1798705091607},
 {"id":"mybakyz4thq8z","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh0qunn","ms":12579,"sel":-1,"ok":0,"ts":1798705112080,"u":1798705112080},
-{"id":"mybalb1nmagpe","k":"a","t":"my7ldw5mdnk5n","q":"my7le591ra0d6","ms":6491,"sel":-1,"ok":0,"ts":1798705127723,"u":1798705127723}
+{"id":"mybalb1nmagpe","k":"a","t":"my7ldw5mdnk5n","q":"my7le591ra0d6","ms":6491,"sel":-1,"ok":0,"ts":1798705127723,"u":1798705127723},
+{"id":"mybalsshb5kdn","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkhql2sj","ms":13905,"sel":-1,"ok":0,"ts":1798705150721,"u":1798705150721}
 ]
 }
