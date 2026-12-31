@@ -6402,7 +6402,7 @@
 {"id":"my9zrmkhpl6bq","k":"b","t":"my7ldw5mdnk5n","text":"Find the sum of possible values of N which should replace N in the 11-digit number 886634702N2 to make the number divisible by 4.\n(a) 24\n(b) 25\n(c) 22\n(d) 23","o":[],"a":-1,"x":"","ans":"(b) 25","xh":1400,"xt":1798626963789,"tg":["important"],"c":1798626480643,"u":1798627293749},
 {"id":"my9zrmkhql2sj","k":"b","t":"my7ldw5mdnk5n","text":"If the eight-digit number 32043p88 is divisible by 4, then the maximum value of p is:\n(a) 7\n(b) 5\n(c) 4\n(d) 9","o":[],"a":-1,"x":"","ans":"(d) 9","xh":1400,"xt":1798626694465,"tg":["mastered"],"c":1798626480642,"u":1798705150784},
 {"id":"my9zrz311873e","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 41?\n(a) 7397665\n(b) 7575438\n(c) 7497194\n(d) 7132975","o":[],"a":-1,"x":"","ans":"(d) 7132975","c":1798626496866,"u":1798626496861},
-{"id":"my9zrz3136h4o","k":"b","t":"my7ldw5mdnk5n","text":"If the number 413283P759387 is divisible by 13, then what is the value of P?\n(a) 3\n(b) 6\n(c) 7\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","c":1798626496865,"u":1798626496861},
+{"id":"my9zrz3136h4o","k":"b","t":"my7ldw5mdnk5n","text":"If the number 413283P759387 is divisible by 13, then what is the value of P?\n(a) 3\n(b) 6\n(c) 7\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","xh":2100,"tg":["important"],"c":1798626496865,"u":1798720598139},
 {"id":"my9zrz31424s7","k":"b","t":"my7ldw5mdnk5n","text":"If the 6-digit number N23M40 is divisible by 11, then which of the options below can give a possible correct relation between M and N?\n(a) M – N = 5\n(b) M + N = - 5\n(c) M = N\n(d) M – N = 1","o":[],"a":-1,"x":"","ans":"(a) M – N = 5","xh":1400,"tg":["important"],"c":1798626496863,"u":1798719793953},
 {"id":"my9zrz314dc0l","k":"b","t":"my7ldw5mdnk5n","text":"The number 823p2q is exactly divisible by 7, 11 and 13. What is the value of (p-q)?\n(a) 8\n(b) 3\n(c) 5\n(d) 11","o":[],"a":-1,"x":"","ans":"(c) 5","c":1798626496868,"u":1798626496861},
 {"id":"my9zrz3157d1k","k":"b","t":"my7ldw5mdnk5n","text":"If the 5-digit number 535ab is divisible by 3, 7 and 11, then what is the value of (a² – b² + ab) ?\n(a) 95\n(b) 83\n(c) 89\n(d) 77","o":[],"a":-1,"x":"","ans":"(a) 95","c":1798626496867,"u":1798626496861},
@@ -6538,7 +6538,7 @@
 {"id":"mybg21bsadp15","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkhdn755","ms":0,"sel":-1,"ok":0,"ts":1798714306360,"src":"sol","u":1798714306360},
 {"id":"mybg8soy8ev3t","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh55jp2","ms":0,"sel":-1,"ok":0,"ts":1798714621762,"src":"sol","u":1798714621762},
 {"id":"mybhexqkn6tux","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31rlwil","ms":0,"sel":-1,"ok":0,"ts":1798716587852,"src":"sol","u":1798716587852},
-{"id":"mybhl8yrqu759","k":"n","t":"my7ldw5mdnk5n","h":7000,"c":1798716882339,"u":1798719897771},
+{"id":"mybhl8yrqu759","k":"n","t":"my7ldw5mdnk5n","h":7000,"c":1798716882339,"u":1798720621188},
 {"id":"mybivz030bn0t","k":"b","t":"my7ldw5mdnk5n","text":"The number nearest to 7658 and exactly divisible by 45 is:\n(a) 7645\n(b) 7660\n(c) 7640\n(d) 7650","o":[],"a":-1,"x":"","ans":"(d) 7650","c":1798719062473,"u":1798719062259},
 {"id":"mybivz030cyri","k":"b","t":"my7ldw5mdnk5n","text":"The six-digit number N= 4a6b9c is divisible by 99, then the maximum sum of the digits of N is:\n(a) 18\n(b) 36\n(c) 45\n(d) 27","o":[],"a":-1,"x":"","ans":"(d) 27","c":1798719062534,"u":1798719062259},
 {"id":"mybivz030gala","k":"b","t":"my7ldw5mdnk5n","text":"Let $x =(633)^{24} -(277)^{38} +(266)^{54}$. What is the unit digit of x?\n(a) 7\n(b) 6\n(c) 4\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","c":1798719062312,"u":1798719062259},
@@ -6827,6 +6827,7 @@
 {"id":"mybivz03zyvxv","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a perfect square and an Integer?\n(SSC CGL 21/09/2025(Shift 1))\n(a) Square root of 7\n(b) Square root of 16\n(c) 4.3\n(d) 5.4","o":[],"a":-1,"x":"","ans":"(b) Square root of 16","c":1798719062337,"u":1798719062259},
 {"id":"mybj427gfhlbo","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz318h8h5","ms":0,"sel":-1,"ok":0,"ts":1798719439660,"src":"sol","u":1798719439660},
 {"id":"mybjbnl2ed3jw","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31424s7","ms":0,"sel":-1,"ok":0,"ts":1798719793958,"src":"sol","u":1798719793958},
-{"id":"mybji2xej4lf4","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31qq825","ms":0,"sel":-1,"ok":0,"ts":1798720093778,"src":"sol","u":1798720093778}
+{"id":"mybji2xej4lf4","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31qq825","ms":0,"sel":-1,"ok":0,"ts":1798720093778,"src":"sol","u":1798720093778},
+{"id":"mybjsw3kb0mbn","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz3136h4o","ms":0,"sel":-1,"ok":0,"ts":1798720598144,"src":"sol","u":1798720598144}
 ]
 }
