@@ -6305,7 +6305,7 @@
 {"id":"my7lee2e9rzds","k":"b","t":"my7ldw5mdnk5n","text":"Which set includes numbers like –5,0 and 6?\n(a) Natural number/प्राकृतिक संख्याएँ\n(b) Integers/पूर्णांक\n(c) Irrational numbers/अपरिमेय संख्याएँ\n(d) Whole numbers/पूर्ण संख्याएँ","o":[],"a":-1,"x":"","ans":"(b) Integers/पूर्णांक","tg":["mastered"],"c":1798481416118,"u":1798705328588},
 {"id":"my7lee2efos2f","k":"b","t":"my7ldw5mdnk5n","text":"Which set does NOT contain negative numbers?\n(a) Integers/पूर्णांक\n(b) Natural numbers/प्राकृतिक संख्याएँ\n(c) Rational numbers/परिमेय संख्याएँ\n(d) Real numbers/वास्तविक संख्याएँ","o":[],"a":-1,"x":"","ans":"(b) Natural numbers/प्राकृतिक संख्याएँ","tg":["mastered"],"c":1798481416119,"u":1798705347775},
 {"id":"my7lee2eghjil","k":"b","t":"my7ldw5mdnk5n","text":"Which of these is both an integer and a whole number?\n(a) – 4\n(b) 0\n(c) 3.5\n(d) $\\frac{1}{2}$","o":[],"a":-1,"x":"","ans":"(b) 0","tg":["mastered"],"c":1798481416121,"u":1798705375140},
-{"id":"my7lee2egvh5b","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a non-zero number that belongs to every set: Whole, Integer, Rational, and Real?\n(a) 1\n(b) 0\n(c) –1\n(d) √2","o":[],"a":-1,"x":"","ans":"(a) 1","c":1798481416122,"u":1798481416118},
+{"id":"my7lee2egvh5b","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a non-zero number that belongs to every set: Whole, Integer, Rational, and Real?\n(a) 1\n(b) 0\n(c) –1\n(d) √2","o":[],"a":-1,"x":"","ans":"(a) 1","tg":["mastered"],"c":1798481416122,"u":1798705792806},
 {"id":"my7lee2ekkk26","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is both rational and an integer?\n(a) 1/2\n(b) 3\n(c) √2\n(d) π","o":[],"a":-1,"x":"","ans":"(b) 3","tg":["mastered"],"c":1798481416120,"u":1798705363073},
 {"id":"my7lent52agck","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is an irrational number?\n(a) $\\sqrt{3} \\times \\sqrt{27}$\n(b) $4\\sqrt{4}$\n(c) $\\sqrt{169} - \\sqrt{196}$\n(d) $\\sqrt{9} + \\sqrt{7}$","o":[],"a":-1,"x":"","ans":"(d) $\\sqrt{9} + \\sqrt{7}$","tg":["important","mastered"],"c":1798481428745,"u":1798704364806},
 {"id":"my7lent52l92n","k":"b","t":"my7ldw5mdnk5n","text":"Which of these number is neither rational nor integer?\n(a) 4\n(b) 1.5\n(c) $\\sqrt{2}$\n(d) 7","o":[],"a":-1,"x":"","ans":"(c) $\\sqrt{2}$","c":1798481428746,"u":1798481428745},
@@ -6509,6 +6509,7 @@
 {"id":"mybapm14an2yd","k":"a","t":"my7ldw5mdnk5n","q":"my7lee2e9rzds","ms":9537,"sel":-1,"ok":0,"ts":1798705328584,"u":1798705328584},
 {"id":"mybaq0u0u773k","k":"a","t":"my7ldw5mdnk5n","q":"my7lee2efos2f","ms":13346,"sel":-1,"ok":0,"ts":1798705347768,"u":1798705347768},
 {"id":"mybaqcmzmlvio","k":"a","t":"my7ldw5mdnk5n","q":"my7lee2ekkk26","ms":11414,"sel":-1,"ok":0,"ts":1798705363067,"u":1798705363067},
-{"id":"mybaqly7ownav","k":"a","t":"my7ldw5mdnk5n","q":"my7lee2eghjil","ms":9425,"sel":-1,"ok":0,"ts":1798705375135,"u":1798705375135}
+{"id":"mybaqly7ownav","k":"a","t":"my7ldw5mdnk5n","q":"my7lee2eghjil","ms":9425,"sel":-1,"ok":0,"ts":1798705375135,"u":1798705375135},
+{"id":"mybazk7zfapdv","k":"a","t":"my7ldw5mdnk5n","q":"my7lee2egvh5b","ms":11128,"sel":-1,"ok":0,"ts":1798705792799,"u":1798705792799}
 ]
 }
