@@ -6324,7 +6324,7 @@
 {"id":"my7lf3otp8x0q","k":"b","t":"my7ldw5mdnk5n","text":"Which one of the following is TRUE about repeating decimals?\n(a) Always irrational/हमेशा अपरिमेय\n(b) Never rational/कभी परिमेय नहीं\n(c) Always rational/हमेशा परिमेय\n(d) Always whole numbers/हमेशा पूर्ण संख्याएँ","o":[],"a":-1,"x":"","ans":"(c) Always rational/हमेशा परिमेय","tg":["important","mastered"],"c":1798481449326,"u":1798704645033},
 {"id":"my7lfcwy1j304","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers has a terminating decimal representation?\n(a) $\\frac{3}{8}$\n(b) $\\frac{1}{6}$\n(c) $\\frac{2}{7}$\n(d) $\\frac{4}{9}$","o":[],"a":-1,"x":"","ans":"(a) $\\frac{3}{8}$","c":1798481461284,"u":1798481461282},
 {"id":"my7lfcwyallah","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following number is a terminating decimal?\n(a) $\\frac{6937}{42}$\n(b) $\\frac{5896}{75}$\n(c) $\\frac{5873}{128}$\n(d) $\\frac{6917}{42}$","o":[],"a":-1,"x":"","ans":"(c) $\\frac{5873}{128}$","c":1798481461286,"u":1798481461282},
-{"id":"my7lfcwycwbwq","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is both a rational number and a terminating decimal?\n(a) $\\frac{1}{3}$\n(b) $\\frac{4}{5}$\n(c) $\\sqrt{3}$\n(d) $\\pi$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{4}{5}$","c":1798481461283,"u":1798557519834},
+{"id":"my7lfcwycwbwq","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is both a rational number and a terminating decimal?\n(a) $\\frac{1}{3}$\n(b) $\\frac{4}{5}$\n(c) $\\sqrt{3}$\n(d) $\\pi$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{4}{5}$","tg":["mastered"],"c":1798481461283,"u":1798705928158},
 {"id":"my7lfcwynx90z","k":"b","t":"my7ldw5mdnk5n","text":"Which of these fractions results in a non-terminating repeating decimal?\n(a) $\\frac{1}{4}$\n(b) $\\frac{1}{17}$\n(c) $\\frac{1}{10}$\n(d) $\\frac{1}{8}$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{1}{17}$","c":1798481461285,"u":1798481461282},
 {"id":"my7lfcwywutri","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a terminating decimal?\n(a) $\\frac{7}{20}$\n(b) $\\frac{11}{30}$\n(c) $\\frac{13}{45}$\n(d) $\\frac{8}{33}$","o":[],"a":-1,"x":"","ans":"(a) $\\frac{7}{20}$","xh":1400,"tg":["important","mastered"],"c":1798481461282,"u":1798702559120},
 {"id":"my7lfm3zadtj6","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the smallest three-digit prime number and the largest three-digit prime number is:\n(a) 1104\n(b) 1098\n(c) 1100\n(d) 1093","o":[],"a":-1,"x":"","ans":"(b) 1098","c":1798481473202,"u":1798481473199},
@@ -6515,6 +6515,7 @@
 {"id":"mybb0e9hakun2","k":"a","t":"my7ldw5mdnk5n","q":"my7lent574319","ms":25781,"sel":-1,"ok":0,"ts":1798705831733,"u":1798705831733},
 {"id":"mybb1e4sohwr4","k":"a","t":"my7ldw5mdnk5n","q":"my7lent5tluud","ms":43353,"sel":-1,"ok":0,"ts":1798705878220,"u":1798705878220},
 {"id":"mybb1v9mmsjrp","k":"a","t":"my7ldw5mdnk5n","q":"my7lent5bve8l","ms":16640,"sel":-1,"ok":0,"ts":1798705900426,"u":1798705900426},
-{"id":"mybb227h1n4m6","k":"a","t":"my7ldw5mdnk5n","q":"my7levxj5yf9k","ms":5105,"sel":-1,"ok":0,"ts":1798705909421,"u":1798705909421}
+{"id":"mybb227h1n4m6","k":"a","t":"my7ldw5mdnk5n","q":"my7levxj5yf9k","ms":5105,"sel":-1,"ok":0,"ts":1798705909421,"u":1798705909421},
+{"id":"mybb2gntumtja","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwycwbwq","ms":15574,"sel":-1,"ok":0,"ts":1798705928153,"u":1798705928153}
 ]
 }
