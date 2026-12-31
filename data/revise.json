@@ -6538,7 +6538,7 @@
 {"id":"mybg21bsadp15","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkhdn755","ms":0,"sel":-1,"ok":0,"ts":1798714306360,"src":"sol","u":1798714306360},
 {"id":"mybg8soy8ev3t","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh55jp2","ms":0,"sel":-1,"ok":0,"ts":1798714621762,"src":"sol","u":1798714621762},
 {"id":"mybhexqkn6tux","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31rlwil","ms":0,"sel":-1,"ok":0,"ts":1798716587852,"src":"sol","u":1798716587852},
-{"id":"mybhl8yrqu759","k":"n","t":"my7ldw5mdnk5n","h":7000,"c":1798716882339,"u":1798719240628},
+{"id":"mybhl8yrqu759","k":"n","t":"my7ldw5mdnk5n","h":7000,"c":1798716882339,"u":1798719889309},
 {"id":"mybivz030bn0t","k":"b","t":"my7ldw5mdnk5n","text":"The number nearest to 7658 and exactly divisible by 45 is:\n(a) 7645\n(b) 7660\n(c) 7640\n(d) 7650","o":[],"a":-1,"x":"","ans":"(d) 7650","c":1798719062473,"u":1798719062259},
 {"id":"mybivz030cyri","k":"b","t":"my7ldw5mdnk5n","text":"The six-digit number N= 4a6b9c is divisible by 99, then the maximum sum of the digits of N is:\n(a) 18\n(b) 36\n(c) 45\n(d) 27","o":[],"a":-1,"x":"","ans":"(d) 27","c":1798719062534,"u":1798719062259},
 {"id":"mybivz030gala","k":"b","t":"my7ldw5mdnk5n","text":"Let $x =(633)^{24} -(277)^{38} +(266)^{54}$. What is the unit digit of x?\n(a) 7\n(b) 6\n(c) 4\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","c":1798719062312,"u":1798719062259},
