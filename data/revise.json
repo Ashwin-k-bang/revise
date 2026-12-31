@@ -6409,7 +6409,7 @@
 {"id":"my9zrz318h8h5","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 11?\n(a) 5214341\n(b) 5648741\n(c) 6598321\n(d) 2378965","o":[],"a":-1,"x":"","ans":"(a) 5214341","c":1798626496862,"u":1798626496861},
 {"id":"my9zrz31ihkp6","k":"b","t":"my7ldw5mdnk5n","text":"Consider a 6-digit number of the form XYXYXY. The number is divisible by:\n(a) 3 and 7 only\n(b) 7 & 13 only\n(c) 3, 13 and 37 only\n(d) 3, 7, 13 & 37","o":[],"a":-1,"x":"","ans":"(d) 3, 7, 13 & 37","c":1798626496869,"u":1798626496861},
 {"id":"my9zrz31qq825","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 7?\n(a) 6825907\n(b) 7132951\n(c) 7660778\n(d) 7357306","o":[],"a":-1,"x":"","ans":"(b) 7132951","c":1798626496864,"u":1798626496861},
-{"id":"my9zrz31rlwil","k":"b","t":"my7ldw5mdnk5n","text":"If 8947A56B1 is divisible by 9, where B is an odd number. Find the sum of all possible value of A?\n(a) 26\n(b) 27\n(c) 30\n(d) 36","o":[],"a":-1,"x":"","ans":"(d) 36","c":1798626496861,"u":1798626496861},
+{"id":"my9zrz31rlwil","k":"b","t":"my7ldw5mdnk5n","text":"If 8947A56B1 is divisible by 9, where B is an odd number. Find the sum of all possible value of A?\n(a) 26\n(b) 27\n(c) 30\n(d) 36","o":[],"a":-1,"x":"","ans":"(d) 36","xh":2100,"xt":1798716613244,"tg":["important"],"c":1798626496861,"u":1798716613244},
 {"id":"my9zsbh4b178c","k":"b","t":"my7ldw5mdnk5n","text":"A six-digit number 11p9q4 is divisible by 24. Then the greatest possible value for p × q is:\n(a) 42\n(b) 32\n(c) 56\n(d) 68","o":[],"a":-1,"x":"","ans":"(c) 56","c":1798626512919,"u":1798626512920},
 {"id":"my9zsbh4boqs1","k":"b","t":"my7ldw5mdnk5n","text":"If the nine-digit number 9m2365n48 is completely divisible by 88, what is the value of (m² × n²) for the smallest value of n, where m and n are natural numbers?\n(a) 32\n(b) 64\n(c) 20\n(d) 36","o":[],"a":-1,"x":"","ans":"(d) 36","c":1798626512922,"u":1798626512920},
 {"id":"my9zsbh4mq9ck","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following statements is/are correct?\nI. A number is divisible by 125 if the last three digits of the number from a number that is divisible by 5³?\nII. If a number is divisible by two numbers, then it is divisible by the product of the two numbers.\nIII. A number is divisible by 36, if the number is divisible by 4, 6 and 12.\n(a) II and III\n(b) I and II\n(c) I only\n(d) II only","o":[],"a":-1,"x":"","ans":"(c) I only","c":1798626512923,"u":1798626512920},
@@ -6536,6 +6536,7 @@
 {"id":"mybfsd67pzlx0","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh90jq9","ms":0,"sel":-1,"ok":0,"ts":1798713855151,"src":"sol","u":1798713855151},
 {"id":"mybfx52vpvrsu","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh2ale2","ms":0,"sel":-1,"ok":0,"ts":1798714077943,"src":"sol","u":1798714077943},
 {"id":"mybg21bsadp15","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkhdn755","ms":0,"sel":-1,"ok":0,"ts":1798714306360,"src":"sol","u":1798714306360},
-{"id":"mybg8soy8ev3t","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh55jp2","ms":0,"sel":-1,"ok":0,"ts":1798714621762,"src":"sol","u":1798714621762}
+{"id":"mybg8soy8ev3t","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh55jp2","ms":0,"sel":-1,"ok":0,"ts":1798714621762,"src":"sol","u":1798714621762},
+{"id":"mybhexqkn6tux","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31rlwil","ms":0,"sel":-1,"ok":0,"ts":1798716587852,"src":"sol","u":1798716587852}
 ]
 }
