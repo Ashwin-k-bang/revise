@@ -68,7 +68,8 @@ const RV=(()=>{
   const allRaw=()=>tx('readonly',s=>s.getAll());
   const putRaw=l=>tx('readwrite',s=>{l.forEach(e=>s.put(e))});
   /* same timestamp: a copy that has the handwritten solution beats one that lost it (older versions of this app dropped it when syncing) */
-  const richer=(e,o)=>(e.u||0)===(o.u||0)&&((e.xi&&!o.xi)||(e.xs&&e.xs.length&&!(o.xs&&o.xs.length)));
+  const has=v=>!!v&&(typeof v==='string'||v.length>0);
+  const richer=(e,o)=>(e.u||0)===(o.u||0)&&['img','ink','xi','xs','s'].some(f=>has(e[f])&&!has(o[f]));
   const putNewer=l=>new Promise((res,rej)=>{let n=0;const t=db.transaction('items','readwrite'),s=t.objectStore('items');
     l.forEach(e=>{const g=s.get(e.id);g.onsuccess=()=>{const o=g.result;if(!o||(e.u||0)>(o.u||0)||richer(e,o)){s.put(e);n++}}});
     t.oncomplete=()=>res(n>0);t.onerror=()=>rej(t.error)});
@@ -112,22 +113,71 @@ const RV=(()=>{
     :e.k==='s'?{id:e.id,k:'s',name:e.name||'',c:e.c||0,u:e.u||0}
     :e.k==='t'?{id:e.id,k:'t',name:e.name||'',n:e.n||0,...(e.s?{s:e.s}:{}),c:e.c||0,u:e.u||0}
     :{id:e.id,k:'r',t:e.t,ts:e.ts,u:e.u||0};
-  /* FAST SYNC layout: data/revise.json holds only the small text records; the heavy parts (pictures, handwriting, note strokes) live in 8 shard files data/ink-0..7.json.
-     So a normal edit moves ~1 MB instead of the whole database, and each file is only downloaded or uploaded when it actually changed. */
-  const NS=8,LIGHT='revise.json',shardName=i=>'ink-'+i+'.json',NAMES=[LIGHT,...Array.from({length:NS},(_,i)=>shardName(i))];
+  /* FAST SYNC layout, with NO FILE OVER 3 MB:
+       data/revise.json, revise-1.json, ...   small text records
+       data/ink-0.json ... ink-7.json, ink-8.json, ...   pictures, handwriting and note strokes; a new file is started when the others are full
+       data/big-<id>-<time>-<i>of<n>.txt   pieces of one record that is too large for a single file
+     A record stays in the file it is already in, so a normal edit re-uploads only the file(s) it touched. */
+  const HARD=2900000,SOFT=2700000,PIECE=900000;   // bytes, bytes, characters. A file is never larger than HARD; new records only go into files below SOFT
+  const LIGHT=/^revise(?:-(\d+))?\.json$/,HEAVY=/^ink-(\d+)\.json$/,BIG=/^big-(.+)-(\d+)-(\d+)of(\d+)\.txt$/;
+  const lightName=i=>i?'revise-'+i+'.json':'revise.json',heavyName=i=>'ink-'+i+'.json';
+  const ours=n=>LIGHT.test(n)||HEAVY.test(n)||BIG.test(n);
   const HK={b:['img','ink','xi','xs'],n:['s']};
-  const hs=id=>{let h=0;for(let i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return h%NS};
-  const wrap=a=>'{\n"v":1,\n"items":[\n'+a.sort((x,y)=>x.id<y.id?-1:1).map(e=>JSON.stringify(e)).join(',\n')+'\n]\n}\n';
-  function split(list){const L=[],S=Array.from({length:NS},()=>[]);
+  const enc=new TextEncoder(),size=t=>/[^\x00-\x7f]/.test(t)?enc.encode(t).length:t.length;
+  const wrap=a=>'{\n"v":1,\n"items":[\n'+a.sort((x,y)=>x.id<y.id?-1:1).map(x=>x.j).join(',\n')+'\n]\n}\n';
+  /* share entries {id,j} out over files. prev = what each file holds now; base = how many files to spread over before adding more */
+  function pack(entries,nameOf,re,base,prev){
+    const files=new Map(),home=new Map(),full=new Set(),moving=[];
+    const add=n=>{if(!files.has(n))files.set(n,{list:[],bytes:32});return files.get(n)};
+    Object.keys(prev).filter(n=>re.test(n)).sort((a,b)=>(+re.exec(a)[1]||0)-(+re.exec(b)[1]||0)).forEach(n=>{
+      add(n);(prev[n]||[]).forEach(e=>{if(!home.has(e.id))home.set(e.id,n)})});
+    const place=(n,e)=>{const f=add(n);f.list.push(e);f.bytes+=e.b+2};
+    entries.sort((a,b)=>a.id<b.id?-1:1).forEach(e=>{
+      e.b=size(e.j);const n=home.get(e.id);
+      if(n&&files.get(n).bytes+e.b+2<=HARD)place(n,e);else{if(n)full.add(n);moving.push(e)}});
+    moving.forEach(e=>{
+      for(let i=0;i<base;i++)add(nameOf(i));
+      let best=null;
+      for(const[n,f]of files)if(!full.has(n)&&f.bytes+e.b+2<=SOFT&&(!best||f.bytes<files.get(best).bytes))best=n;
+      if(!best){let i=base;while(files.has(nameOf(i)))i++;best=nameOf(i)}
+      place(best,e)});
+    return files;
+  }
+  /* turns the merged records into the files to write. prev = parsed remote files by name */
+  function split(list,prev){
+    const L=[],H=[],big=[],stamp=new Map();
     for(const e of list){const n=nEnt(e),o={};let any=false;
-      for(const f of HK[n.k]||[]){const v=n[f];if(v&&(typeof v==='string'||v.length)){o[f]=v;any=true}delete n[f]}
-      if(any)S[hs(n.id)].push({id:n.id,u:n.u,...o});L.push(n)}
-    return{l:wrap(L),s:S.map(wrap)}}
-  function assemble(f){const H=new Map();for(let i=0;i<NS;i++)(f[shardName(i)]||[]).forEach(h=>H.set(h.id,h));
-    return(f[LIGHT]||[]).map(e=>{const h=!e.del&&H.get(e.id);return h?{...e,...h,id:e.id,k:e.k,u:e.u}:e})}
+      stamp.set(n.id,n.u);
+      for(const f of HK[n.k]||[]){const v=n[f];if(has(v)){o[f]=v;any=true}delete n[f]}
+      if(any){const j=JSON.stringify({id:n.id,u:n.u,...o});
+        if(size(j)<=SOFT-64)H.push({id:n.id,j});
+        else{const of=Math.ceil(j.length/PIECE);for(let i=0;i<of;i++)big.push(['big-'+n.id+'-'+n.u+'-'+(i+1)+'of'+of+'.txt',j.slice(i*PIECE,(i+1)*PIECE)])}}
+      L.push({id:n.id,j:JSON.stringify(n)})}
+    const text=files=>[...files].map(([name,f])=>({name,out:wrap(f.list),ids:new Set(f.list.map(e=>e.id)),n:f.list.length}));
+    return{big,stamp,heavy:text(pack(H,heavyName,HEAVY,8,prev)),light:text(pack(L,lightName,LIGHT,1,prev))};
+  }
+  /* files that gain records are written first and files that give records away last, so a half-finished upload never loses anything */
+  function ordered(group,prev){
+    const all=new Set();group.forEach(f=>f.ids.forEach(id=>all.add(id)));
+    const gives=f=>(prev[f.name]||[]).some(e=>!f.ids.has(e.id)&&all.has(e.id))?1:0;
+    return group.sort((a,b)=>gives(a)-gives(b));
+  }
+  function assemble(items,texts){
+    const L=new Map(),H=new Map(),P=new Map();
+    for(const n of Object.keys(items)){
+      if(LIGHT.test(n))for(const e of items[n]){const o=L.get(e.id);if(!o||(e.u||0)>(o.u||0))L.set(e.id,e)}
+      const m=BIG.exec(n);if(m){const k=m[1]+' '+m[2]+' '+m[4];if(!P.has(k))P.set(k,[]);P.get(k)[m[3]-1]=texts[n]}
+    }
+    const better=h=>{const e=L.get(h.id),o=H.get(h.id);if(!e)return;if(!o||(o.u!==e.u&&(h.u===e.u||h.u>o.u)))H.set(h.id,h)};
+    for(const n of Object.keys(items))if(HEAVY.test(n))items[n].forEach(better);
+    for(const[k,parts]of P){const[id,u,of]=k.split(' ');
+      if((L.get(id)?.u||0)!==+u||parts.filter(x=>x!==undefined).length!==+of)continue;
+      H.set(id,JSON.parse(parts.join('')))}
+    return[...L.values()].map(e=>{const h=!e.del&&H.get(e.id);return h?{...e,...h,id:e.id,k:e.k,u:e.u}:e});
+  }
   function parse(t){
     if(!t.trim())return[];
-    let j;try{j=JSON.parse(t)}catch(e){throw new Error('data/revise.json is not valid JSON. Sync stopped so nothing gets overwritten.')}
+    let j;try{j=JSON.parse(t)}catch(e){throw new Error('A data file in the repo is not valid JSON. Sync stopped so nothing gets overwritten.')}
     return Array.isArray(j.items)?j.items:[];
   }
   /* newest timestamp wins; on a tie the remote copy wins, so every device converges */
@@ -138,14 +188,15 @@ const RV=(()=>{
     const r=await fetch(dirUrl(c)+q,{headers:hdr(c,etag?{'If-None-Match':etag}:{}),cache:'no-store'});
     if(r.status===304)return false;
     let list=[];if(r.status!==404){if(!r.ok)throw fail(r);list=await r.json()}
-    const e=r.headers.get('ETag'),sh=new Map((Array.isArray(list)?list:[]).map(x=>[x.name,x.sha]));
-    const stale=NAMES.filter(n=>(sh.get(n)||null)!==(shas[n]||null));
+    const e=r.headers.get('ETag'),sh=new Map((Array.isArray(list)?list:[]).filter(x=>ours(x.name)).map(x=>[x.name,x.sha]));
+    const stale=[...new Set([...sh.keys(),...Object.keys(shas)])].filter(n=>(sh.get(n)||null)!==(shas[n]||null));
     if(!stale.length){etag=e;return false}
+    /* files are fetched by their sha, so everything we read belongs to the same moment as the listing */
     const got=await Promise.all(stale.map(async n=>{
       if(!sh.has(n))return[n,null,null];
-      const r2=await fetch(furl(c,n)+q,{headers:hdr(c,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});
+      const r2=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/git/blobs/${sh.get(n)}`,{headers:hdr(c,{Accept:'application/vnd.github.raw+json'}),cache:'no-store'});
       if(!r2.ok)throw fail(r2);return[n,await r2.text(),sh.get(n)]}));
-    got.forEach(([n,t,s])=>{shas[n]=s;rtext[n]=t==null?undefined:t;rit[n]=t==null?[]:parse(t)});
+    got.forEach(([n,t,s])=>{if(t==null){delete shas[n];delete rtext[n];delete rit[n]}else{shas[n]=s;rtext[n]=t;rit[n]=BIG.test(n)?[]:parse(t)}});
     etag=e;return true;
   }
   async function pushF(c,n,out){
@@ -154,7 +205,14 @@ const RV=(()=>{
     const r=await fetch(furl(c,n),{method:'PUT',headers:hdr(c,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
     if(r.status===409||r.status===422)return false;
     if(!r.ok)throw fail(r);
-    shas[n]=(await r.json()).content.sha;rtext[n]=out;rit[n]=parse(out);etag=null;return true;
+    shas[n]=(await r.json()).content.sha;rtext[n]=out;rit[n]=BIG.test(n)?[]:parse(out);etag=null;return true;
+  }
+  async function removeF(c,n){
+    const body={message:'Revise sync remove '+n,sha:shas[n]};if(c.branch)body.branch=c.branch;
+    const r=await fetch(furl(c,n),{method:'DELETE',headers:hdr(c,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
+    if(r.status===409||r.status===422)return false;
+    if(!r.ok&&r.status!==404)throw fail(r);
+    delete shas[n];delete rtext[n];delete rit[n];etag=null;return true;
   }
   async function run(force){
     const c=cfg();
@@ -166,7 +224,7 @@ const RV=(()=>{
     try{
       for(let i=0;i<4;i++){
         const r0=rev,ch=await pull(c);
-        if(ch)remote=assemble(rit);
+        if(ch)remote=assemble(rit,rtext);
         if(!pend&&!needFull){   // nothing of ours to send: only take what changed remotely, no full local read
           if(ch&&remote.length&&await putNewer(remote))changed=true;
           break}
@@ -176,9 +234,12 @@ const RV=(()=>{
         if(merged.length&&await putNewer(merged.map(nEnt)))changed=true;
         if(rev!==r0)continue;
         if(c.token){
-          const o=split(merged),outs=o.s.map((t,k)=>[shardName(k),t]).filter(([n,t])=>t!==rtext[n]&&!(rtext[n]===undefined&&t.indexOf('"id"')<0));
-          if(o.l!==rtext[LIGHT])outs.push([LIGHT,o.l]);   // heavy shards first, the small index last
+          const o=split(merged,rit);
+          const changedFiles=g=>ordered(g,rit).filter(f=>f.out!==rtext[f.name]&&!(rtext[f.name]===undefined&&!f.n)).map(f=>[f.name,f.out]);
+          const outs=[...o.big.filter(([n])=>shas[n]===undefined),...changedFiles(o.heavy),...changedFiles(o.light)];   // big pieces and heavy files first, the small index last
           let bad=null;for(const[n,t]of outs){if(!await pushF(c,n,t)){bad=n;break}}
+          if(!bad)for(const n of Object.keys(shas)){const m=BIG.exec(n);   // pieces of an older version of a record are no longer needed
+            if(m&&(o.stamp.get(m[1])||0)>+m[2]&&!await removeF(c,n)){bad=n;break}}
           if(bad){delete shas[bad];etag=null;continue}
           remote=merged;
         }
@@ -198,8 +259,36 @@ const RV=(()=>{
     addEventListener('focus',()=>run());addEventListener('pageshow',()=>run(true));
     addEventListener('online',()=>{needFull=true;run(true)});
   }
+  /* backup: as many files as needed, each under 3 MB */
+  function backupParts(items,settings){
+    const at=Date.now(),parts=[];let cur=null;
+    const room=HARD-size(JSON.stringify(settings))-200;
+    const add=(key,j)=>{const b=size(j)+1;if(!cur||cur.bytes+b>room){cur={bytes:0,items:[],pieces:[]};parts.push(cur)}cur[key].push(j);cur.bytes+=b};
+    for(const e of items){const j=JSON.stringify(e);
+      if(size(j)<=SOFT)add('items',j);
+      else{const of=Math.ceil(j.length/PIECE);for(let i=0;i<of;i++)add('pieces',JSON.stringify({id:e.id,i,of,d:j.slice(i*PIECE,(i+1)*PIECE)}))}}
+    if(!parts.length)parts.push({items:[],pieces:[]});
+    return parts.map((p,i)=>`{"app":"revise","v":2,"at":${at},"part":${i+1},"of":${parts.length},"settings":${JSON.stringify(i?{}:settings)},"pieces":[${p.pieces.join(',\n')}],"items":[\n${p.items.join(',\n')}\n]}`);
+  }
+  /* takes the text of every selected backup file (old single-file backups work too) */
+  function readBackup(texts){
+    const js=texts.map(t=>JSON.parse(t));
+    if(!js.length||js.some(j=>j.app!=='revise'))throw new Error('This is not a Revise backup file.');
+    if(js.some(j=>(j.of||1)>1)){
+      const of=js[0].of,at=js[0].at,got=new Set(js.map(j=>j.part));
+      if(js.some(j=>j.at!==at||j.of!==of))throw new Error('These files come from different backups.');
+      const miss=[...Array(of).keys()].map(i=>i+1).filter(i=>!got.has(i));
+      if(miss.length)throw new Error('Select all '+of+' parts together. Missing part '+miss.join(', ')+'.');
+    }else if(js.length>1)throw new Error('Select one backup at a time.');
+    js.sort((a,b)=>(a.part||1)-(b.part||1));
+    const items=[],P=new Map();let settings={};
+    for(const j of js){items.push(...(j.items||[]));Object.assign(settings,j.settings||{});
+      for(const p of j.pieces||[]){if(!P.has(p.id))P.set(p.id,[]);P.get(p.id)[p.i]=p.d}}
+    for(const d of P.values())items.push(JSON.parse(d.join('')));
+    return{items,settings};
+  }
   if(BCr)BCr.onmessage=()=>dataL.forEach(f=>f());
-  return{version:'14',raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
+  return{version:'17',backupParts,readBackup,raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
 })();
 
 /* ===== shared revision logic =====
@@ -250,7 +339,7 @@ function bindSyncButton(){
   document.head.appendChild(css);
   const d=document.createElement('dialog');d.id='sdlg';
   d.innerHTML=`<h3>Sync across devices</h3>
-    <p class="note" style="margin:6px 0 0">Your revision data is saved in this GitHub repo (<code>data/revise.json</code>), so every device shows the same boxes. Each device needs the token once.</p>
+    <p class="note" style="margin:6px 0 0">Your revision data is saved in this GitHub repo (<code>data/</code> folder), so every device shows the same boxes. Each device needs the token once.</p>
     <label>GitHub username<input id="sOwner" autocomplete="off" autocapitalize="off"></label>
     <label>Repository name<input id="sRepo" autocomplete="off" autocapitalize="off"></label>
     <label>Branch (leave empty for the default)<input id="sBranch" autocomplete="off" autocapitalize="off"></label>

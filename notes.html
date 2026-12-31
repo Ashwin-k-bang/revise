@@ -39,7 +39,7 @@ button:disabled{opacity:.35;cursor:default}
 /* writing window: no text selection or callout menu, no pinch zoom */
 ['selectstart','contextmenu','gesturestart'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
 </script>
-<script src="revise.js?v=15"></script>
+<script src="revise.js?v=17"></script>
 <script>
 const P=new URLSearchParams(location.search),tid=P.get('t')||'',nid=P.get('n')||'',topicUrl='topic.html?t='+encodeURIComponent(tid);
 const app=$('#app'),cv=$('#cv'),cx=cv.getContext('2d'),SIZES=[['S',1.6],['M',2.6],['L',4.5]];
