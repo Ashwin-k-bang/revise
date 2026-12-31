@@ -6332,7 +6332,7 @@
 {"id":"my7lfm3zo52wx","k":"b","t":"my7ldw5mdnk5n","text":"If the sum of all the prime numbers is 'x' and that of all the odd prime numbers is 'y', then what is the value of x – y?\n(a) 2\n(b) C.N.D\n(c) 0\n(d) 1","o":[],"a":-1,"x":"","ans":"(a) 2","c":1798481473201,"u":1798481473199},
 {"id":"my7lfm3zpb0d4","k":"b","t":"my7ldw5mdnk5n","text":"Consider the following statements and decide which of them are correct.\nI. Every prime number is odd./प्रत्येक अभाज्य संख्या विषम है।\nII. Product of any two prime numbers is odd./किसी दो अभाज्य संख्याओं का गुणनफल विषम होता है।\n(a) Both 1 and 2\n(b) 2 alone\n(c) Neither 1 nor 2\n(d) 1 alone","o":[],"a":-1,"x":"","ans":"(c) Neither 1 nor 2","c":1798481473200,"u":1798481473199},
 {"id":"my7lfm3zptybs","k":"b","t":"my7ldw5mdnk5n","text":"The total count of prime numbers less than 50 is:\n(a) 17\n(b) 15\n(c) 14\n(d) 13","o":[],"a":-1,"x":"","ans":"(b) 15","tg":["important","mastered"],"c":1798481473203,"u":1798704696772},
-{"id":"my7lfuj8bnepz","k":"b","t":"my7ldw5mdnk5n","text":"Find the sum of all prime numbers greater than 2 but less than 30.\n(a) 129\n(b) 127\n(c) 136\n(d) 178","o":[],"a":-1,"x":"","ans":"(b) 127","tg":["important"],"c":1798481484117,"u":1798560238536},
+{"id":"my7lfuj8bnepz","k":"b","t":"my7ldw5mdnk5n","text":"Find the sum of all prime numbers greater than 2 but less than 30.\n(a) 129\n(b) 127\n(c) 136\n(d) 178","o":[],"a":-1,"x":"","ans":"(b) 127","tg":["important","mastered"],"c":1798481484117,"u":1798704806293},
 {"id":"my7lfuj8gv501","k":"b","t":"my7ldw5mdnk5n","text":"The sum of all the prime numbers between 51 and 100 is:\n(a) 724\n(b) 732\n(c) 683\n(d) 687","o":[],"a":-1,"x":"","ans":"(b) 732","c":1798481484118,"u":1798560335558},
 {"id":"my7lfuj8gzrky","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the first 10 prime numbers is:\n(a) 129\n(b) 130\n(c) 131\n(d) 133","o":[],"a":-1,"x":"","ans":"(a) 129","tg":["time","important"],"c":1798481484116,"u":1798704786353},
 {"id":"my7lg2ei1mk95","k":"b","t":"my7ldw5mdnk5n","text":"A prime number contains the digit X at unit's place. How many such digits of X are possible ?\n(a) 3\n(b) 4\n(c) 5\n(d) 6","o":[],"a":-1,"x":"","ans":"(b) 4","xh":1400,"xt":1798611834667,"c":1798481494317,"u":1798611834667},
@@ -6489,6 +6489,7 @@
 {"id":"mybabfzlwq51i","k":"a","t":"my7ldw5mdnk5n","q":"my7lf3ot22ahg","ms":19046,"sel":-1,"ok":0,"ts":1798704667569,"u":1798704667569},
 {"id":"mybabqux5klgi","k":"a","t":"my7ldw5mdnk5n","q":"my7lf3otajzar","ms":11164,"sel":-1,"ok":0,"ts":1798704681657,"u":1798704681657},
 {"id":"mybac2inenkqm","k":"a","t":"my7ldw5mdnk5n","q":"my7lfm3zptybs","ms":11814,"sel":-1,"ok":0,"ts":1798704696767,"u":1798704696767},
-{"id":"mybadzmz4rkn4","k":"a","t":"my7ldw5mdnk5n","q":"my7lfuj8gzrky","ms":51572,"sel":-1,"ok":0,"ts":1798704786347,"u":1798704786347}
+{"id":"mybadzmz4rkn4","k":"a","t":"my7ldw5mdnk5n","q":"my7lfuj8gzrky","ms":51572,"sel":-1,"ok":0,"ts":1798704786347,"u":1798704786347},
+{"id":"mybaef0tnky6n","k":"a","t":"my7ldw5mdnk5n","q":"my7lfuj8bnepz","ms":16001,"sel":-1,"ok":0,"ts":1798704806285,"u":1798704806285}
 ]
 }
