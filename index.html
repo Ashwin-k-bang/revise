@@ -1,5 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recall</title>
-<link rel="icon" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EEF1EF">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Revise</title>
 <style>
 :root{--bg:#EEF1EF;--card:#fff;--ink:#17302D;--mute:#667A77;--line:#D9E0DD;--acc:#0F766E;--rec:#E5484D;--r:14px}
 :root[data-theme=dark]{--bg:#0E1514;--card:#16201F;--ink:#E4EEEC;--mute:#8CA19E;--line:#263433;--acc:#2DD4BF;--rec:#FF6369}
@@ -12,6 +19,8 @@ header .back{text-decoration:none;border:1px solid var(--line);background:var(--
 header h1{font-size:20px;margin:0;letter-spacing:-.02em}
 .sp{flex:1}
 #syncb{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);white-space:nowrap}
+#expb,#impb{font-size:13px;border-radius:10px;padding:8px 10px;white-space:nowrap}
+header{flex-wrap:wrap}
 #syncb.ok{color:var(--acc)}#syncb.err{color:var(--rec)}
 main{max-width:900px;margin:auto;padding:16px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:14px}
@@ -118,21 +127,24 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
   .sec>.plan.hist{grid-area:hist;margin-top:0}
   .sec>.plan:not(.hist){grid-area:plan}
 }
-#app .card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;min-height:220px;text-align:center;overflow-wrap:anywhere}#app img{max-width:100%}
-#app button,#app select,#sdlg button,.head button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
-#app .rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#app .rate button{color:#fff;padding:14px 2px}#app .wide{width:100%}
-#sdlg input{display:block;margin:8px 0}#status{font-size:12px;color:var(--mute)}.cloze{font-weight:700;color:#3b82f6}[hidden]{display:none!important}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}#app input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}textarea{width:100%;margin:6px 0}
-.hero{position:relative;border-radius:14px;padding:18px;text-align:center;color:#fff}.hero.lite{color:#0b1f1c}.hero h2{margin:4px 80px}.today{position:absolute;left:14px;top:14px;background:#0002;border-radius:10px;padding:6px 10px;font-size:12px}.today b{display:block;font-size:28px}#app .hero button{background:#fffe;color:#17302d;border-radius:30px;font-weight:700}
-.box2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}#app .pri{background:var(--acc);color:var(--bg)}
-.row2{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;overflow-wrap:anywhere}.row2 div{flex:1}.row2 small{color:var(--mute)}.row2.hit{border-color:var(--acc)}
-@media(max-width:600px){.hero h2{margin-top:64px}.row2{flex-wrap:wrap}.row2 div{flex-basis:80%}}
 </style>
-<header class="head"><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:8px"><h1>Recall</h1><span class="sp"></span><span id="status"></span><button id="themeb" aria-label="Toggle dark mode">◐</button><button id="syncb">Sync</button><input id="file" type="file" accept=".apkg,.colpkg" hidden></header>
-<main><div id="dash">
+</head>
+<body>
+<header>
+  <h1>Revise</h1>
+  <span class="sp"></span>
+  <button type="button" id="expb">Export backup</button>
+  <button type="button" id="impb">Import backup</button>
+  <input type="file" id="impf" accept=".json,application/json" hidden>
+  <a id="syncb" href="#sync">Sync</a>
+</header>
+<main>
   <div class="legend" id="legend"></div>
   <div id="secs"></div>
   <button class="newsec" id="addsec" type="button">+ New section (separate heatmap &amp; planner)</button>
-  <p class="note" style="margin-top:16px">Tap a box to open the deck and study it. Completion = how fresh your practiced cards are: each counts fully on the day and fades to zero over 30 days.</p></div><div id="app"></div></main>
+  <p class="note" style="margin-top:16px">Tap a box (or press and hold) = open the topic page, where you practice questions. Completion = how fresh your practiced questions are: each counts fully on the day and fades to zero over 30 days. Adding a solution also logs the question as practiced.</p>
+</main>
+
 <dialog id="dlg">
   <h3 id="dh">New revision topic</h3>
   <input id="nm" maxlength="80" placeholder="Topic name" aria-label="Name" autocomplete="off">
@@ -140,8 +152,307 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
 
-<dialog id="sdlg"><b>GitHub sync</b><input id="o" placeholder="GitHub username"><input id="r" placeholder="Repository"><input id="br" placeholder="Branch (optional)"><input id="tk" type="password" placeholder="Token (Contents: Read and write)"><button type="button" id="mktk">Create sync token on GitHub</button><p style="font-size:13px">On GitHub: under Repository access, choose Only select repositories and pick this app's repo. Generate the token, copy it, then paste it above.</p><button id="save">Save and sync</button> <button id="close">Close</button></dialog>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js"></script>
-<script src="app.js"></script><script src="dash.js"></script><script src="deck.js"></script></html>
+<script src="revise.js?v=15"></script>
+<script src="math.js?v=2"></script>
+<script>
+let T=[],L=[],BK=[],AT=[],S=[],Q=[],mode='topic',pendSec='';
+const topicUrl=id=>'topic.html?t='+encodeURIComponent(id);
+const secList=()=>[{id:'',name:'Main'},...S];
+const paceKey=sid=>'rv-pace'+(sid?'-'+sid:'');
+const paceOf=sid=>{try{return localStorage.getItem(paceKey(sid))||''}catch(e){return''}};
+
+function boxHTML(t){
+  const s=scoreOf(t,BK,AT),uq=Q.filter(q=>q.t===t.id).length;
+  return `<button class="box${s.S>75?' lite':''}${uq?' hasq':''}" data-id="${esc(t.id)}" style="--c:${colourOf(s.S)}" aria-label="${esc(t.name)}, ${s.pct}% complete, ${t.n||0} questions, ${uq} unsolved, ${esc(s.label)}. Tap to open.">
+    <a class="go" href="${topicUrl(t.id)}" aria-label="Open ${esc(t.name)} page">&#8599;</a>${uq?`<span class="uq">${uq} unsolved</span>`:''}
+    <span class="p">${s.pct}%</span><span class="n">${esc(t.name)}</span><span class="d">${esc(s.label)}</span><span class="q">${t.n||0} Q</span></button>`;
+}
+function secHTML(sec,head){
+  const ts=T.filter(t=>(t.s||'')===sec.id);
+  return `<section class="sec" data-sec="${esc(sec.id)}">
+    ${head?`<div class="sechead"><h2>${esc(sec.name)}</h2>${sec.id?`<button class="mini" data-act="ren" type="button">Rename</button><button class="mini" data-act="delsec" type="button">Delete</button>`:''}</div>`:''}
+    <div class="grid">${ts.map(boxHTML).join('')}<button class="box add" aria-label="Add a new revision topic">+<small>New topic</small></button>${ts.length?'':'<p class="empty">No topics yet. Tap + to add your first one.</p>'}</div>
+    ${histHTML(sec,ts)}
+    <section class="plan">
+      <h3>Finish-line planner</h3>
+      <div class="note">How long until every topic${head?' in '+esc(sec.name):''} is fully revised (100%) at the same time?</div>
+      <label>Number of questions per day</label>
+      <input class="qpd" data-sec="${esc(sec.id)}" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 60" value="${esc(paceOf(sec.id))}">
+      <div class="planOut" role="status"></div>
+      <div class="planChart"></div>
+    </section></section>`;
+}
+function render(){
+  const a=document.activeElement,keep=a&&a.classList&&a.classList.contains('qpd')?a.dataset.sec:null;
+  const head=S.length>0,scr={};
+  document.querySelectorAll('.sec').forEach(x=>{const l=x.querySelector('.ddlist');if(l)scr[x.dataset.sec]=l.scrollTop});
+  $('#secs').innerHTML=secList().map(s=>secHTML(s,head)).join('');
+  if(keep!==null){const el=document.querySelector('.qpd[data-sec="'+keep+'"]');if(el)el.focus()}
+  document.querySelectorAll('.sec').forEach(x=>{const l=x.querySelector('.ddlist');if(l&&scr[x.dataset.sec])l.scrollTop=scr[x.dataset.sec]});
+  document.querySelectorAll('.sec').forEach(updateSec);
+  $('#legend').innerHTML=`<span>Revision score</span><span style="flex:1;min-width:140px;height:11px;border-radius:6px;align-self:center;background:linear-gradient(90deg,#000 0%,#DC2626 29%,#EA7A0C 59%,#FACC15 80%,#22E55E 100%);border:1px solid var(--line)"></span><span>1 &rarr; 100 &middot; % on a box = completion</span>`;
+}
+/* ----- finish-line planner (per section) ----- */
+/* Model for one section. qNeed[D] = fewest questions/day that finish every topic exactly on day D.
+   (Everything that needs q is independent of q, so the table is built once and the chart reads from it.) */
+function buildModel(all){
+  const ts=all.filter(t=>t.n>0),skipped=all.length-ts.length;
+  if(!ts.length)return null;
+  const MAXD=WIN,by=ts.map(t=>[...qState(t,BK,AT).values()].map(v=>v.d));
+  const qNeed=[0];let need1=0;
+  for(let D=1;D<=MAXD;D++){
+    /* on day D a question is inside the window if its age then (d+D-1) is under 30; everything else must be practiced within the D days */
+    let need=0;ts.forEach((t,i)=>{const ok=by[i].filter(d=>d+D-1<WIN).length;need+=Math.max(0,t.n-ok)});
+    if(D===1)need1=need;
+    qNeed[D]=need/D;
+  }
+  const qmin=Math.min(...qNeed.slice(1));
+  const daysFor=q=>{for(let D=1;D<=MAXD;D++)if(qNeed[D]<=q+1e-9)return D;return null};
+  return{skipped,need1,qmin,qlim:Math.ceil(qmin-1e-9),daysFor};
+}
+function plan(q,all){
+  const m=buildModel(all);
+  if(!m)return{k:'none'};
+  if(m.need1<=0)return{k:'done',skipped:m.skipped};
+  const D=m.daysFor(q);
+  return D?{k:'ok',D,skipped:m.skipped}:{k:'never',min:m.qlim,skipped:m.skipped};
+}
+function tickStep(max,n){const raw=max/n,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
+const charts={};
+function drawChart(sid,box,all,uq){
+  const m=buildModel(all);
+  if(!m||m.need1<=0){box.innerHTML='';delete charts[sid];return}
+  const W=Math.max(260,box.clientWidth||320),H=250,l=44,r=14,t=26,b=40,pw=W-l-r,ph=H-t-b,qlim=m.qlim;
+  const userD=uq>0?m.daysFor(uq):null;
+  const xs0=Math.max(qlim*2.2,uq>0?uq*1.25:0,qlim+30),xst=tickStep(xs0,5),xmax=Math.ceil(xs0/xst)*xst;
+  const yref=m.daysFor(Math.max(qlim*1.15,qlim+1))||5,ys0=Math.max(yref,userD||0,5),yst=tickStep(ys0,4),ymax=Math.ceil(ys0/yst)*yst;
+  const X=q=>l+q/xmax*pw,Y=d=>t+(1-d/ymax)*ph,N=90,pts=[];
+  for(let i=0;i<=N;i++){const q=qlim+(xmax-qlim)*i/N;const d=m.daysFor(q);if(d)pts.push(X(q).toFixed(1)+','+Y(d).toFixed(1))}
+  let g='';
+  for(let v=0;v<=ymax+1e-9;v+=yst)g+=`<line class="grid-l" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`;
+  for(let v=0;v<=xmax+1e-9;v+=xst)g+=`<text x="${X(v)}" y="${H-b+16}" text-anchor="middle">${Math.round(v)}</text>`;
+  const lx=X(qlim),right=lx>W-90;
+  g+=`<rect class="imp" x="${l}" y="${t}" width="${Math.max(0,lx-l)}" height="${ph}"/>`;
+  g+=`<clipPath id="cp${esc(sid||'main')}"><rect x="${l}" y="${t}" width="${pw}" height="${ph}"/></clipPath>`;
+  g+=`<polyline class="curve" clip-path="url(#cp${esc(sid||'main')})" points="${pts.join(' ')}"/>`;
+  g+=`<line class="lim" x1="${lx}" x2="${lx}" y1="${t}" y2="${t+ph}"/><text class="limt" x="${right?lx-5:lx+5}" y="${t+13}" text-anchor="${right?'end':'start'}">min ${qlim}/day</text>`;
+  if(uq>0&&uq<=xmax){
+    g+=`<line class="me" x1="${X(uq)}" x2="${X(uq)}" y1="${t}" y2="${t+ph}"/>`;
+    if(userD)g+=`<circle class="dot" cx="${X(uq)}" cy="${Y(userD)}" r="5"/>`;
+  }
+  g+=`<line class="axis" x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}"/><line class="axis" x1="${l}" x2="${l}" y1="${t}" y2="${t+ph}"/>`;
+  g+=`<text x="${l+pw/2}" y="${H-6}" text-anchor="middle">Questions per day</text><text x="12" y="${t+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${t+ph/2})">Days to cover all questions</text>`;
+  g+=`<line class="tipl" x1="0" x2="0" y1="${t}" y2="${t+ph}" style="display:none"/><text class="tipt" x="${l}" y="14"></text>`;
+  box.innerHTML=`<svg class="cht" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart: days until every topic is fully revised against questions per day. Not possible below ${qlim} questions per day.">${g}</svg>
+    <div class="chtkey"><span><i style="background:var(--acc)"></i>Days needed</span><span><i style="background:var(--rec);opacity:.35"></i>Not possible (below ${qlim}/day)</span>${uq>0?'<span><i style="background:none;border:1px dashed var(--acc)"></i>Your pace</span>':''}</div>`;
+  charts[sid]={m,l,pw,xmax,qlim,W};
+}
+function updatePlan(sec){
+  const sid=sec.dataset.sec,inp=sec.querySelector('.qpd'),out=sec.querySelector('.planOut'),q=parseFloat(inp.value);
+  try{localStorage.setItem(paceKey(sid),inp.value)}catch(e){}
+  const all=T.filter(t=>(t.s||'')===sid);
+  drawChart(sid,sec.querySelector('.planChart'),all,q>0?q:0);
+  if(!(q>0)){out.innerHTML='<div class="sub">Enter how many questions you can do per day.</div>';return}
+  const r=plan(q,all);
+  if(r.k==='none'){out.innerHTML='<div class="sub">Open a topic and enter its total number of questions first.</div>';return}
+  const skip=r.skipped?`<div class="sub">${r.skipped} topic${r.skipped>1?'s have':' has'} no total questions yet and ${r.skipped>1?'are':'is'} left out.</div>`:'';
+  if(r.k==='done'){out.innerHTML='<div class="big">Already complete</div><div class="sub">Every question has been practiced in the last 30 days.</div>'+skip;return}
+  if(r.k==='never'){out.innerHTML=`<div class="warn">Not reachable at ${q} questions/day.</div><div class="sub">Practice fades over 30 days, so to keep every question inside that window you need at least ${r.min} questions/day.</div>`+skip;return}
+  const d=new Date();d.setDate(d.getDate()+r.D-1);
+  out.innerHTML=`<div class="big">${r.D} day${r.D>1?'s':''}</div>
+    <div>Every question is back inside the 30-day window on <b>${d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b> (counting today as day 1).</div>
+    <div class="sub">${Math.round(r.D*q)} questions in total at ${q} a day. Counts each question's latest practice and the 30-day window.</div>`+skip;
+}
+/* hover / touch the chart to read any point */
+function chartTip(e){
+  const svg=e.target.closest('.cht');if(!svg)return;
+  const sid=svg.closest('.sec').dataset.sec,c=charts[sid];if(!c)return;
+  const rc=svg.getBoundingClientRect(),px=(e.clientX-rc.left)*(c.W/rc.width);
+  const q=Math.max(0,Math.min(c.xmax,Math.round((px-c.l)/c.pw*c.xmax)));
+  const ln=svg.querySelector('.tipl'),tx=svg.querySelector('.tipt'),x=c.l+q/c.xmax*c.pw;
+  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.style.display='';
+  const d=q>=c.qlim?c.m.daysFor(q):null;
+  tx.textContent=d?`${q} q/day → ${d} day${d>1?'s':''}`:`${q} q/day → not possible`;
+  tx.setAttribute('text-anchor',x>c.W/2?'end':'start');tx.setAttribute('x',x>c.W/2?Math.min(x,c.W-4):Math.max(x,4));
+}
+async function load(){const d=await RV.all();T=d.topics;L=d.logs;BK=d.bank;AT=d.attempts;S=d.sections;Q=d.questions;render()}
+
+/* ----- tap = revised now; long press = open topic page ----- */
+let lp=null,lpFired=false,sx=0,sy=0,lastLog=null,tt=null;
+function toast(m,undo){clearTimeout(tt);$('#tmsg').textContent=m;$('#undo').style.display=undo?'':'none';$('#toast').classList.add('on');tt=setTimeout(()=>$('#toast').classList.remove('on'),5000)}
+const secs=$('#secs');
+secs.addEventListener('pointermove',chartTip);secs.addEventListener('pointerdown',chartTip);
+secs.addEventListener('pointerleave',()=>document.querySelectorAll('.cht .tipl').forEach(x=>x.style.display='none'));
+let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>document.querySelectorAll('.sec').forEach(updateSec),150)});
+secs.addEventListener('input',e=>{const i=e.target.closest('.qpd');if(i)updatePlan(i.closest('.sec'))});
+secs.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.box[data-id]');if(!b||e.target.closest('.go'))return;
+  lpFired=false;sx=e.clientX;sy=e.clientY;b.classList.add('holding');
+  lp=setTimeout(()=>{lpFired=true;b.classList.remove('holding');if(navigator.vibrate)try{navigator.vibrate(30)}catch(x){}location.href=topicUrl(b.dataset.id)},550);
+});
+const cancel=()=>{clearTimeout(lp);document.querySelectorAll('.box.holding').forEach(x=>x.classList.remove('holding'))};
+secs.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)cancel()});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>secs.addEventListener(ev,cancel));
+secs.addEventListener('contextmenu',e=>{if(e.target.closest('.box'))e.preventDefault()});
+
+/* ----- history chart (per section): total questions done on the selected topics, from all logged history ----- */
+const hKey=(k,sid)=>'rv-'+k+(sid?'-'+sid:'');
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* we remember the DESELECTED topics, so topics you add later are included automatically */
+const getDesel=sid=>{try{return new Set(JSON.parse(lsGet(hKey('hdesel',sid),'[]')))}catch(e){return new Set()}};
+const setDesel=(sid,s)=>lsSet(hKey('hdesel',sid),JSON.stringify([...s]));
+const hMode=sid=>lsGet(hKey('hmode',sid),'cum')==='day'?'day':'cum';
+const ddOpen=new Set(),hcharts={};
+function histHTML(sec,ts){
+  const ds=getDesel(sec.id),m=hMode(sec.id),open=ddOpen.has(sec.id);
+  return `<section class="plan hist" data-sec="${esc(sec.id)}">
+    <h3>Questions done over time</h3>
+    <div class="note">Choose which topics to include. The chart follows your logged history and updates as you log more.</div>
+    <button class="ddb" type="button" data-h="toggle" aria-expanded="${open}"><span class="ddl"></span><span aria-hidden="true">${open?'&#9652;':'&#9662;'}</span></button>
+    <div class="ddp"${open?'':' hidden'}>
+      <div class="ddtools"><button type="button" class="mini" data-h="all">Select all</button><button type="button" class="mini" data-h="none">Deselect all</button></div>
+      <div class="ddlist">${ts.length?ts.map(t=>`<label class="ddi"><input type="checkbox" data-t="${esc(t.id)}"${ds.has(t.id)?'':' checked'}><i style="background:${colourOf(scoreOf(t,BK,AT).S)}"></i><span>${esc(t.name)}</span></label>`).join(''):'<div class="note">No topics yet.</div>'}</div>
+    </div>
+    <div class="seg" role="group" aria-label="Chart type"><button type="button" data-h="cum" class="${m==='cum'?'on':''}">Running total</button><button type="button" data-h="day" class="${m==='day'?'on':''}">Per day</button></div>
+    <div class="hsum" role="status"></div>
+    <div class="histChart"></div></section>`;
+}
+function updateSec(sec){updatePlan(sec);updateHist(sec)}
+function updateHist(sec){
+  const sid=sec.dataset.sec,hs=sec.querySelector('.hist');if(!hs)return;
+  const ts=T.filter(t=>(t.s||'')===sid),ds=getDesel(sid),sel=ts.filter(t=>!ds.has(t.id)),ids=new Set(sel.map(t=>t.id)),mode=hMode(sid);
+  hs.querySelector('.ddl').textContent=!ts.length?'No topics yet':!sel.length?'No topics selected':sel.length===ts.length?`All topics (${ts.length})`:`${sel.length} of ${ts.length} topics selected`;
+  const sum=hs.querySelector('.hsum'),box=hs.querySelector('.histChart');delete hcharts[sid];
+  const logs=AT.filter(l=>ids.has(l.t));
+  if(!logs.length){sum.textContent='';box.innerHTML=`<p class="note">${!ts.length?'Add a topic to start tracking.':!sel.length?'Select at least one topic above.':'No practice logged yet for the selected topics.'}</p>`;return}
+  const days=logs.map(l=>dayStart(l.ts)),day0=Math.min(...days),day1=Math.max(dayStart(Date.now()),...days);
+  const n=Math.round((day1-day0)/864e5)+1,per=new Array(n).fill(0);
+  days.forEach(d=>{per[Math.round((d-day0)/864e5)]+=1});
+  const cum=[];per.reduce((a,v,i)=>(cum[i]=a+v),0);
+  const total=cum[n-1],active=per.filter(v=>v>0).length,vals=mode==='day'?per:cum;
+  const d0=new Date(day0),dayAt=i=>new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i).getTime();
+  const multiY=new Date(day0).getFullYear()!==new Date(day1).getFullYear();
+  const fmt=(ms,full)=>new Date(ms).toLocaleDateString(undefined,full?{day:'numeric',month:'short',year:'numeric'}:multiY?{day:'numeric',month:'short',year:'2-digit'}:{day:'numeric',month:'short'});
+  sum.innerHTML=`<b>${total.toLocaleString()}</b> questions done &middot; ${active} active day${active===1?'':'s'}<div class="note">${fmt(day0,1)} &rarr; ${fmt(dayAt(n-1),1)}</div>`;
+  const ymx=Math.max(...vals,1),yst=tickStep(ymx,4),ymax=Math.ceil(ymx/yst-1e-9)*yst;
+  const W=Math.max(260,box.clientWidth||320),H=250,l=Math.max(44,String(ymax).length*7+34),r=14,t=26,b=40,pw=W-l-r,ph=H-t-b,span=Math.max(1,n-1);
+  const X=i=>l+i/span*pw,Y=v=>t+(1-v/ymax)*ph;
+  let g='';
+  for(let v=0;v<=ymax+1e-9;v+=yst)g+=`<line class="grid-l" x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`;
+  const step=Math.max(1,Math.ceil(span/5));
+  for(let i=0;i<=span;i+=step)g+=`<text x="${X(i)}" y="${H-b+16}" text-anchor="${i===0?'start':'middle'}">${fmt(dayAt(i))}</text>`;
+  const pts=vals.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
+  if(mode==='cum'&&n>1)g+=`<polygon class="area" points="${X(0)},${Y(0)} ${pts.join(' ')} ${X(n-1)},${Y(0)}"/>`;
+  if(n>1)g+=`<polyline class="curve" points="${pts.join(' ')}"/>`;
+  per.forEach((v,i)=>{if(v>0)g+=`<circle class="pt" cx="${X(i)}" cy="${Y(vals[i])}" r="${n>120?2:3}"/>`});
+  g+=`<line class="axis" x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}"/><line class="axis" x1="${l}" x2="${l}" y1="${t}" y2="${t+ph}"/>`;
+  g+=`<text x="${l+pw/2}" y="${H-6}" text-anchor="middle">Date</text><text x="12" y="${t+ph/2}" text-anchor="middle" transform="rotate(-90 12 ${t+ph/2})">${mode==='day'?'Questions that day':'Total questions done'}</text>`;
+  g+=`<line class="tipl" x1="0" x2="0" y1="${t}" y2="${t+ph}" style="display:none"/><circle class="dot tipd" r="5" cx="0" cy="0" style="display:none"/><text class="tipt" x="${l}" y="14"></text>`;
+  box.innerHTML=`<svg class="cht2" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of ${mode==='day'?'questions done per day':'running total of questions done'} for the selected topics. ${total} questions in total.">${g}</svg>`;
+  hcharts[sid]={W,l,t,pw,ph,span,n,vals,per,cum,ymax,mode,dayAt,fmt};
+}
+function histTip(e){
+  const svg=e.target.closest('.cht2');if(!svg)return;
+  const c=hcharts[svg.closest('.sec').dataset.sec];if(!c)return;
+  const rc=svg.getBoundingClientRect(),px=(e.clientX-rc.left)*(c.W/rc.width);
+  const i=Math.max(0,Math.min(c.n-1,Math.round((px-c.l)/c.pw*c.span)));
+  const x=c.l+i/c.span*c.pw,y=c.t+(1-c.vals[i]/c.ymax)*c.ph;
+  const ln=svg.querySelector('.tipl'),dt=svg.querySelector('.tipd'),tx=svg.querySelector('.tipt');
+  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ln.style.display='';
+  dt.setAttribute('cx',x);dt.setAttribute('cy',y);dt.style.display='';
+  const when=c.fmt(c.dayAt(i),1);
+  tx.textContent=c.mode==='day'?`${when}: ${c.per[i]} questions`:`${when}: ${c.cum[i]} total${c.per[i]?` (+${c.per[i]})`:''}`;
+  tx.setAttribute('text-anchor',x>c.W/2?'end':'start');tx.setAttribute('x',x>c.W/2?Math.min(x,c.W-4):Math.max(x,4));
+}
+const histLeave=()=>document.querySelectorAll('.cht2').forEach(s=>{s.querySelector('.tipl').style.display='none';s.querySelector('.tipd').style.display='none';s.querySelector('.tipt').textContent=''});
+secs.addEventListener('pointermove',histTip);secs.addEventListener('pointerdown',histTip);secs.addEventListener('pointerleave',histLeave);
+secs.addEventListener('click',e=>{
+  const b=e.target.closest('[data-h]');if(!b)return;
+  const hs=b.closest('.hist'),sec=hs.closest('.sec'),sid=sec.dataset.sec,a=b.dataset.h;
+  if(a==='toggle'){
+    const p=hs.querySelector('.ddp');p.hidden=!p.hidden;
+    p.hidden?ddOpen.delete(sid):ddOpen.add(sid);
+    b.setAttribute('aria-expanded',String(!p.hidden));b.lastElementChild.innerHTML=p.hidden?'&#9662;':'&#9652;';return;
+  }
+  if(a==='all'||a==='none'){
+    const ts=T.filter(t=>(t.s||'')===sid);
+    setDesel(sid,a==='all'?new Set():new Set(ts.map(t=>t.id)));
+    hs.querySelectorAll('.ddi input').forEach(i=>{i.checked=a==='all'});
+  }else{
+    lsSet(hKey('hmode',sid),a);
+    hs.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.h===a));
+  }
+  updateHist(sec);
+});
+secs.addEventListener('change',e=>{
+  const i=e.target.closest('.ddi input');if(!i)return;
+  const sec=i.closest('.sec'),sid=sec.dataset.sec,ds=getDesel(sid);
+  i.checked?ds.delete(i.dataset.t):ds.add(i.dataset.t);setDesel(sid,ds);updateHist(sec);
+});
+function openDlg(m,sid){
+  mode=m;pendSec=sid||'';
+  $('#dh').textContent=m==='section'?'New section':'New revision topic';
+  $('#nm').placeholder=m==='section'?'Section name (e.g. SSC English)':'Topic name';
+  $('#nm').value='';$('#dlg').showModal();setTimeout(()=>$('#nm').focus(),50);
+}
+secs.addEventListener('click',e=>{
+  if(e.target.closest('.go'))return;
+  const act=e.target.closest('[data-act]');
+  if(act){
+    const sid=act.closest('.sec').dataset.sec,sec=S.find(x=>x.id===sid);if(!sec)return;
+    if(act.dataset.act==='ren'){const n=prompt('Rename section',sec.name);if(n&&n.trim())RV.put({...sec,name:n.trim().slice(0,80)}).then(load)}
+    else{
+      const tids=T.filter(t=>t.s===sid).map(t=>t.id),lids=[...L.filter(l=>tids.includes(l.t)).map(l=>l.id),...Q.filter(q=>tids.includes(q.t)).map(q=>q.id)];
+      if(confirm('Delete section "'+sec.name+'" with its '+tids.length+' topic(s) and all their history?'))RV.del([sid,...tids,...lids]).then(load);
+    }
+    return;
+  }
+  const b=e.target.closest('.box');if(!b)return;
+  if(b.classList.contains('add')){openDlg('topic',b.closest('.sec').dataset.sec);return}
+  if(lpFired){lpFired=false;return}
+  const t=T.find(x=>x.id===b.dataset.id);if(!t)return;
+  location.href=topicUrl(t.id);
+});
+$('#undo').onclick=()=>{if(lastLog){RV.del(lastLog).then(load);lastLog=null}$('#toast').classList.remove('on')};
+$('#addsec').onclick=()=>openDlg('section');
+
+/* ----- add topic / section ----- */
+function addItem(){
+  const name=$('#nm').value.trim();if(!name){$('#nm').focus();return}
+  const rec=mode==='section'?{id:RV.uid(),k:'s',name,c:Date.now()}
+    :{id:RV.uid(),k:'t',name,n:0,...(pendSec?{s:pendSec}:{}),c:Date.now()};
+  RV.put(rec).then(()=>{$('#dlg').close();load()});
+}
+$('#ok').onclick=addItem;$('#cx').onclick=()=>$('#dlg').close();
+$('#nm').addEventListener('keydown',e=>{if(e.key==='Enter')addItem()});
+
+/* ----- complete backup: every record (pictures, handwriting, notes) and view settings. The sync token is never included ----- */
+const ownKey=k=>k.startsWith('rv-')&&k!=='rv-sync'&&k!=='rv-xfix2';
+$('#expb').onclick=async()=>{
+  const items=(await RV.raw()).filter(e=>!e.del),settings={};
+  for(const k of Object.keys(localStorage))if(ownKey(k))settings[k]=localStorage.getItem(k);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'revise',v:1,at:Date.now(),items,settings})],{type:'application/json'}));
+  a.download='revise-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+};
+$('#impb').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const j=JSON.parse(await f.text()),items=(Array.isArray(j.items)?j.items:[]).filter(x=>x&&x.id&&x.k&&!x.del);
+    if(j.app!=='revise'||!items.length)throw new Error('This is not a Revise backup file.');
+    const n=k=>items.filter(x=>x.k===k).length;
+    if(!confirm('Import '+n('t')+' topics, '+n('b')+' questions and '+n('a')+' attempts?\n\nItems in the backup replace the current copies, and deleted ones come back. Items added since the backup are kept. This also syncs to your other devices.'))return;
+    await RV.putMany(items);
+    for(const[k,v]of Object.entries(j.settings||{}))if(ownKey(k))localStorage.setItem(k,v);
+    alert('Backup imported.');location.reload();
+  }catch(err){alert('Import failed: '+err.message)}
+};
+
+RV.on(load);bindSyncButton();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')load()});
+setInterval(()=>{if(document.visibilityState==='visible')render()},60000);
+RV.open().then(async()=>{await load();RV.start(5000)});
+</script>
+</body>
+</html>
