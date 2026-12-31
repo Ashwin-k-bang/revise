@@ -6325,7 +6325,7 @@
 {"id":"my7lfcwy1j304","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers has a terminating decimal representation?\n(a) $\\frac{3}{8}$\n(b) $\\frac{1}{6}$\n(c) $\\frac{2}{7}$\n(d) $\\frac{4}{9}$","o":[],"a":-1,"x":"","ans":"(a) $\\frac{3}{8}$","tg":["mastered"],"c":1798481461284,"u":1798705942291},
 {"id":"my7lfcwyallah","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following number is a terminating decimal?\n(a) $\\frac{6937}{42}$\n(b) $\\frac{5896}{75}$\n(c) $\\frac{5873}{128}$\n(d) $\\frac{6917}{42}$","o":[],"a":-1,"x":"","ans":"(c) $\\frac{5873}{128}$","c":1798481461286,"u":1798481461282},
 {"id":"my7lfcwycwbwq","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is both a rational number and a terminating decimal?\n(a) $\\frac{1}{3}$\n(b) $\\frac{4}{5}$\n(c) $\\sqrt{3}$\n(d) $\\pi$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{4}{5}$","tg":["mastered"],"c":1798481461283,"u":1798705928158},
-{"id":"my7lfcwynx90z","k":"b","t":"my7ldw5mdnk5n","text":"Which of these fractions results in a non-terminating repeating decimal?\n(a) $\\frac{1}{4}$\n(b) $\\frac{1}{17}$\n(c) $\\frac{1}{10}$\n(d) $\\frac{1}{8}$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{1}{17}$","c":1798481461285,"u":1798481461282},
+{"id":"my7lfcwynx90z","k":"b","t":"my7ldw5mdnk5n","text":"Which of these fractions results in a non-terminating repeating decimal?\n(a) $\\frac{1}{4}$\n(b) $\\frac{1}{17}$\n(c) $\\frac{1}{10}$\n(d) $\\frac{1}{8}$","o":[],"a":-1,"x":"","ans":"(b) $\\frac{1}{17}$","tg":["mastered"],"c":1798481461285,"u":1798705955073},
 {"id":"my7lfcwywutri","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following is a terminating decimal?\n(a) $\\frac{7}{20}$\n(b) $\\frac{11}{30}$\n(c) $\\frac{13}{45}$\n(d) $\\frac{8}{33}$","o":[],"a":-1,"x":"","ans":"(a) $\\frac{7}{20}$","xh":1400,"tg":["important","mastered"],"c":1798481461282,"u":1798702559120},
 {"id":"my7lfm3zadtj6","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the smallest three-digit prime number and the largest three-digit prime number is:\n(a) 1104\n(b) 1098\n(c) 1100\n(d) 1093","o":[],"a":-1,"x":"","ans":"(b) 1098","c":1798481473202,"u":1798481473199},
 {"id":"my7lfm3zayri3","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following statements is NOT correct?\nI. There are only four single-digit prime numbers./केवल चार एक अंकीय अभाज्य संख्याएं हैं।\nII. There are infinitely many prime numbers./अपरिमित रूप से अनेक अभाज्य संख्याएं होती हैं।\nIII. A prime number has only two factors./एक अभाज्य संख्या के केवल दो गुणनखंड होते हैं।\nIV. All prime numbers are odd./सभी अभाज्य संख्याएं विषम होती हैं।\n(a) I\n(b) IV\n(c) II\n(d) III","o":[],"a":-1,"x":"","ans":"(b) IV","c":1798481473199,"u":1798481473199},
@@ -6517,6 +6517,7 @@
 {"id":"mybb1v9mmsjrp","k":"a","t":"my7ldw5mdnk5n","q":"my7lent5bve8l","ms":16640,"sel":-1,"ok":0,"ts":1798705900426,"u":1798705900426},
 {"id":"mybb227h1n4m6","k":"a","t":"my7ldw5mdnk5n","q":"my7levxj5yf9k","ms":5105,"sel":-1,"ok":0,"ts":1798705909421,"u":1798705909421},
 {"id":"mybb2gntumtja","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwycwbwq","ms":15574,"sel":-1,"ok":0,"ts":1798705928153,"u":1798705928153},
-{"id":"mybb2rk842edz","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwy1j304","ms":10668,"sel":-1,"ok":0,"ts":1798705942280,"u":1798705942281}
+{"id":"mybb2rk842edz","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwy1j304","ms":10668,"sel":-1,"ok":0,"ts":1798705942280,"u":1798705942281},
+{"id":"mybb31faxx784","k":"a","t":"my7ldw5mdnk5n","q":"my7lfcwynx90z","ms":10196,"sel":-1,"ok":0,"ts":1798705955062,"u":1798705955062}
 ]
 }
