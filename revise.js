@@ -259,16 +259,13 @@ const RV=(()=>{
     addEventListener('focus',()=>run());addEventListener('pageshow',()=>run(true));
     addEventListener('online',()=>{needFull=true;run(true)});
   }
-  /* backup: as many files as needed, each under 3 MB */
-  function backupParts(items,settings){
-    const at=Date.now(),parts=[];let cur=null;
-    const room=HARD-size(JSON.stringify(settings))-200;
-    const add=(key,j)=>{const b=size(j)+1;if(!cur||cur.bytes+b>room){cur={bytes:0,items:[],pieces:[]};parts.push(cur)}cur[key].push(j);cur.bytes+=b};
-    for(const e of items){const j=JSON.stringify(e);
-      if(size(j)<=SOFT)add('items',j);
-      else{const of=Math.ceil(j.length/PIECE);for(let i=0;i<of;i++)add('pieces',JSON.stringify({id:e.id,i,of,d:j.slice(i*PIECE,(i+1)*PIECE)}))}}
-    if(!parts.length)parts.push({items:[],pieces:[]});
-    return parts.map((p,i)=>`{"app":"revise","v":2,"at":${at},"part":${i+1},"of":${parts.length},"settings":${JSON.stringify(i?{}:settings)},"pieces":[${p.pieces.join(',\n')}],"items":[\n${p.items.join(',\n')}\n]}`);
+  /* backup: always ONE file (the 3 MB limit is only for the files synced to the repo).
+     Returned as a list of chunks for a Blob, so a large backup is never built as one huge string. */
+  function backupFile(items,settings){
+    const out=[`{"app":"revise","v":2,"at":${Date.now()},"part":1,"of":1,"settings":${JSON.stringify(settings)},"pieces":[],"items":[\n`];
+    items.forEach((e,i)=>out.push((i?',\n':'')+JSON.stringify(e)));
+    out.push('\n]}');
+    return out;
   }
   /* takes the text of every selected backup file (old single-file backups work too) */
   function readBackup(texts){
@@ -288,7 +285,7 @@ const RV=(()=>{
     return{items,settings};
   }
   if(BCr)BCr.onmessage=()=>dataL.forEach(f=>f());
-  return{version:'17',backupParts,readBackup,raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
+  return{version:'18',backupFile,readBackup,raw:allRaw,bumpInk,open,all,put,putMany,del,uid,start,cfg,save,run:()=>run(true),on:f=>dataL.push(f),onStatus:f=>{statL.push(f);f(st,msg)},state:()=>({st,msg})};
 })();
 
 /* ===== shared revision logic =====

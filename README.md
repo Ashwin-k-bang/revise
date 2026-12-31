@@ -35,5 +35,5 @@ Write formulas in LaTeX between dollar signs, in the question, answer or solutio
 - No file written by the app is larger than 2.9 MB (2,900,000 bytes).
 - When the `ink` files are full, a new one is started (`ink-8.json`, `ink-9.json`, ...). The text records continue in `revise-1.json`, `revise-2.json`, ...
 - A single record too large for one file is cut into `big-...txt` pieces.
-- **Export** produces several part files when needed. To import, select all parts together.
+- **Export** always downloads one single file, whatever its size (the 3 MB limit applies only to files synced to the repo). Older backups that came in parts can still be imported by selecting all parts together.
 - Existing oversized files are split on the first sync from a device with a token. Reload the app on every device so none keeps running the old code.

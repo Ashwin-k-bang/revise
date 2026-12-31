@@ -152,7 +152,7 @@ dialog input{font:inherit;color:inherit;width:100%;background:var(--card);border
 </dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
 
-<script src="revise.js?v=17"></script>
+<script src="revise.js?v=18"></script>
 <script src="math.js?v=2"></script>
 <script>
 let T=[],L=[],BK=[],AT=[],S=[],Q=[],mode='topic',pendSec='';
@@ -432,19 +432,9 @@ const ownKey=k=>k.startsWith('rv-')&&k!=='rv-sync'&&k!=='rv-xfix2';
 $('#expb').onclick=async()=>{
   const items=(await RV.raw()).filter(e=>!e.del),settings={};
   for(const k of Object.keys(localStorage))if(ownKey(k))settings[k]=localStorage.getItem(k);
-  const parts=RV.backupParts(items,settings),base='revise-backup-'+ymd(new Date());
-  const links=parts.map((t,i)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));
-    a.download=parts.length>1?base+'-part'+(i+1)+'of'+parts.length+'.json':base+'.json';a.textContent='Download part '+(i+1)+' of '+parts.length;
-    a.style.cssText='display:block;padding:10px 0;color:var(--acc)';return a});
-  const free=()=>setTimeout(()=>links.forEach(a=>URL.revokeObjectURL(a.href)),60000);
-  if(links.length===1){document.body.appendChild(links[0]);links[0].click();links[0].remove();free();return}
-  /* several files: one link each, because browsers (iPad especially) block many automatic downloads */
-  const d=document.createElement('dialog');
-  d.style.cssText='border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px;width:min(92vw,380px);max-height:80vh;overflow:auto';
-  const p=document.createElement('p');p.textContent='This backup is in '+parts.length+' files, each under 3 MB. Download every one. To restore, select them all together.';
-  const x=document.createElement('button');x.type='button';x.textContent='Close';x.onclick=()=>d.close();
-  links.forEach(a=>a.addEventListener('click',()=>{a.textContent='✓ '+a.textContent.replace('✓ ','')}));
-  d.append(p,...links,x);d.addEventListener('close',()=>{d.remove();free()});document.body.appendChild(d);d.showModal();
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(RV.backupFile(items,settings),{type:'application/json'}));
+  a.download='revise-backup-'+ymd(new Date())+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),600000);
 };
 $('#impb').onclick=()=>$('#impf').click();
 $('#impf').onchange=async e=>{
