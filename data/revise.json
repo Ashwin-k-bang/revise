@@ -6413,7 +6413,7 @@
 {"id":"my9zsbh4b178c","k":"b","t":"my7ldw5mdnk5n","text":"A six-digit number 11p9q4 is divisible by 24. Then the greatest possible value for p × q is:\n(a) 42\n(b) 32\n(c) 56\n(d) 68","o":[],"a":-1,"x":"","ans":"(c) 56","xh":2800,"xt":1798804251107,"tg":["doubt","important"],"c":1798626512919,"u":1798804251107},
 {"id":"my9zsbh4boqs1","k":"b","t":"my7ldw5mdnk5n","text":"If the nine-digit number 9m2365n48 is completely divisible by 88, what is the value of (m² × n²) for the smallest value of n, where m and n are natural numbers?\n(a) 32\n(b) 64\n(c) 20\n(d) 36","o":[],"a":-1,"x":"","ans":"(d) 36","c":1798626512922,"u":1798626512920},
 {"id":"my9zsbh4mq9ck","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following statements is/are correct?\nI. A number is divisible by 125 if the last three digits of the number from a number that is divisible by 5³?\nII. If a number is divisible by two numbers, then it is divisible by the product of the two numbers.\nIII. A number is divisible by 36, if the number is divisible by 4, 6 and 12.\n(a) II and III\n(b) I and II\n(c) I only\n(d) II only","o":[],"a":-1,"x":"","ans":"(c) I only","c":1798626512923,"u":1798626512920},
-{"id":"my9zsbh4pubja","k":"b","t":"my7ldw5mdnk5n","text":"If a 9-digit number 389x6378y is divisible by 72, then the value of 6x + 7y is:\n(a) 16\n(b) 32\n(c) 28\n(d) 64","o":[],"a":-1,"x":"","ans":"(d) 64","c":1798626512921,"u":1798626512920},
+{"id":"my9zsbh4pubja","k":"b","t":"my7ldw5mdnk5n","text":"If a 9-digit number 389x6378y is divisible by 72, then the value of 6x + 7y is:\n(a) 16\n(b) 32\n(c) 28\n(d) 64","o":[],"a":-1,"x":"","ans":"(d) 64","xh":1400,"xt":1798805618299,"c":1798626512921,"u":1798805618299},
 {"id":"my9zsbh4xhfps","k":"b","t":"my7ldw5mdnk5n","text":"If the 9-digit number 5x79856y6 is divisible by 36 then what is the negative value $\\sqrt{(2x + y)}$ for the largest possible value of y, given x and y are natural numbers?\n(a) -7\n(b) -2\n(c) -4\n(d) -5","o":[],"a":-1,"x":"","ans":"(d) -5","xh":2100,"xt":1798804841907,"tg":["important"],"c":1798626512920,"u":1798804841907},
 {"id":"my9ztvgc77se1","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh0qunn","ms":0,"sel":-1,"ok":0,"ts":1798626585468,"src":"sol","u":1798626585468},
 {"id":"my9zw5kpulaj5","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkhql2sj","ms":0,"sel":-1,"ok":0,"ts":1798626691897,"src":"sol","u":1798626691897},
@@ -6834,6 +6834,7 @@
 {"id":"mycvj5xdy0nxn","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz314dc0l","ms":0,"sel":-1,"ok":0,"ts":1798800765889,"src":"sol","u":1798800765889},
 {"id":"mycvv45tggk9w","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31ihkp6","ms":0,"sel":-1,"ok":0,"ts":1798801323473,"src":"sol","u":1798801323473},
 {"id":"mycxk0yivfu9f","k":"a","t":"my7ldw5mdnk5n","q":"my9zsbh4b178c","ms":0,"sel":-1,"ok":0,"ts":1798804165338,"src":"sol","u":1798804165338},
-{"id":"mycxyfjffgefi","k":"a","t":"my7ldw5mdnk5n","q":"my9zsbh4xhfps","ms":0,"sel":-1,"ok":0,"ts":1798804837419,"src":"sol","u":1798804837419}
+{"id":"mycxyfjffgefi","k":"a","t":"my7ldw5mdnk5n","q":"my9zsbh4xhfps","ms":0,"sel":-1,"ok":0,"ts":1798804837419,"src":"sol","u":1798804837419},
+{"id":"mycyf2nzyga63","k":"a","t":"my7ldw5mdnk5n","q":"my9zsbh4pubja","ms":0,"sel":-1,"ok":0,"ts":1798805613887,"src":"sol","u":1798805613887}
 ]
 }
