@@ -6851,7 +6851,7 @@
 {"id":"myd1pvnss13dg","k":"b","t":"my7ldw5mdnk5n","text":"How many factors of 14,400 are divisible by 18 but not by 36?\n(a) 5\n(b) 2\n(c) 4\n(d) 3","o":[],"a":-1,"x":"","ans":"(d) 3","c":1798811156886,"u":1798811156872},
 {"id":"myd1pvnstc97l","k":"b","t":"my7ldw5mdnk5n","text":"What is the number of factors of 24³ – 16³ – 8³?\n(a) 33\n(b) 30\n(c) 28\n(d) 24","o":[],"a":-1,"x":"","ans":"(a) 33","c":1798811156880,"u":1798811156872},
 {"id":"myd1pvnsu32yb","k":"b","t":"my7ldw5mdnk5n","text":"Consider the following statements in respect of all factors of 360:\n1. The number of factors is 24.\n2. The sum of all factors is 1170.\nWhich of the above statements is/are correct?\n(a) 1 only\n(b) 2 only\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","ans":"(c) Both 1 and 2","c":1798811156882,"u":1798811156872},
-{"id":"myd1pvnsuzwi8","k":"b","t":"my7ldw5mdnk5n","text":"If x = (164)¹⁶⁹ + (333)³³⁷ – (727)⁷²⁶ what is the unit digit of x?\n(a) 5\n(b) 7\n(c) 8\n(d) 9","o":[],"a":-1,"x":"","ans":"(c) 8","c":1798811156876,"u":1798811156872},
+{"id":"myd1pvnsuzwi8","k":"b","t":"my7ldw5mdnk5n","text":"If x = (164)¹⁶⁹ + (333)³³⁷ – (727)⁷²⁶ what is the unit digit of x?\n(a) 5\n(b) 7\n(c) 8\n(d) 9","o":[],"a":-1,"x":"","ans":"(c) 8","xh":1400,"xt":1798814365586,"tg":["important"],"c":1798811156876,"u":1798814365586},
 {"id":"myd1pvnswjdnr","k":"b","t":"my7ldw5mdnk5n","text":"Find the unit digit of the product of all the prime number.\n(a) 0\n(b) 1\n(c) 2\n(d) 5","o":[],"a":-1,"x":"","ans":"(a) 0","xh":1400,"xt":1798811578272,"tg":["important"],"c":1798811156873,"u":1798811578272},
 {"id":"myd1qeke0rdyk","k":"b","t":"my7ldw5mdnk5n","text":"If n is a natural number, then what is the number of distinct remainders of (1ⁿ + 2ⁿ) when divided by 4?\n(a) 0\n(b) 2\n(c) 1\n(d) 3","o":[],"a":-1,"x":"","ans":"(b) 2","c":1798811181376,"u":1798811181374},
 {"id":"myd1qeke2obpb","k":"b","t":"my7ldw5mdnk5n","text":"When a number is successively divided by 3, 4 and 7, the remainder obtained are 2, 3 and 5 respectively. What will be the remainder when 84 divides the same number?\n(a) 71\n(b) 53\n(c) 30\n(d) 48","o":[],"a":-1,"x":"","ans":"(a) 71","c":1798811181381,"u":1798811181374},
@@ -6875,6 +6875,7 @@
 {"id":"myd1sutrelerd","k":"n","t":"my7ldw5mdnk5n","h":2800,"c":1798811295759,"u":1798812435136},
 {"id":"myd1vnuotl1ge","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns59cb5","ms":0,"sel":-1,"ok":0,"ts":1798811426688,"src":"sol","u":1798811426688},
 {"id":"myd1y0ga6l1wp","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnswjdnr","ms":0,"sel":-1,"ok":0,"ts":1798811536330,"src":"sol","u":1798811536330},
-{"id":"myd21iwwa1i0k","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsoh38v","ms":0,"sel":-1,"ok":0,"ts":1798811700224,"src":"sol","u":1798811700224}
+{"id":"myd21iwwa1i0k","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsoh38v","ms":0,"sel":-1,"ok":0,"ts":1798811700224,"src":"sol","u":1798811700224},
+{"id":"myd3mks50gqgr","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsuzwi8","ms":0,"sel":-1,"ok":0,"ts":1798814362037,"src":"sol","u":1798814362037}
 ]
 }
