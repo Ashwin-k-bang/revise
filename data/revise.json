@@ -6296,7 +6296,7 @@
 {"id":"my7az5of5kdwh","k":"a","t":"mxalf5m8wjhgv","q":"mxg4jelsqf76o","ms":42282,"sel":-1,"ok":0,"ts":1798463909247,"u":1798463909247},
 {"id":"my7b4vbs8oenk","k":"a","t":"mxalf5m8wjhgv","q":"mxg4k909x9t8y","ms":159783,"sel":-1,"ok":0,"ts":1798464175768,"u":1798464175768},
 {"id":"my7b6ip3nikyc","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz10vot4","ms":64517,"sel":-1,"ok":0,"ts":1798464252711,"u":1798464252711},
-{"id":"my7ldw5mdnk5n","k":"t","name":"Number System","n":414,"c":1798481392906,"u":1798814926482},
+{"id":"my7ldw5mdnk5n","k":"t","name":"Number System","n":413,"c":1798481392906,"u":1798816821408},
 {"id":"my7le5916wig2","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following statement is TRUE for whole numbers?\n(a) They include fractions./इनमें भिन्न शामिल हैं।\n(b) They include negative numbers./इनमें ऋणात्मक संख्याएँ शामिल हैं।\n(c) They include zero and positive integers./इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।\n(d) They start form 1 /वे 1 से शुरू होते हैं।","o":[],"a":-1,"x":"","ans":"(c) They include zero and positive integers./इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।","tg":["mastered"],"c":1798481404696,"u":1798705314283},
 {"id":"my7le5919q6w4","k":"b","t":"my7ldw5mdnk5n","text":"What does each point on a number line represent?\n(a) Natural number/प्राकृतिक संख्या\n(b) Integer/पूर्णांक\n(c) Rational number/परिमेय संख्या\n(d) Real number/वास्तविक संख्या","o":[],"a":-1,"x":"","ans":"(d) Real number/वास्तविक संख्या","tg":["important","mastered"],"c":1798481404695,"u":1798704352178},
 {"id":"my7le591cnsb9","k":"b","t":"my7ldw5mdnk5n","text":"Which of these is a number that is real but NOT rational?\n(a) $\\frac{3}{4}$\n(b) 5\n(c) $\\sqrt{7}$\n(d) -2","o":[],"a":-1,"x":"","ans":"(c) $\\sqrt{7}$","tg":["mastered"],"c":1798481404694,"u":1798705299505},
@@ -6846,7 +6846,7 @@
 {"id":"myd1pvns8k4kd","k":"b","t":"my7ldw5mdnk5n","text":"Find the number of prime factors in the product (30)⁵ × (24)⁵.\n(a) 45\n(b) 35\n(c) 10\n(d) 30","o":[],"a":-1,"x":"","ans":"(b) 35","c":1798811156884,"u":1798811156872},
 {"id":"myd1pvns9quc0","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the odd divisors of 216 is:\n(a) 16\n(b) 14\n(c) 40\n(d) 600","o":[],"a":-1,"x":"","ans":"(c) 40","c":1798811156883,"u":1798811156872},
 {"id":"myd1pvnsgok7t","k":"b","t":"my7ldw5mdnk5n","text":"Find the unit digit of the sum: 12⁵⁵ + 3¹¹ + 8⁴⁸ + 16¹⁸\n(a) 0\n(b) 2\n(c) 4\n(d) 6","o":[],"a":-1,"x":"","ans":"(a) 0","c":1798811156875,"u":1798811156872},
-{"id":"myd1pvnskw011","k":"b","t":"my7ldw5mdnk5n","text":"Consider the number N = 12⁶ × 3⁸ × 5⁴. Which of the following statements is/are correct?\n1. The number of odd factors of N is 60.\n2. The number of even factors of N is 720.\nSelect the correct answer using the code given above :\n(a) Only 1\n(b) Only 2\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","ans":"(c) Both 1 and 2","xh":1400,"tg":["important"],"c":1798811156881,"u":1798816778827},
+{"id":"myd1pvnskw011","del":true,"u":1798816821264},
 {"id":"myd1pvnsoh38v","k":"b","t":"my7ldw5mdnk5n","text":"The unit digit of 7¹⁰³ is:\n(a) 4\n(b) 3\n(c) 1\n(d) 0","o":[],"a":-1,"x":"","ans":"(b) 3","xh":1400,"xt":1798813950518,"tg":["important"],"c":1798811156874,"u":1798813950518},
 {"id":"myd1pvnss13dg","k":"b","t":"my7ldw5mdnk5n","text":"How many factors of 14,400 are divisible by 18 but not by 36?\n(a) 5\n(b) 2\n(c) 4\n(d) 3","o":[],"a":-1,"x":"","ans":"(d) 3","c":1798811156886,"u":1798811156872},
 {"id":"myd1pvnstc97l","k":"b","t":"my7ldw5mdnk5n","text":"What is the number of factors of 24³ – 16³ – 8³?\n(a) 33\n(b) 30\n(c) 28\n(d) 24","o":[],"a":-1,"x":"","ans":"(a) 33","c":1798811156880,"u":1798811156872},
@@ -6882,6 +6882,6 @@
 {"id":"myd3yo775njhf","k":"b","t":"my7ldw5mdnk5n","text":"Find the unit digit of the sum: $\\frac{12^{55}}{3^{11}} + \\frac{8^{48}}{16^{18}}$\n(a) 0\n(b) 2\n(c) 4\n(d) 6","o":[],"a":-1,"x":"","ans":"(a) 0","xh":2800,"xt":1798815294011,"tg":["important"],"c":1798814926338,"u":1798815294011},
 {"id":"myd46ee6qv25d","k":"a","t":"my7ldw5mdnk5n","q":"myd3yo775njhf","ms":0,"sel":-1,"ok":0,"ts":1798815286878,"src":"sol","u":1798815286878},
 {"id":"myd4wxpnems6r","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns3snnj","ms":0,"sel":-1,"ok":0,"ts":1798816524971,"src":"sol","u":1798816524971},
-{"id":"myd52dlcli0bv","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnskw011","ms":0,"sel":-1,"ok":0,"ts":1798816778832,"src":"sol","u":1798816778832}
+{"id":"myd52dlcli0bv","del":true,"u":1798816821264}
 ]
 }
