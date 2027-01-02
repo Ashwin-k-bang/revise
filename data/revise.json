@@ -6296,7 +6296,7 @@
 {"id":"my7az5of5kdwh","k":"a","t":"mxalf5m8wjhgv","q":"mxg4jelsqf76o","ms":42282,"sel":-1,"ok":0,"ts":1798463909247,"u":1798463909247},
 {"id":"my7b4vbs8oenk","k":"a","t":"mxalf5m8wjhgv","q":"mxg4k909x9t8y","ms":159783,"sel":-1,"ok":0,"ts":1798464175768,"u":1798464175768},
 {"id":"my7b6ip3nikyc","k":"a","t":"mxalf5m8wjhgv","q":"mxhg0xz10vot4","ms":64517,"sel":-1,"ok":0,"ts":1798464252711,"u":1798464252711},
-{"id":"my7ldw5mdnk5n","k":"t","name":"Number System","n":413,"c":1798481392906,"u":1798816821408},
+{"id":"my7ldw5mdnk5n","k":"t","name":"Number System","n":416,"c":1798481392906,"u":1798816995218},
 {"id":"my7le5916wig2","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following statement is TRUE for whole numbers?\n(a) They include fractions./इनमें भिन्न शामिल हैं।\n(b) They include negative numbers./इनमें ऋणात्मक संख्याएँ शामिल हैं।\n(c) They include zero and positive integers./इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।\n(d) They start form 1 /वे 1 से शुरू होते हैं।","o":[],"a":-1,"x":"","ans":"(c) They include zero and positive integers./इनमें शून्य और धनात्मक पूर्णांक शामिल हैं।","tg":["mastered"],"c":1798481404696,"u":1798705314283},
 {"id":"my7le5919q6w4","k":"b","t":"my7ldw5mdnk5n","text":"What does each point on a number line represent?\n(a) Natural number/प्राकृतिक संख्या\n(b) Integer/पूर्णांक\n(c) Rational number/परिमेय संख्या\n(d) Real number/वास्तविक संख्या","o":[],"a":-1,"x":"","ans":"(d) Real number/वास्तविक संख्या","tg":["important","mastered"],"c":1798481404695,"u":1798704352178},
 {"id":"my7le591cnsb9","k":"b","t":"my7ldw5mdnk5n","text":"Which of these is a number that is real but NOT rational?\n(a) $\\frac{3}{4}$\n(b) 5\n(c) $\\sqrt{7}$\n(d) -2","o":[],"a":-1,"x":"","ans":"(c) $\\sqrt{7}$","tg":["mastered"],"c":1798481404694,"u":1798705299505},
@@ -6882,6 +6882,10 @@
 {"id":"myd3yo775njhf","k":"b","t":"my7ldw5mdnk5n","text":"Find the unit digit of the sum: $\\frac{12^{55}}{3^{11}} + \\frac{8^{48}}{16^{18}}$\n(a) 0\n(b) 2\n(c) 4\n(d) 6","o":[],"a":-1,"x":"","ans":"(a) 0","xh":2800,"xt":1798815294011,"tg":["important"],"c":1798814926338,"u":1798815294011},
 {"id":"myd46ee6qv25d","k":"a","t":"my7ldw5mdnk5n","q":"myd3yo775njhf","ms":0,"sel":-1,"ok":0,"ts":1798815286878,"src":"sol","u":1798815286878},
 {"id":"myd4wxpnems6r","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns3snnj","ms":0,"sel":-1,"ok":0,"ts":1798816524971,"src":"sol","u":1798816524971},
-{"id":"myd52dlcli0bv","del":true,"u":1798816821264}
+{"id":"myd52dlcli0bv","del":true,"u":1798816821264},
+{"id":"myd55xd8bv2tm","k":"b","t":"my7ldw5mdnk5n","text":"The number of even factors of N is 720.\nSelect the correct answer using the code given above :\n[CDS - 2022 (II)]\n(a) Only 1\n(b) Only 2\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","c":1798816944429,"u":1798816944428},
+{"id":"myd55xd8p1br9","k":"b","t":"my7ldw5mdnk5n","text":"The number of odd factors of N is 60.","o":[],"a":-1,"x":"","c":1798816944428,"u":1798816944428},
+{"id":"myd56ns8g4ovd","k":"b","t":"my7ldw5mdnk5n","text":"The number of even factors of N is 720.\nSelect the correct answer using the code given above :\n[CDS - 2022 (II)]\n(a) Only 1\n(b) Only 2\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","c":1798816978665,"u":1798816978665},
+{"id":"myd56ns8ixmmn","del":true,"u":1798816994724}
 ]
 }
