@@ -6854,7 +6854,7 @@
 {"id":"myd1pvnsuzwi8","k":"b","t":"my7ldw5mdnk5n","text":"If x = (164)¹⁶⁹ + (333)³³⁷ – (727)⁷²⁶ what is the unit digit of x?\n(a) 5\n(b) 7\n(c) 8\n(d) 9","o":[],"a":-1,"x":"","ans":"(c) 8","xh":1400,"xt":1798814365586,"tg":["important"],"c":1798811156876,"u":1798814365586},
 {"id":"myd1pvnswjdnr","k":"b","t":"my7ldw5mdnk5n","text":"Find the unit digit of the product of all the prime number.\n(a) 0\n(b) 1\n(c) 2\n(d) 5","o":[],"a":-1,"x":"","ans":"(a) 0","xh":1400,"xt":1798811578272,"tg":["important"],"c":1798811156873,"u":1798811578272},
 {"id":"myd1qeke0rdyk","k":"b","t":"my7ldw5mdnk5n","text":"If n is a natural number, then what is the number of distinct remainders of (1ⁿ + 2ⁿ) when divided by 4?\n(a) 0\n(b) 2\n(c) 1\n(d) 3","o":[],"a":-1,"x":"","ans":"(b) 2","xh":1400,"xt":1798872508510,"c":1798811181376,"u":1798872508510},
-{"id":"myd1qeke2obpb","k":"b","t":"my7ldw5mdnk5n","text":"When a number is successively divided by 3, 4 and 7, the remainder obtained are 2, 3 and 5 respectively. What will be the remainder when 84 divides the same number?\n(a) 71\n(b) 53\n(c) 30\n(d) 48","o":[],"a":-1,"x":"","ans":"(a) 71","c":1798811181381,"u":1798811181374},
+{"id":"myd1qeke2obpb","k":"b","t":"my7ldw5mdnk5n","text":"When a number is successively divided by 3, 4 and 7, the remainder obtained are 2, 3 and 5 respectively. What will be the remainder when 84 divides the same number?\n(a) 71\n(b) 53\n(c) 30\n(d) 48","o":[],"a":-1,"x":"","ans":"(a) 71","xh":2100,"xt":1798886125094,"tg":["important"],"c":1798811181381,"u":1798886125094},
 {"id":"myd1qeke3dtk6","k":"b","t":"my7ldw5mdnk5n","text":"97⁸³ – 1 when divided by 96 would leave a remainder.\n(a) 2\n(b) 1\n(c) 3\n(d) 0","o":[],"a":-1,"x":"","ans":"(d) 0","xh":1400,"c":1798811181384,"u":1798881816522},
 {"id":"myd1qeke4ok0f","k":"b","t":"my7ldw5mdnk5n","text":"If N = (24³ + 25³ + 26³ + 27³), then N divided by 102 leaves a remainder of:\n(a) 12\n(b) 1\n(c) 0\n(d) 18","o":[],"a":-1,"x":"","ans":"(c) 0","c":1798811181391,"u":1798811181374},
 {"id":"myd1qeke6094z","k":"b","t":"my7ldw5mdnk5n","text":"Find the largest number which divides 436, 530, 624 and 718, leaving 13 as the remainder in each case.\n(a) 19\n(b) 43\n(c) 47\n(d) 29","o":[],"a":-1,"x":"","ans":"(d) 29","xh":2100,"xt":1798881264685,"tg":["important"],"c":1798811181380,"u":1798881264685},
@@ -6911,6 +6911,7 @@
 {"id":"mye9ig5it9fn9","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekejlakx","ms":0,"sel":-1,"ok":0,"ts":1798884713286,"src":"sol","u":1798884713286},
 {"id":"mye9jnre5v7t5","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekevqc4b","ms":0,"sel":-1,"ok":0,"ts":1798884769802,"src":"sol","u":1798884769802},
 {"id":"mye9s8x3fiurm","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekedy835","ms":0,"sel":-1,"ok":0,"ts":1798885170471,"src":"sol","u":1798885170472},
-{"id":"mye9vo5izy65f","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekeuahlj","ms":0,"sel":-1,"ok":0,"ts":1798885330182,"src":"sol","u":1798885330182}
+{"id":"mye9vo5izy65f","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekeuahlj","ms":0,"sel":-1,"ok":0,"ts":1798885330182,"src":"sol","u":1798885330182},
+{"id":"myeach24unmfs","k":"a","t":"my7ldw5mdnk5n","q":"myd1qeke2obpb","ms":0,"sel":-1,"ok":0,"ts":1798886114140,"src":"sol","u":1798886114140}
 ]
 }
