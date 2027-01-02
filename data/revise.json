@@ -6562,7 +6562,7 @@
 {"id":"mybivz0336aik","k":"b","t":"my7ldw5mdnk5n","text":"Without doing the actual division, find the remainder when 28735429 is divided by 9.\n(a) 4\n(b) 2\n(c) 8\n(d) 9","o":[],"a":-1,"x":"","ans":"(a) 4","c":1798719062418,"u":1798719062259},
 {"id":"mybivz0336w3h","k":"b","t":"my7ldw5mdnk5n","text":"If 3c2933k is divisible by both 5 and 11, where c and k are single digit natural numbers, then c+ k=______.\n(a) 6\n(b) 8\n(c) 5\n(d) 7","o":[],"a":-1,"x":"","ans":"(a) 6","c":1798719062275,"u":1798719062259},
 {"id":"mybivz033bovr","k":"b","t":"my7ldw5mdnk5n","text":"If a number is irrational, it cannot be:\n(Matriculation Level 02/08/2025(Shift- 1))\n(a) rational\n(b) real\n(c) positive\n(d) negative","o":[],"a":-1,"x":"","ans":"(a) rational","c":1798719062378,"u":1798719062259},
-{"id":"mybivz033e3mq","k":"b","t":"my7ldw5mdnk5n","text":"How many factors of 14,400 are divisible by 18 but not by 36?\n(a) 3\n(b) 5\n(c) 4\n(d) 2","o":[],"a":-1,"x":"","ans":"(a) 3","xh":1400,"xt":1798871373726,"tg":["important"],"c":1798719062273,"u":1798871373726},
+{"id":"mybivz033e3mq","k":"b","t":"my7ldw5mdnk5n","text":"How many factors of 14,400 are divisible by 18 but not by 36?\n(a) 3\n(b) 5\n(c) 4\n(d) 2","o":[],"a":-1,"x":"","ans":"(a) 3","xh":1400,"xt":1798871373726,"tg":["time","important"],"c":1798719062273,"u":1798889982246},
 {"id":"mybivz033fedt","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the digits of a two-digit number is $\\frac{1}{7}$ of the number. The unit digit is 4 less than the tens digit. If the number obtained on reversing its digit is divided by 7, the remainder will be:\n(a) 4\n(b) 5\n(c) 1\n(d) 6","o":[],"a":-1,"x":"","ans":"(d) 6","c":1798719062313,"u":1798719062259},
 {"id":"mybivz033fk2e","k":"b","t":"my7ldw5mdnk5n","text":"What is the smallest positive integer such that its product with 180 is a perfect square?\n(Higher Secondary 25/07/2025(Shift- 2))\n(a) 7\n(b) 5\n(c) 4\n(d) 10","o":[],"a":-1,"x":"","ans":"(b) 5","c":1798719062388,"u":1798719062259},
 {"id":"mybivz033gg30","k":"b","t":"my7ldw5mdnk5n","text":"The binary number 100010 in the decimal number system is equal to:\n(Higher Secondary 30/07/2025(Shift- 2))\n(a) 33\n(b) 34\n(c) 35\n(d) 36","o":[],"a":-1,"x":"","ans":"(b) 34","c":1798719062396,"u":1798719062259},
@@ -6946,6 +6946,7 @@
 {"id":"myecerxij9lxs","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnstc97l","ms":47160,"sel":-1,"ok":0,"ts":1798889580774,"u":1798889580774},
 {"id":"myecistgg7g9d","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsu32yb","ms":82368,"sel":-1,"ok":0,"ts":1798889768548,"u":1798889768548},
 {"id":"myecjuellrerl","k":"a","t":"my7ldw5mdnk5n","q":"mybivz03akhax","ms":43644,"sel":-1,"ok":0,"ts":1798889817261,"u":1798889817261},
-{"id":"myecl83d6x5rx","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns38stv","ms":17874,"sel":-1,"ok":0,"ts":1798889881657,"u":1798889881657}
+{"id":"myecl83d6x5rx","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns38stv","ms":17874,"sel":-1,"ok":0,"ts":1798889881657,"u":1798889881657},
+{"id":"myecndpduf9fw","k":"a","t":"my7ldw5mdnk5n","q":"mybivz033e3mq","ms":98159,"sel":-1,"ok":0,"ts":1798889982241,"u":1798889982241}
 ]
 }
