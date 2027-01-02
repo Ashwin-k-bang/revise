@@ -6847,7 +6847,7 @@
 {"id":"myd1pvns9quc0","k":"b","t":"my7ldw5mdnk5n","text":"The sum of the odd divisors of 216 is:\n(a) 16\n(b) 14\n(c) 40\n(d) 600","o":[],"a":-1,"x":"","ans":"40","xh":1400,"xt":1798888500157,"tg":["time","important"],"c":1798811156883,"u":1798888500157},
 {"id":"myd1pvnsgok7t","k":"b","t":"my7ldw5mdnk5n","text":"Find the unit digit of the sum: 12⁵⁵ + 3¹¹ + 8⁴⁸ + 16¹⁸\n(a) 0\n(b) 2\n(c) 4\n(d) 6","o":[],"a":-1,"x":"","ans":"(a) 0","c":1798811156875,"u":1798811156872},
 {"id":"myd1pvnskw011","del":true,"u":1798816821264},
-{"id":"myd1pvnsoh38v","k":"b","t":"my7ldw5mdnk5n","text":"The unit digit of 7¹⁰³ is:\n(a) 4\n(b) 3\n(c) 1\n(d) 0","o":[],"a":-1,"x":"","ans":"(b) 3","xh":1400,"xt":1798813950518,"tg":["important"],"c":1798811156874,"u":1798813950518},
+{"id":"myd1pvnsoh38v","k":"b","t":"my7ldw5mdnk5n","text":"The unit digit of 7¹⁰³ is:\n(a) 4\n(b) 3\n(c) 1\n(d) 0","o":[],"a":-1,"x":"","ans":"(b) 3","xh":1400,"xt":1798813950518,"tg":["important","mastered"],"c":1798811156874,"u":1798889226101},
 {"id":"myd1pvnss13dg","k":"b","t":"my7ldw5mdnk5n","text":"How many factors of 14,400 are divisible by 18 but not by 36?\n(a) 5\n(b) 2\n(c) 4\n(d) 3","o":[],"a":-1,"x":"","ans":"(d) 3","c":1798811156886,"u":1798811156872},
 {"id":"myd1pvnstc97l","k":"b","t":"my7ldw5mdnk5n","text":"What is the number of factors of 24³ – 16³ – 8³?\n(a) 33\n(b) 30\n(c) 28\n(d) 24","o":[],"a":-1,"x":"","ans":"(a) 33","xh":1400,"xt":1798868883702,"tg":["important"],"c":1798811156880,"u":1798868883702},
 {"id":"myd1pvnsu32yb","k":"b","t":"my7ldw5mdnk5n","text":"Consider the following statements in respect of all factors of 360:\n1. The number of factors is 24.\n2. The sum of all factors is 1170.\nWhich of the above statements is/are correct?\n(a) 1 only\n(b) 2 only\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","ans":"(c) Both 1 and 2","xh":1400,"xt":1798869797870,"tg":["important"],"c":1798811156882,"u":1798869797870},
@@ -6937,6 +6937,7 @@
 {"id":"myec4q4dog90g","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekejlakx","ms":15392,"sel":-1,"ok":0,"ts":1798889111869,"u":1798889111869},
 {"id":"myec53wm1l640","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekeuahlj","ms":15827,"sel":-1,"ok":0,"ts":1798889129734,"u":1798889129734},
 {"id":"myec5arrfu6pz","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns59cb5","ms":6641,"sel":-1,"ok":0,"ts":1798889138631,"u":1798889138631},
-{"id":"myec6obexn1fq","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnswjdnr","ms":9551,"sel":-1,"ok":0,"ts":1798889202842,"u":1798889202842}
+{"id":"myec6obexn1fq","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnswjdnr","ms":9551,"sel":-1,"ok":0,"ts":1798889202842,"u":1798889202842},
+{"id":"myec769bmlt6d","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsoh38v","ms":16142,"sel":-1,"ok":0,"ts":1798889226095,"u":1798889226095}
 ]
 }
