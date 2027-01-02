@@ -6617,7 +6617,7 @@
 {"id":"mybivz03acrdd","k":"b","t":"my7ldw5mdnk5n","text":"In a garden, there are 6 daisy plants the first year. Each year, a gardener adds 3 new daisy plants. He has 26 jasmine plants the first year and loses 2 each year. When will the number of daisy plants equal to the number of jasmine plants after the first year?\n(a) 5 years\n(b) 4 years\n(c) 2 years\n(d) 6 years","o":[],"a":-1,"x":"","ans":"(b) 4 years","c":1798719062430,"u":1798719062259},
 {"id":"mybivz03agail","del":true,"u":1798720227699},
 {"id":"mybivz03aiyy4","k":"b","t":"my7ldw5mdnk5n","text":"If you subtract the square of a number from 2796 and then multiply the result by 13, you get 35711. What is that number?\n(SSC CGL 19/09/2025(Shift 3))\n(a) $\\pm 8$\n(b) $\\pm 6$\n(c) $\\pm 9$\n(d) $\\pm 7$","o":[],"a":-1,"x":"","ans":"(d) $\\pm 7$","c":1798719062330,"u":1798719062259},
-{"id":"mybivz03akhax","k":"b","t":"my7ldw5mdnk5n","text":"Find the number of prime factors in the product $(30)^5 \\times (24)^5$.\n(a) 45\n(b) 35\n(c) 10\n(d) 30","o":[],"a":-1,"x":"","ans":"(b) 35","xh":1400,"xt":1798870244933,"tg":["doubt","important"],"c":1798719062301,"u":1798870553484},
+{"id":"mybivz03akhax","k":"b","t":"my7ldw5mdnk5n","text":"Find the number of prime factors in the product $(30)^5 \\times (24)^5$.\n(a) 45\n(b) 35\n(c) 10\n(d) 30","o":[],"a":-1,"x":"","ans":"(b) 35","xh":1400,"xt":1798870244933,"tg":["time","doubt","important"],"c":1798719062301,"u":1798889817264},
 {"id":"mybivz03aulj8","k":"b","t":"my7ldw5mdnk5n","text":"Find the greatest value of ‘k’ in a 6-digit number 6745k2 such that the number is divisible by 3.\n(a) 8\n(b) 6\n(c) 9\n(d) 7","o":[],"a":-1,"x":"","ans":"(c) 9","c":1798719062452,"u":1798719062259},
 {"id":"mybivz03avkyz","k":"b","t":"my7ldw5mdnk5n","text":"Which set does contain non zero positive numbers?\n(SSC CGL 25/09/2025(Shift 3))\n(a) Integers\n(b) Real Numbers\n(c) Rational Numbers\n(d) Natural Numbers","o":[],"a":-1,"x":"","ans":"(d) Natural Numbers","c":1798719062350,"u":1798719062259},
 {"id":"mybivz03b23gm","k":"b","t":"my7ldw5mdnk5n","text":"When $f(m) = m^5 + 5m^4 - 3m + 7$ is divided by (m - 2), then the remainder is _______.\n(a) 7\n(b) 5\n(c) 0\n(d) 113","o":[],"a":-1,"x":"","ans":"(d) 113","c":1798719062438,"u":1798719062259},
@@ -6944,6 +6944,7 @@
 {"id":"myecc9ub7ka7p","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns3snnj","ms":22527,"sel":-1,"ok":0,"ts":1798889464019,"u":1798889464019},
 {"id":"myecdkcnpxa89","k":"a","t":"my7ldw5mdnk5n","q":"myd55xd8bv2tm","ms":57320,"sel":-1,"ok":0,"ts":1798889524295,"u":1798889524295},
 {"id":"myecerxij9lxs","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnstc97l","ms":47160,"sel":-1,"ok":0,"ts":1798889580774,"u":1798889580774},
-{"id":"myecistgg7g9d","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsu32yb","ms":82368,"sel":-1,"ok":0,"ts":1798889768548,"u":1798889768548}
+{"id":"myecistgg7g9d","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvnsu32yb","ms":82368,"sel":-1,"ok":0,"ts":1798889768548,"u":1798889768548},
+{"id":"myecjuellrerl","k":"a","t":"my7ldw5mdnk5n","q":"mybivz03akhax","ms":43644,"sel":-1,"ok":0,"ts":1798889817261,"u":1798889817261}
 ]
 }
