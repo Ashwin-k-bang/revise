@@ -6883,9 +6883,10 @@
 {"id":"myd46ee6qv25d","k":"a","t":"my7ldw5mdnk5n","q":"myd3yo775njhf","ms":0,"sel":-1,"ok":0,"ts":1798815286878,"src":"sol","u":1798815286878},
 {"id":"myd4wxpnems6r","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns3snnj","ms":0,"sel":-1,"ok":0,"ts":1798816524971,"src":"sol","u":1798816524971},
 {"id":"myd52dlcli0bv","del":true,"u":1798816821264},
-{"id":"myd55xd8bv2tm","k":"b","t":"my7ldw5mdnk5n","text":"Consider the number N = 12⁶ × 3⁸ × 5³.\nWhich of the following statements is/are correct?\n1. The number of odd factors of N is 60.\n2. The number of even factors of N is 720.\nSelect the correct answer using the code given above :\n[CDS - 2022 (II)]\n(a) Only 1\n(b) Only 2\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","c":1798816944429,"u":1798868388936},
+{"id":"myd55xd8bv2tm","k":"b","t":"my7ldw5mdnk5n","text":"Consider the number N = 12⁶ × 3⁸ × 5³.\nWhich of the following statements is/are correct?\n1. The number of odd factors of N is 60.\n2. The number of even factors of N is 720.\nSelect the correct answer using the code given above :\n[CDS - 2022 (II)]\n(a) Only 1\n(b) Only 2\n(c) Both 1 and 2\n(d) Neither 1 nor 2","o":[],"a":-1,"x":"","xh":1400,"tg":["important"],"c":1798816944429,"u":1798868591295},
 {"id":"myd55xd8p1br9","k":"b","t":"my7ldw5mdnk5n","text":"The number of odd factors of N is 60.","o":[],"a":-1,"x":"","c":1798816944428,"u":1798816944428},
 {"id":"myd56ns8g4ovd","del":true,"u":1798868345330},
-{"id":"myd56ns8ixmmn","del":true,"u":1798816994724}
+{"id":"myd56ns8ixmmn","del":true,"u":1798816994724},
+{"id":"mydzwwcvq5vtq","k":"a","t":"my7ldw5mdnk5n","q":"myd55xd8bv2tm","ms":0,"sel":-1,"ok":0,"ts":1798868591311,"src":"sol","u":1798868591311}
 ]
 }
