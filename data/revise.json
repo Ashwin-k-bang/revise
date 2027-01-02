@@ -6858,7 +6858,7 @@
 {"id":"myd1qeke3dtk6","k":"b","t":"my7ldw5mdnk5n","text":"97⁸³ – 1 when divided by 96 would leave a remainder.\n(a) 2\n(b) 1\n(c) 3\n(d) 0","o":[],"a":-1,"x":"","ans":"(d) 0","xh":1400,"c":1798811181384,"u":1798881816522},
 {"id":"myd1qeke4ok0f","k":"b","t":"my7ldw5mdnk5n","text":"If N = (24³ + 25³ + 26³ + 27³), then N divided by 102 leaves a remainder of:\n(a) 12\n(b) 1\n(c) 0\n(d) 18","o":[],"a":-1,"x":"","ans":"(c) 0","c":1798811181391,"u":1798811181374},
 {"id":"myd1qeke6094z","k":"b","t":"my7ldw5mdnk5n","text":"Find the largest number which divides 436, 530, 624 and 718, leaving 13 as the remainder in each case.\n(a) 19\n(b) 43\n(c) 47\n(d) 29","o":[],"a":-1,"x":"","ans":"(d) 29","xh":2100,"xt":1798881264685,"tg":["important"],"c":1798811181380,"u":1798881264685},
-{"id":"myd1qeke89sww","k":"b","t":"my7ldw5mdnk5n","text":"What will be the remainder when (265)⁴⁰⁸¹ + 9 is divided by 266?\n(a) 8\n(b) 6\n(c) 1\n(d) 9","o":[],"a":-1,"x":"","ans":"(a) 8","c":1798811181386,"u":1798811181374},
+{"id":"myd1qeke89sww","k":"b","t":"my7ldw5mdnk5n","text":"What will be the remainder when (265)⁴⁰⁸¹ + 9 is divided by 266?\n(a) 8\n(b) 6\n(c) 1\n(d) 9","o":[],"a":-1,"x":"","ans":"(a) 8","xh":1400,"xt":1798881999338,"c":1798811181386,"u":1798881999338},
 {"id":"myd1qeke8mafp","k":"b","t":"my7ldw5mdnk5n","text":"Find the number when successively divided by 3, 5 and 7 leaves remainder 2, 1 and 3 respectively, and the last quotient is 3.\n(a) 360\n(b) 362\n(c) 365\n(d) 367","o":[],"a":-1,"x":"","ans":"(d) 367","c":1798811181382,"u":1798811181374},
 {"id":"myd1qekebhao4","k":"b","t":"my7ldw5mdnk5n","text":"A number when divided by 45 leaves remainder 27, and when divided by 27 leaves remainder 9. Find the smallest such number.\n(a) 189\n(b) 117\n(c) 369\n(d) 459","o":[],"a":-1,"x":"","ans":"(b) 117","xh":1400,"xt":1798879705059,"tg":["important"],"c":1798811181378,"u":1798879705059},
 {"id":"myd1qekedy835","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when we divide 5⁷⁰ + 7⁷⁰ by 74?\n(a) 7\n(b) 1\n(c) 0\n(d) 5","o":[],"a":-1,"x":"","ans":"(c) 0","c":1798811181390,"u":1798811181374},
@@ -6905,6 +6905,7 @@
 {"id":"mye7j4o3122vx","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekemzcen","ms":0,"sel":-1,"ok":0,"ts":1798881385827,"src":"sol","u":1798881385827},
 {"id":"mye7oyjzd4hr4","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekegc3vh","ms":0,"sel":-1,"ok":0,"ts":1798881657839,"src":"sol","u":1798881657839},
 {"id":"mye7sczx0o6a5","k":"a","t":"my7ldw5mdnk5n","q":"myd1qeke3dtk6","ms":0,"sel":-1,"ok":0,"ts":1798881816525,"src":"sol","u":1798881816525},
-{"id":"mye7ubf8mjowr","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekevovar","ms":0,"sel":-1,"ok":0,"ts":1798881907796,"src":"sol","u":1798881907796}
+{"id":"mye7ubf8mjowr","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekevovar","ms":0,"sel":-1,"ok":0,"ts":1798881907796,"src":"sol","u":1798881907796},
+{"id":"mye7w81x32nni","k":"a","t":"my7ldw5mdnk5n","q":"myd1qeke89sww","ms":0,"sel":-1,"ok":0,"ts":1798881996741,"src":"sol","u":1798881996741}
 ]
 }
