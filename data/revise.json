@@ -6408,7 +6408,7 @@
 {"id":"my9zrz3157d1k","k":"b","t":"my7ldw5mdnk5n","text":"If the 5-digit number 535ab is divisible by 3, 7 and 11, then what is the value of (a² – b² + ab) ?\n(a) 95\n(b) 83\n(c) 89\n(d) 77","o":[],"a":-1,"x":"","ans":"(a) 95","xh":2100,"xt":1798800177422,"tg":["important"],"c":1798626496867,"u":1798800177422},
 {"id":"my9zrz318h8h5","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 11?\n(a) 5214341\n(b) 5648741\n(c) 6598321\n(d) 2378965","o":[],"a":-1,"x":"","ans":"(a) 5214341","xh":1400,"xt":1798719442015,"c":1798626496862,"u":1798719442015},
 {"id":"my9zrz31ihkp6","k":"b","t":"my7ldw5mdnk5n","text":"Consider a 6-digit number of the form XYXYXY. The number is divisible by:\n(a) 3 and 7 only\n(b) 7 & 13 only\n(c) 3, 13 and 37 only\n(d) 3, 7, 13 & 37","o":[],"a":-1,"x":"","ans":"(d) 3, 7, 13 & 37","xh":2100,"xt":1798801337515,"tg":["important"],"c":1798626496869,"u":1798801337515},
-{"id":"my9zrz31qq825","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 7?\n(a) 6825907\n(b) 7132951\n(c) 7660778\n(d) 7357306","o":[],"a":-1,"x":"","ans":"(b) 7132951","xh":1400,"xt":1798720097537,"tg":["important"],"c":1798626496864,"u":1798720097537},
+{"id":"my9zrz31qq825","k":"b","t":"my7ldw5mdnk5n","text":"Which of the following numbers is divisible by 7?\n(a) 6825907\n(b) 7132951\n(c) 7660778\n(d) 7357306","o":[],"a":-1,"x":"","ans":"(b) 7132951","xh":1400,"xt":1798720097537,"tg":["time","important"],"c":1798626496864,"u":1798887235128},
 {"id":"my9zrz31rlwil","k":"b","t":"my7ldw5mdnk5n","text":"If 8947A56B1 is divisible by 9, where B is an odd number. Find the sum of all possible value of A?\n(a) 26\n(b) 27\n(c) 30\n(d) 36","o":[],"a":-1,"x":"","ans":"27","xh":2100,"xt":1798716613244,"tg":["doubt","important"],"c":1798626496861,"u":1798887192271},
 {"id":"my9zsbh4b178c","k":"b","t":"my7ldw5mdnk5n","text":"A six-digit number 11p9q4 is divisible by 24. Then the greatest possible value for p × q is:\n(a) 42\n(b) 32\n(c) 56\n(d) 68","o":[],"a":-1,"x":"","ans":"(c) 56","xh":2800,"xt":1798804251107,"tg":["doubt","important"],"c":1798626512919,"u":1798804251107},
 {"id":"my9zsbh4boqs1","k":"b","t":"my7ldw5mdnk5n","text":"If the nine-digit number 9m2365n48 is completely divisible by 88, what is the value of (m² × n²) for the smallest value of n, where m and n are natural numbers?\n(a) 32\n(b) 64\n(c) 20\n(d) 36","o":[],"a":-1,"x":"","ans":"(d) 36","xh":1400,"xt":1798805933688,"tg":["doubt"],"c":1798626512922,"u":1798805933688},
@@ -6920,6 +6920,7 @@
 {"id":"myeaqhgfe3fin","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh90jq9","ms":13633,"sel":-1,"ok":0,"ts":1798886767839,"u":1798886767839},
 {"id":"myeat95swhbo4","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh2ale2","ms":50308,"sel":-1,"ok":0,"ts":1798886897056,"u":1798886897056},
 {"id":"myeauph7k5qi2","k":"a","t":"my7ldw5mdnk5n","q":"my9zrmkh55jp2","ms":63513,"sel":-1,"ok":0,"ts":1798886964859,"u":1798886964859},
-{"id":"myeaxscyj4c6r","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31rlwil","ms":138660,"sel":-1,"ok":0,"ts":1798887108562,"u":1798887108562}
+{"id":"myeaxscyj4c6r","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31rlwil","ms":138660,"sel":-1,"ok":0,"ts":1798887108562,"u":1798887108562},
+{"id":"myeb0i0k2f91o","k":"a","t":"my7ldw5mdnk5n","q":"my9zrz31qq825","ms":38463,"sel":-1,"ok":0,"ts":1798887235124,"u":1798887235124}
 ]
 }
