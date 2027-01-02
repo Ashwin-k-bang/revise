@@ -6864,7 +6864,7 @@
 {"id":"myd1qekedy835","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when we divide 5⁷⁰ + 7⁷⁰ by 74?\n(a) 7\n(b) 1\n(c) 0\n(d) 5","o":[],"a":-1,"x":"","ans":"(c) 0","c":1798811181390,"u":1798811181374},
 {"id":"myd1qekegc3vh","k":"b","t":"my7ldw5mdnk5n","text":"Find the least number which divided by 20, 25, 35 and 40 leaves remainders 14, 19, 29 and 34 respectively.\n(a) 1394\n(b) 1399\n(c) 1405\n(d) 1425","o":[],"a":-1,"x":"","ans":"(a) 1394","c":1798811181379,"u":1798811181374},
 {"id":"myd1qekejlakx","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when 27²⁷ – 15²⁷ is divided by 6?\n(a) 0\n(b) 1\n(c) 3\n(d) 4","o":[],"a":-1,"x":"","ans":"(a) 0","c":1798811181388,"u":1798811181374},
-{"id":"myd1qekekhsye","k":"b","t":"my7ldw5mdnk5n","text":"When positive number a, b and c are divided by 13, the remainders are 9, 7 and 10 respectively. What will be the remainder when (a + 2b + 5c) is divided by 13?\n(a) 10\n(b) 5\n(c) 9\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","c":1798811181375,"u":1798811181374},
+{"id":"myd1qekekhsye","k":"b","t":"my7ldw5mdnk5n","text":"When positive number a, b and c are divided by 13, the remainders are 9, 7 and 10 respectively. What will be the remainder when (a + 2b + 5c) is divided by 13?\n(a) 10\n(b) 5\n(c) 9\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","xh":1400,"tg":["important"],"c":1798811181375,"u":1798872206481},
 {"id":"myd1qekemzcen","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when 3⁹³⁹ is divided by 8?\n(a) 2\n(b) 3\n(c) 5\n(d) 0","o":[],"a":-1,"x":"","ans":"(b) 3","c":1798811181383,"u":1798811181374},
 {"id":"myd1qekepoljg","k":"b","t":"my7ldw5mdnk5n","text":"Find the remainder: (17¹³ – 21) ÷ 18\n(a) 15\n(b) 17\n(c) 14\n(d) 21","o":[],"a":-1,"x":"","ans":"(c) 14","c":1798811181387,"u":1798811181374},
 {"id":"myd1qekethq6k","k":"b","t":"my7ldw5mdnk5n","text":"Find the remainder when 49 × 51 × 54 × 37 × 123 is divided by 24.\n(a) 8\n(b) 4\n(c) 10\n(d) 6","o":[],"a":-1,"x":"","ans":"(d) 6","c":1798811181377,"u":1798811181374},
@@ -6895,6 +6895,7 @@
 {"id":"mye195ixjazt1","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns38stv","ms":0,"sel":-1,"ok":0,"ts":1798870842681,"src":"sol","u":1798870842681},
 {"id":"mye1kfno1ak6a","k":"a","t":"my7ldw5mdnk5n","q":"mybivz033e3mq","ms":0,"sel":-1,"ok":0,"ts":1798871369028,"src":"sol","u":1798871369028},
 {"id":"mye1kutrmv50o","k":"n","t":"my7ldw5mdnk5n","h":1400,"c":1798871388687,"u":1798871587787},
-{"id":"mye1vwc9n3i1t","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekezo0xy","ms":0,"sel":-1,"ok":0,"ts":1798871903865,"src":"sol","u":1798871903865}
+{"id":"mye1vwc9n3i1t","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekezo0xy","ms":0,"sel":-1,"ok":0,"ts":1798871903865,"src":"sol","u":1798871903865},
+{"id":"mye22duef7eye","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekekhsye","ms":0,"sel":-1,"ok":0,"ts":1798872206486,"src":"sol","u":1798872206486}
 ]
 }
