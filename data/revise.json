@@ -6869,7 +6869,7 @@
 {"id":"myd1qekepoljg","k":"b","t":"my7ldw5mdnk5n","text":"Find the remainder: (17¹³ – 21) ÷ 18\n(a) 15\n(b) 17\n(c) 14\n(d) 21","o":[],"a":-1,"x":"","ans":"(c) 14","xh":1400,"tg":["important"],"c":1798811181387,"u":1798882149838},
 {"id":"myd1qekethq6k","k":"b","t":"my7ldw5mdnk5n","text":"Find the remainder when 49 × 51 × 54 × 37 × 123 is divided by 24.\n(a) 8\n(b) 4\n(c) 10\n(d) 6","o":[],"a":-1,"x":"","ans":"6","xh":1400,"xt":1798888663545,"tg":["time","important"],"c":1798811181377,"u":1798888663545},
 {"id":"myd1qekeuahlj","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when 9³ + 9⁴ + 9⁵ + 9⁶ + ... + 9¹⁰⁰ is divided by 6?\n(a) 0\n(b) 1\n(c) 2\n(d) 3","o":[],"a":-1,"x":"","ans":"(a) 0","xh":1400,"tg":["important"],"c":1798811181392,"u":1798885330176},
-{"id":"myd1qekevovar","k":"b","t":"my7ldw5mdnk5n","text":"If (77⁷⁷ + 77) is divided by 78, then the remainder will be:\n(a) 76\n(b) 77\n(c) 78\n(d) 1","o":[],"a":-1,"x":"","ans":"(a) 76","xh":1400,"tg":["important"],"c":1798811181385,"u":1798881907791},
+{"id":"myd1qekevovar","k":"b","t":"my7ldw5mdnk5n","text":"If (77⁷⁷ + 77) is divided by 78, then the remainder will be:\n(a) 76\n(b) 77\n(c) 78\n(d) 1","o":[],"a":-1,"x":"","ans":"(a) 76","xh":1400,"tg":["important","mastered"],"c":1798811181385,"u":1798889072179},
 {"id":"myd1qekevqc4b","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when (17²⁵ + 19²⁵) is divided by 18?\n(a) 0\n(b) 1\n(c) 3\n(d) 9","o":[],"a":-1,"x":"","ans":"(a) 0","xh":1400,"c":1798811181389,"u":1798884769794},
 {"id":"myd1qekezo0xy","k":"b","t":"my7ldw5mdnk5n","text":"On dividing 346024 by a certain number, the quotient is 2435 and the remainder is 254. Find the divisor.\n(a) 152\n(b) 142\n(c) 122\n(d) 132","o":[],"a":-1,"x":"","ans":"(b) 142","xh":1400,"xt":1798871948563,"tg":["important"],"c":1798811181374,"u":1798871948563},
 {"id":"myd1sutrelerd","k":"n","t":"my7ldw5mdnk5n","h":6300,"c":1798811295759,"u":1798869698829},
@@ -6931,6 +6931,7 @@
 {"id":"myebq1vagfhav","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns5gpge","ms":20980,"sel":-1,"ok":0,"ts":1798888427254,"u":1798888427254},
 {"id":"myebrgnrvifo3","k":"a","t":"my7ldw5mdnk5n","q":"myd1pvns9quc0","ms":48222,"sel":-1,"ok":0,"ts":1798888493079,"u":1798888493079},
 {"id":"myeburgxlem0f","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekethq6k","ms":143026,"sel":-1,"ok":0,"ts":1798888647057,"u":1798888647057},
-{"id":"myec3ik7kdgl4","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekemzcen","ms":35741,"sel":-1,"ok":0,"ts":1798889055415,"u":1798889055415}
+{"id":"myec3ik7kdgl4","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekemzcen","ms":35741,"sel":-1,"ok":0,"ts":1798889055415,"u":1798889055415},
+{"id":"myec3vhp1w9ps","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekevovar","ms":12219,"sel":-1,"ok":0,"ts":1798889072173,"u":1798889072173}
 ]
 }
