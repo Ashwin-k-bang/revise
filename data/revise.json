@@ -6862,7 +6862,7 @@
 {"id":"myd1qeke8mafp","k":"b","t":"my7ldw5mdnk5n","text":"Find the number when successively divided by 3, 5 and 7 leaves remainder 2, 1 and 3 respectively, and the last quotient is 3.\n(a) 360\n(b) 362\n(c) 365\n(d) 367","o":[],"a":-1,"x":"","ans":"(d) 367","c":1798811181382,"u":1798811181374},
 {"id":"myd1qekebhao4","k":"b","t":"my7ldw5mdnk5n","text":"A number when divided by 45 leaves remainder 27, and when divided by 27 leaves remainder 9. Find the smallest such number.\n(a) 189\n(b) 117\n(c) 369\n(d) 459","o":[],"a":-1,"x":"","ans":"(b) 117","xh":1400,"xt":1798879705059,"tg":["important"],"c":1798811181378,"u":1798879705059},
 {"id":"myd1qekedy835","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when we divide 5⁷⁰ + 7⁷⁰ by 74?\n(a) 7\n(b) 1\n(c) 0\n(d) 5","o":[],"a":-1,"x":"","ans":"(c) 0","c":1798811181390,"u":1798811181374},
-{"id":"myd1qekegc3vh","k":"b","t":"my7ldw5mdnk5n","text":"Find the least number which divided by 20, 25, 35 and 40 leaves remainders 14, 19, 29 and 34 respectively.\n(a) 1394\n(b) 1399\n(c) 1405\n(d) 1425","o":[],"a":-1,"x":"","ans":"(a) 1394","c":1798811181379,"u":1798811181374},
+{"id":"myd1qekegc3vh","k":"b","t":"my7ldw5mdnk5n","text":"Find the least number which divided by 20, 25, 35 and 40 leaves remainders 14, 19, 29 and 34 respectively.\n(a) 1394\n(b) 1399\n(c) 1405\n(d) 1425","o":[],"a":-1,"x":"","ans":"(a) 1394","xh":1400,"tg":["important"],"c":1798811181379,"u":1798881657834},
 {"id":"myd1qekejlakx","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when 27²⁷ – 15²⁷ is divided by 6?\n(a) 0\n(b) 1\n(c) 3\n(d) 4","o":[],"a":-1,"x":"","ans":"(a) 0","c":1798811181388,"u":1798811181374},
 {"id":"myd1qekekhsye","k":"b","t":"my7ldw5mdnk5n","text":"When positive number a, b and c are divided by 13, the remainders are 9, 7 and 10 respectively. What will be the remainder when (a + 2b + 5c) is divided by 13?\n(a) 10\n(b) 5\n(c) 9\n(d) 8","o":[],"a":-1,"x":"","ans":"(d) 8","xh":1400,"xt":1798872264863,"tg":["important"],"c":1798811181375,"u":1798872264863},
 {"id":"myd1qekemzcen","k":"b","t":"my7ldw5mdnk5n","text":"What is the remainder when 3⁹³⁹ is divided by 8?\n(a) 2\n(b) 3\n(c) 5\n(d) 0","o":[],"a":-1,"x":"","ans":"(b) 3","xh":1400,"tg":["important"],"c":1798811181383,"u":1798881385816},
@@ -6902,6 +6902,7 @@
 {"id":"mye2mgt5clpbz","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekethq6k","ms":0,"sel":-1,"ok":0,"ts":1798873143449,"src":"sol","u":1798873143449},
 {"id":"mye6ixs6no5tj","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekebhao4","ms":0,"sel":-1,"ok":0,"ts":1798879697286,"src":"sol","u":1798879697286},
 {"id":"mye6mv94hreiz","k":"a","t":"my7ldw5mdnk5n","q":"myd1qeke6094z","ms":0,"sel":-1,"ok":0,"ts":1798879880632,"src":"sol","u":1798879880632},
-{"id":"mye7j4o3122vx","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekemzcen","ms":0,"sel":-1,"ok":0,"ts":1798881385827,"src":"sol","u":1798881385827}
+{"id":"mye7j4o3122vx","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekemzcen","ms":0,"sel":-1,"ok":0,"ts":1798881385827,"src":"sol","u":1798881385827},
+{"id":"mye7oyjzd4hr4","k":"a","t":"my7ldw5mdnk5n","q":"myd1qekegc3vh","ms":0,"sel":-1,"ok":0,"ts":1798881657839,"src":"sol","u":1798881657839}
 ]
 }
